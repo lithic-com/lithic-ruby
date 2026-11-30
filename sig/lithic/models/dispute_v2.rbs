@@ -419,13 +419,14 @@ module Lithic
         }
       end
 
-      type network = :VISA | :MASTERCARD
+      type network = :VISA | :MASTERCARD | :AMEX
 
       module Network
         extend Lithic::Internal::Type::Enum
 
         VISA: :VISA
         MASTERCARD: :MASTERCARD
+        AMEX: :AMEX
 
         def self?.values: -> ::Array[Lithic::Models::DisputeV2::network]
       end

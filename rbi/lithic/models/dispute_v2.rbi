@@ -955,6 +955,7 @@ module Lithic
         VISA = T.let(:VISA, Lithic::DisputeV2::Network::TaggedSymbol)
         MASTERCARD =
           T.let(:MASTERCARD, Lithic::DisputeV2::Network::TaggedSymbol)
+        AMEX = T.let(:AMEX, Lithic::DisputeV2::Network::TaggedSymbol)
 
         sig do
           override.returns(T::Array[Lithic::DisputeV2::Network::TaggedSymbol])

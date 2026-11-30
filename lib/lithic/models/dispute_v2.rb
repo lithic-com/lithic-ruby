@@ -532,6 +532,7 @@ module Lithic
 
         VISA = :VISA
         MASTERCARD = :MASTERCARD
+        AMEX = :AMEX
 
         # @!method self.values
         #   @return [Array<Symbol>]
