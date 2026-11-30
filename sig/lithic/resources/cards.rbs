@@ -27,7 +27,6 @@ module Lithic
         ?spend_limit_duration: Lithic::Models::spend_limit_duration,
         ?state: Lithic::Models::CardCreateParams::state,
         ?tags: ::Hash[Symbol, String],
-        ?idempotency_key: String,
         ?request_options: Lithic::request_opts
       ) -> Lithic::Card
 

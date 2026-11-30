@@ -32,18 +32,12 @@ module Lithic
 
       # Create a new financial account
       #
-      # @overload create(nickname:, type:, account_token: nil, is_for_benefit_of: nil, idempotency_key: nil, request_options: {})
+      # @overload create(nickname:, type:, account_token: nil, is_for_benefit_of: nil, request_options: {})
       #
-      # @param nickname [String] Body param
-      #
-      # @param type [Symbol, Lithic::Models::FinancialAccountCreateParams::Type] Body param
-      #
-      # @param account_token [String] Body param
-      #
-      # @param is_for_benefit_of [Boolean] Body param
-      #
-      # @param idempotency_key [String] Header param: Idempotency key for the request
-      #
+      # @param nickname [String]
+      # @param type [Symbol, Lithic::Models::FinancialAccountCreateParams::Type]
+      # @param account_token [String]
+      # @param is_for_benefit_of [Boolean]
       # @param request_options [Lithic::RequestOptions, Hash{Symbol=>Object}, nil]
       #
       # @return [Lithic::Models::FinancialAccount]
@@ -51,12 +45,10 @@ module Lithic
       # @see Lithic::Models::FinancialAccountCreateParams
       def create(params)
         parsed, options = Lithic::FinancialAccountCreateParams.dump_request(params)
-        header_params = {idempotency_key: "idempotency-key"}
         @client.request(
           method: :post,
           path: "v1/financial_accounts",
-          headers: parsed.slice(*header_params.keys).transform_keys(header_params),
-          body: parsed.except(*header_params.keys),
+          body: parsed,
           model: Lithic::FinancialAccount,
           options: options
         )

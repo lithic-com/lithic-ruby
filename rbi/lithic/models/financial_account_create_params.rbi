@@ -29,19 +29,12 @@ module Lithic
       sig { params(is_for_benefit_of: T::Boolean).void }
       attr_writer :is_for_benefit_of
 
-      sig { returns(T.nilable(String)) }
-      attr_reader :idempotency_key
-
-      sig { params(idempotency_key: String).void }
-      attr_writer :idempotency_key
-
       sig do
         params(
           nickname: String,
           type: Lithic::FinancialAccountCreateParams::Type::OrSymbol,
           account_token: String,
           is_for_benefit_of: T::Boolean,
-          idempotency_key: String,
           request_options: Lithic::RequestOptions::OrHash
         ).returns(T.attached_class)
       end
@@ -50,7 +43,6 @@ module Lithic
         type:,
         account_token: nil,
         is_for_benefit_of: nil,
-        idempotency_key: nil,
         request_options: {}
       )
       end
@@ -62,7 +54,6 @@ module Lithic
             type: Lithic::FinancialAccountCreateParams::Type::OrSymbol,
             account_token: String,
             is_for_benefit_of: T::Boolean,
-            idempotency_key: String,
             request_options: Lithic::RequestOptions
           }
         )

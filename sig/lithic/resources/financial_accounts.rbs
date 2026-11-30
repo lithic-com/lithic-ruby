@@ -24,7 +24,6 @@ module Lithic
         type: Lithic::Models::FinancialAccountCreateParams::type_,
         ?account_token: String,
         ?is_for_benefit_of: bool,
-        ?idempotency_key: String,
         ?request_options: Lithic::request_opts
       ) -> Lithic::FinancialAccount
 

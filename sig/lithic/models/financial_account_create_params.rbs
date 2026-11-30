@@ -5,8 +5,7 @@ module Lithic
         nickname: String,
         type: Lithic::Models::FinancialAccountCreateParams::type_,
         account_token: String,
-        is_for_benefit_of: bool,
-        idempotency_key: String
+        is_for_benefit_of: bool
       }
       & Lithic::Internal::Type::request_parameters
 
@@ -26,16 +25,11 @@ module Lithic
 
       def is_for_benefit_of=: (bool) -> bool
 
-      attr_reader idempotency_key: String?
-
-      def idempotency_key=: (String) -> String
-
       def initialize: (
         nickname: String,
         type: Lithic::Models::FinancialAccountCreateParams::type_,
         ?account_token: String,
         ?is_for_benefit_of: bool,
-        ?idempotency_key: String,
         ?request_options: Lithic::request_opts
       ) -> void
 
@@ -44,7 +38,6 @@ module Lithic
         type: Lithic::Models::FinancialAccountCreateParams::type_,
         account_token: String,
         is_for_benefit_of: bool,
-        idempotency_key: String,
         request_options: Lithic::RequestOptions
       }
 

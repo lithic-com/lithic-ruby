@@ -43,21 +43,14 @@ module Lithic
           type: Lithic::FinancialAccountCreateParams::Type::OrSymbol,
           account_token: String,
           is_for_benefit_of: T::Boolean,
-          idempotency_key: String,
           request_options: Lithic::RequestOptions::OrHash
         ).returns(Lithic::FinancialAccount)
       end
       def create(
-        # Body param
         nickname:,
-        # Body param
         type:,
-        # Body param
         account_token: nil,
-        # Body param
         is_for_benefit_of: nil,
-        # Header param: Idempotency key for the request
-        idempotency_key: nil,
         request_options: {}
       )
       end

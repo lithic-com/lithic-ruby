@@ -293,6 +293,45 @@ class LithicTest < Minitest::Test
     end
   end
 
+  def test_client_default_idempotency_key_on_writes
+    stub_request(:post, "http://localhost/v1/cards").to_return_json(status: 500, body: {})
+
+    lithic = Lithic::Client.new(base_url: "http://localhost", api_key: "My Lithic API Key")
+
+    assert_raises(Lithic::Errors::InternalServerError) do
+      lithic.cards.create(type: :VIRTUAL, request_options: {max_retries: 1})
+    end
+
+    headers = []
+    assert_requested(:any, /./, times: 2) do
+      header = _1.headers.transform_keys(&:downcase).fetch("idempotency-key")
+      headers << header
+      refute_empty(header)
+    end
+
+    assert_equal(*headers)
+  end
+
+  def test_request_option_idempotency_key_on_writes
+    stub_request(:post, "http://localhost/v1/cards").to_return_json(status: 500, body: {})
+
+    lithic = Lithic::Client.new(base_url: "http://localhost", api_key: "My Lithic API Key")
+
+    assert_raises(Lithic::Errors::InternalServerError) do
+      lithic.cards.create(
+        type: :VIRTUAL,
+        request_options: {max_retries: 1, idempotency_key: "user-supplied-key"}
+      )
+    end
+
+    assert_requested(
+      :any,
+      /./,
+      headers: {"idempotency-key" => "user-supplied-key"},
+      times: 2
+    )
+  end
+
   def test_default_headers
     stub_request(:post, "http://localhost/v1/cards").to_return_json(status: 200, body: {})
 

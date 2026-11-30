@@ -183,6 +183,8 @@ module Lithic
     # @param initial_retry_delay [Float]
     #
     # @param max_retry_delay [Float]
+    #
+    # @param idempotency_header [String]
     def initialize(
       api_key: ENV["LITHIC_API_KEY"],
       webhook_secret: ENV["LITHIC_WEBHOOK_SECRET"],
@@ -191,7 +193,8 @@ module Lithic
       max_retries: self.class::DEFAULT_MAX_RETRIES,
       timeout: self.class::DEFAULT_TIMEOUT_IN_SECONDS,
       initial_retry_delay: self.class::DEFAULT_INITIAL_RETRY_DELAY,
-      max_retry_delay: self.class::DEFAULT_MAX_RETRY_DELAY
+      max_retry_delay: self.class::DEFAULT_MAX_RETRY_DELAY,
+      idempotency_header: "Idempotency-Key"
     )
       base_url ||= Lithic::Client::ENVIRONMENTS.fetch(environment&.to_sym || :production) do
         message = "environment must be one of #{Lithic::Client::ENVIRONMENTS.keys}, got #{environment}"
@@ -224,7 +227,8 @@ module Lithic
         max_retries: max_retries,
         initial_retry_delay: initial_retry_delay,
         max_retry_delay: max_retry_delay,
-        headers: headers
+        headers: headers,
+        idempotency_header: idempotency_header
       )
 
       @accounts = Lithic::Resources::Accounts.new(client: self)

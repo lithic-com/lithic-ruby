@@ -27,17 +27,11 @@ module Lithic
       #   @return [Boolean, nil]
       optional :is_for_benefit_of, Lithic::Internal::Type::Boolean
 
-      # @!attribute idempotency_key
-      #
-      #   @return [String, nil]
-      optional :idempotency_key, String
-
-      # @!method initialize(nickname:, type:, account_token: nil, is_for_benefit_of: nil, idempotency_key: nil, request_options: {})
+      # @!method initialize(nickname:, type:, account_token: nil, is_for_benefit_of: nil, request_options: {})
       #   @param nickname [String]
       #   @param type [Symbol, Lithic::Models::FinancialAccountCreateParams::Type]
       #   @param account_token [String]
       #   @param is_for_benefit_of [Boolean]
-      #   @param idempotency_key [String]
       #   @param request_options [Lithic::RequestOptions, Hash{Symbol=>Object}]
 
       module Type

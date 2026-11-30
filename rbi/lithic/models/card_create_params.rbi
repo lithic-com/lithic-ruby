@@ -278,12 +278,6 @@ module Lithic
       sig { params(tags: T::Hash[Symbol, String]).void }
       attr_writer :tags
 
-      sig { returns(T.nilable(String)) }
-      attr_reader :idempotency_key
-
-      sig { params(idempotency_key: String).void }
-      attr_writer :idempotency_key
-
       sig do
         params(
           type: Lithic::CardCreateParams::Type::OrSymbol,
@@ -308,7 +302,6 @@ module Lithic
           spend_limit_duration: Lithic::SpendLimitDuration::OrSymbol,
           state: Lithic::CardCreateParams::State::OrSymbol,
           tags: T::Hash[Symbol, String],
-          idempotency_key: String,
           request_options: Lithic::RequestOptions::OrHash
         ).returns(T.attached_class)
       end
@@ -461,7 +454,6 @@ module Lithic
         # from the card it replaces. A card can have at most 50 tags, with keys up to 40
         # characters and values up to 500 characters
         tags: nil,
-        idempotency_key: nil,
         request_options: {}
       )
       end
@@ -491,7 +483,6 @@ module Lithic
             spend_limit_duration: Lithic::SpendLimitDuration::OrSymbol,
             state: Lithic::CardCreateParams::State::OrSymbol,
             tags: T::Hash[Symbol, String],
-            idempotency_key: String,
             request_options: Lithic::RequestOptions
           }
         )
