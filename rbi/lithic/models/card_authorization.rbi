@@ -1818,6 +1818,9 @@ module Lithic
           T.let(:MAESTRO, Lithic::CardAuthorization::Network::TaggedSymbol)
         MASTERCARD =
           T.let(:MASTERCARD, Lithic::CardAuthorization::Network::TaggedSymbol)
+        MONEYPASS =
+          T.let(:MONEYPASS, Lithic::CardAuthorization::Network::TaggedSymbol)
+        NYCE = T.let(:NYCE, Lithic::CardAuthorization::Network::TaggedSymbol)
         UNKNOWN =
           T.let(:UNKNOWN, Lithic::CardAuthorization::Network::TaggedSymbol)
         VISA = T.let(:VISA, Lithic::CardAuthorization::Network::TaggedSymbol)

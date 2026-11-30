@@ -616,6 +616,9 @@ module Lithic
         MAESTRO = T.let(:MAESTRO, Lithic::Transaction::Network::TaggedSymbol)
         MASTERCARD =
           T.let(:MASTERCARD, Lithic::Transaction::Network::TaggedSymbol)
+        MONEYPASS =
+          T.let(:MONEYPASS, Lithic::Transaction::Network::TaggedSymbol)
+        NYCE = T.let(:NYCE, Lithic::Transaction::Network::TaggedSymbol)
         UNKNOWN = T.let(:UNKNOWN, Lithic::Transaction::Network::TaggedSymbol)
         VISA = T.let(:VISA, Lithic::Transaction::Network::TaggedSymbol)
 

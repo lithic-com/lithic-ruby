@@ -730,6 +730,8 @@ module Lithic
         | :INTERLINK
         | :MAESTRO
         | :MASTERCARD
+        | :MONEYPASS
+        | :NYCE
         | :UNKNOWN
         | :VISA
 
@@ -741,6 +743,8 @@ module Lithic
         INTERLINK: :INTERLINK
         MAESTRO: :MAESTRO
         MASTERCARD: :MASTERCARD
+        MONEYPASS: :MONEYPASS
+        NYCE: :NYCE
         UNKNOWN: :UNKNOWN
         VISA: :VISA
 

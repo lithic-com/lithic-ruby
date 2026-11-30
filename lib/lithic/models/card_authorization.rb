@@ -1010,6 +1010,8 @@ module Lithic
         INTERLINK = :INTERLINK
         MAESTRO = :MAESTRO
         MASTERCARD = :MASTERCARD
+        MONEYPASS = :MONEYPASS
+        NYCE = :NYCE
         UNKNOWN = :UNKNOWN
         VISA = :VISA
 
