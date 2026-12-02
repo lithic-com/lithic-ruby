@@ -340,11 +340,6 @@ module Lithic
             :ATM_DEPOSIT_WRONG_AMOUNT,
             Lithic::ClaimCreatedWebhookEvent::Reason::TaggedSymbol
           )
-        ATM_DEPOSIT_MISSING =
-          T.let(
-            :ATM_DEPOSIT_MISSING,
-            Lithic::ClaimCreatedWebhookEvent::Reason::TaggedSymbol
-          )
 
         sig do
           override.returns(
