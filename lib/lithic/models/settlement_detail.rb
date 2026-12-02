@@ -110,9 +110,9 @@ module Lithic
       #   Globally unique identifier denoting the associated transaction. For settlement
       #   records with type `CLEARING`, `FINANCIAL`, or `NON_FINANCIAL`, this references a
       #   card transaction token. For settlement records with type `CHARGEBACK`,
-      #   `REPRESENTMENT`, `PREARBITRATION`, `ARBITRATION`, or `COLLABORATION`, this
-      #   references the dispute transaction token. May be null for certain settlement
-      #   types.
+      #   `REPRESENTMENT`, `FINAL_CHARGEBACK`, `PREARBITRATION`, `ARBITRATION`, or
+      #   `COLLABORATION`, this references the dispute transaction token. May be null for
+      #   certain settlement types.
       #
       #   @return [String, nil]
       required :transaction_token, String, nil?: true
@@ -125,7 +125,9 @@ module Lithic
       required :transactions_gross_amount, Integer
 
       # @!attribute type
-      #   The type of settlement record.
+      #   The type of settlement record. `FINAL_CHARGEBACK` applies to American Express
+      #   only, where the issuer disputes the second presentment and liability moves back
+      #   to the acquirer.
       #
       #   @return [Symbol, Lithic::Models::SettlementDetail::Type]
       required :type, enum: -> { Lithic::SettlementDetail::Type }
@@ -182,7 +184,7 @@ module Lithic
       #
       #   @param transactions_gross_amount [Integer] The total amount of settlement impacting transactions (excluding interchange, fe
       #
-      #   @param type [Symbol, Lithic::Models::SettlementDetail::Type] The type of settlement record.
+      #   @param type [Symbol, Lithic::Models::SettlementDetail::Type] The type of settlement record. `FINAL_CHARGEBACK` applies to American Express on
       #
       #   @param updated [Time] Date and time when the transaction first occurred. UTC time zone.
       #
@@ -219,7 +221,9 @@ module Lithic
         #   @param isa [Integer]
       end
 
-      # The type of settlement record.
+      # The type of settlement record. `FINAL_CHARGEBACK` applies to American Express
+      # only, where the issuer disputes the second presentment and liability moves back
+      # to the acquirer.
       #
       # @see Lithic::Models::SettlementDetail#type
       module Type
@@ -231,6 +235,7 @@ module Lithic
         CLEARING = :CLEARING
         COLLABORATION = :COLLABORATION
         FEE = :FEE
+        FINAL_CHARGEBACK = :FINAL_CHARGEBACK
         FINANCIAL = :FINANCIAL
         NON_FINANCIAL = :NON_FINANCIAL
         PREARBITRATION = :PREARBITRATION

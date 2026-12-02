@@ -89,9 +89,9 @@ module Lithic
       # Globally unique identifier denoting the associated transaction. For settlement
       # records with type `CLEARING`, `FINANCIAL`, or `NON_FINANCIAL`, this references a
       # card transaction token. For settlement records with type `CHARGEBACK`,
-      # `REPRESENTMENT`, `PREARBITRATION`, `ARBITRATION`, or `COLLABORATION`, this
-      # references the dispute transaction token. May be null for certain settlement
-      # types.
+      # `REPRESENTMENT`, `FINAL_CHARGEBACK`, `PREARBITRATION`, `ARBITRATION`, or
+      # `COLLABORATION`, this references the dispute transaction token. May be null for
+      # certain settlement types.
       sig { returns(T.nilable(String)) }
       attr_accessor :transaction_token
 
@@ -100,7 +100,9 @@ module Lithic
       sig { returns(Integer) }
       attr_accessor :transactions_gross_amount
 
-      # The type of settlement record.
+      # The type of settlement record. `FINAL_CHARGEBACK` applies to American Express
+      # only, where the issuer disputes the second presentment and liability moves back
+      # to the acquirer.
       sig { returns(Lithic::SettlementDetail::Type::TaggedSymbol) }
       attr_accessor :type
 
@@ -184,14 +186,16 @@ module Lithic
         # Globally unique identifier denoting the associated transaction. For settlement
         # records with type `CLEARING`, `FINANCIAL`, or `NON_FINANCIAL`, this references a
         # card transaction token. For settlement records with type `CHARGEBACK`,
-        # `REPRESENTMENT`, `PREARBITRATION`, `ARBITRATION`, or `COLLABORATION`, this
-        # references the dispute transaction token. May be null for certain settlement
-        # types.
+        # `REPRESENTMENT`, `FINAL_CHARGEBACK`, `PREARBITRATION`, `ARBITRATION`, or
+        # `COLLABORATION`, this references the dispute transaction token. May be null for
+        # certain settlement types.
         transaction_token:,
         # The total amount of settlement impacting transactions (excluding interchange,
         # fees, and disputes).
         transactions_gross_amount:,
-        # The type of settlement record.
+        # The type of settlement record. `FINAL_CHARGEBACK` applies to American Express
+        # only, where the issuer disputes the second presentment and liability moves back
+        # to the acquirer.
         type:,
         # Date and time when the transaction first occurred. UTC time zone.
         updated:,
@@ -285,7 +289,9 @@ module Lithic
         end
       end
 
-      # The type of settlement record.
+      # The type of settlement record. `FINAL_CHARGEBACK` applies to American Express
+      # only, where the issuer disputes the second presentment and liability moves back
+      # to the acquirer.
       module Type
         extend Lithic::Internal::Type::Enum
 
@@ -304,6 +310,8 @@ module Lithic
         COLLABORATION =
           T.let(:COLLABORATION, Lithic::SettlementDetail::Type::TaggedSymbol)
         FEE = T.let(:FEE, Lithic::SettlementDetail::Type::TaggedSymbol)
+        FINAL_CHARGEBACK =
+          T.let(:FINAL_CHARGEBACK, Lithic::SettlementDetail::Type::TaggedSymbol)
         FINANCIAL =
           T.let(:FINANCIAL, Lithic::SettlementDetail::Type::TaggedSymbol)
         NON_FINANCIAL =
