@@ -187,6 +187,7 @@ class Lithic::Test::Resources::AuthRules::V2Test < Lithic::Test::ResourceTest
     assert_pattern do
       case row
       in Lithic::Models::AuthRules::V2ListResultsResponse::AuthorizationResult
+      in Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult
       in Lithic::Models::AuthRules::V2ListResultsResponse::Authentication3DSResult
       in Lithic::Models::AuthRules::V2ListResultsResponse::TokenizationResult
       in Lithic::Models::AuthRules::V2ListResultsResponse::ACHResult

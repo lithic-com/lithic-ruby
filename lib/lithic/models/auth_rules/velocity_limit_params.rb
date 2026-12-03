@@ -13,10 +13,16 @@ module Lithic
         # @!attribute scope
         #   The scope the velocity is calculated for
         #
+        #   `PROGRAM` counts every transaction in the program. Velocity limit rules accept
+        #   it only on the ASA_FALLBACK_AUTHORIZATION event stream, with a period of at most
+        #   one day.
+        #
         #   @return [Symbol, Lithic::Models::AuthRules::VelocityLimitParams::Scope]
         required :scope, enum: -> { Lithic::AuthRules::VelocityLimitParams::Scope }
 
         # @!attribute filters
+        #   Tags are set after a transaction is decided, so `include_tags` and
+        #   `exclude_tags` don't filter the transaction being evaluated.
         #
         #   @return [Lithic::Models::AuthRules::VelocityLimitFilters, nil]
         optional :filters, -> { Lithic::AuthRules::VelocityLimitFilters }
@@ -66,7 +72,7 @@ module Lithic
         #
         #   @param scope [Symbol, Lithic::Models::AuthRules::VelocityLimitParams::Scope] The scope the velocity is calculated for
         #
-        #   @param filters [Lithic::Models::AuthRules::VelocityLimitFilters]
+        #   @param filters [Lithic::Models::AuthRules::VelocityLimitFilters] Tags are set after a transaction is decided, so `include_tags` and `exclude_tags
         #
         #   @param limit_amount [Integer, nil] The maximum amount of spend velocity allowed in the period in minor units (the s
         #
@@ -78,12 +84,17 @@ module Lithic
 
         # The scope the velocity is calculated for
         #
+        # `PROGRAM` counts every transaction in the program. Velocity limit rules accept
+        # it only on the ASA_FALLBACK_AUTHORIZATION event stream, with a period of at most
+        # one day.
+        #
         # @see Lithic::Models::AuthRules::VelocityLimitParams#scope
         module Scope
           extend Lithic::Internal::Type::Enum
 
           CARD = :CARD
           ACCOUNT = :ACCOUNT
+          PROGRAM = :PROGRAM
 
           # @!method self.values
           #   @return [Array<Symbol>]

@@ -205,13 +205,14 @@ module Lithic
             name: String
           }
 
-          type scope = :CARD | :ACCOUNT
+          type scope = :CARD | :ACCOUNT | :PROGRAM
 
           module Scope
             extend Lithic::Internal::Type::Enum
 
             CARD: :CARD
             ACCOUNT: :ACCOUNT
+            PROGRAM: :PROGRAM
 
             def self?.values: -> ::Array[Lithic::Models::AuthRules::RuleFeature::SpendVelocityFeature::scope]
           end

@@ -81,6 +81,10 @@ module Lithic
           attr_accessor :period
 
           # The scope the velocity is calculated for
+          #
+          # `PROGRAM` counts every transaction in the program. Velocity limit rules accept
+          # it only on the ASA_FALLBACK_AUTHORIZATION event stream, with a period of at most
+          # one day.
           sig do
             returns(
               Lithic::Models::AuthRules::V2RetrieveFeaturesResponse::Feature::Scope::TaggedSymbol
@@ -125,6 +129,10 @@ module Lithic
             # Velocity over the current day since 00:00 / 12 AM in Eastern Time
             period:,
             # The scope the velocity is calculated for
+            #
+            # `PROGRAM` counts every transaction in the program. Velocity limit rules accept
+            # it only on the ASA_FALLBACK_AUTHORIZATION event stream, with a period of at most
+            # one day.
             scope:,
             value:
           )
@@ -146,6 +154,10 @@ module Lithic
           end
 
           # The scope the velocity is calculated for
+          #
+          # `PROGRAM` counts every transaction in the program. Velocity limit rules accept
+          # it only on the ASA_FALLBACK_AUTHORIZATION event stream, with a period of at most
+          # one day.
           module Scope
             extend Lithic::Internal::Type::Enum
 
@@ -166,6 +178,11 @@ module Lithic
             ACCOUNT =
               T.let(
                 :ACCOUNT,
+                Lithic::Models::AuthRules::V2RetrieveFeaturesResponse::Feature::Scope::TaggedSymbol
+              )
+            PROGRAM =
+              T.let(
+                :PROGRAM,
                 Lithic::Models::AuthRules::V2RetrieveFeaturesResponse::Feature::Scope::TaggedSymbol
               )
 

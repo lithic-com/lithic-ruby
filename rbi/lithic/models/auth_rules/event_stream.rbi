@@ -40,6 +40,11 @@ module Lithic
             :ACH_PAYMENT_UPDATE,
             Lithic::AuthRules::EventStream::TaggedSymbol
           )
+        ASA_FALLBACK_AUTHORIZATION =
+          T.let(
+            :ASA_FALLBACK_AUTHORIZATION,
+            Lithic::AuthRules::EventStream::TaggedSymbol
+          )
 
         sig do
           override.returns(

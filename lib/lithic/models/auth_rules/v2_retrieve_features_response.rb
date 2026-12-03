@@ -38,6 +38,10 @@ module Lithic
           # @!attribute scope
           #   The scope the velocity is calculated for
           #
+          #   `PROGRAM` counts every transaction in the program. Velocity limit rules accept
+          #   it only on the ASA_FALLBACK_AUTHORIZATION event stream, with a period of at most
+          #   one day.
+          #
           #   @return [Symbol, Lithic::Models::AuthRules::V2RetrieveFeaturesResponse::Feature::Scope]
           required :scope, enum: -> { Lithic::Models::AuthRules::V2RetrieveFeaturesResponse::Feature::Scope }
 
@@ -47,6 +51,10 @@ module Lithic
           required :value, -> { Lithic::Models::AuthRules::V2RetrieveFeaturesResponse::Feature::Value }
 
           # @!method initialize(filters:, period:, scope:, value:)
+          #   Some parameter documentations has been truncated, see
+          #   {Lithic::Models::AuthRules::V2RetrieveFeaturesResponse::Feature} for more
+          #   details.
+          #
           #   @param filters [Lithic::Models::AuthRules::VelocityLimitFilters]
           #
           #   @param period [Lithic::Models::AuthRules::VelocityLimitPeriod::TrailingWindowObject, Lithic::Models::AuthRules::VelocityLimitPeriod::FixedWindowDay, Lithic::Models::AuthRules::VelocityLimitPeriod::FixedWindowWeek, Lithic::Models::AuthRules::VelocityLimitPeriod::FixedWindowMonth, Lithic::Models::AuthRules::VelocityLimitPeriod::FixedWindowYear] Velocity over the current day since 00:00 / 12 AM in Eastern Time
@@ -57,12 +65,17 @@ module Lithic
 
           # The scope the velocity is calculated for
           #
+          # `PROGRAM` counts every transaction in the program. Velocity limit rules accept
+          # it only on the ASA_FALLBACK_AUTHORIZATION event stream, with a period of at most
+          # one day.
+          #
           # @see Lithic::Models::AuthRules::V2RetrieveFeaturesResponse::Feature#scope
           module Scope
             extend Lithic::Internal::Type::Enum
 
             CARD = :CARD
             ACCOUNT = :ACCOUNT
+            PROGRAM = :PROGRAM
 
             # @!method self.values
             #   @return [Array<Symbol>]

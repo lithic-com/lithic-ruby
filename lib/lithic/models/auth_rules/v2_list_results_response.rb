@@ -11,6 +11,8 @@ module Lithic
 
         variant -> { Lithic::Models::AuthRules::V2ListResultsResponse::AuthorizationResult }
 
+        variant -> { Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult }
+
         variant -> { Lithic::Models::AuthRules::V2ListResultsResponse::Authentication3DSResult }
 
         variant -> { Lithic::Models::AuthRules::V2ListResultsResponse::TokenizationResult }
@@ -246,6 +248,305 @@ module Lithic
           # The state of the Auth Rule
           #
           # @see Lithic::Models::AuthRules::V2ListResultsResponse::AuthorizationResult#mode
+          module Mode
+            extend Lithic::Internal::Type::Enum
+
+            ACTIVE = :ACTIVE
+            INACTIVE = :INACTIVE
+
+            # @!method self.values
+            #   @return [Array<Symbol>]
+          end
+        end
+
+        class AsaFallbackAuthorizationResult < Lithic::Internal::Type::BaseModel
+          # @!attribute token
+          #   Globally unique identifier for the evaluation
+          #
+          #   @return [String]
+          required :token, String
+
+          # @!attribute actions
+          #   Actions returned by the rule evaluation
+          #
+          #   @return [Array<Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::DeclineActionAuthorization, Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::ChallengeActionAuthorization, Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::ApproveActionAsaFallbackAuthorization, Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::PartialApproveActionAsaFallbackAuthorization>]
+          required :actions,
+                   -> { Lithic::Internal::Type::ArrayOf[union: Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action] }
+
+          # @!attribute auth_rule_token
+          #   The Auth Rule token
+          #
+          #   @return [String]
+          required :auth_rule_token, String
+
+          # @!attribute evaluation_time
+          #   Timestamp of the rule evaluation
+          #
+          #   @return [Time]
+          required :evaluation_time, Time
+
+          # @!attribute event_stream
+          #   The event stream during which the rule was evaluated
+          #
+          #   @return [Symbol, :ASA_FALLBACK_AUTHORIZATION]
+          required :event_stream, const: :ASA_FALLBACK_AUTHORIZATION
+
+          # @!attribute event_token
+          #   Token of the event that triggered the evaluation
+          #
+          #   @return [String]
+          required :event_token, String
+
+          # @!attribute mode
+          #   The state of the Auth Rule
+          #
+          #   @return [Symbol, Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Mode]
+          required :mode,
+                   enum: -> { Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Mode }
+
+          # @!attribute rule_version
+          #   Version of the rule that was evaluated
+          #
+          #   @return [Integer]
+          required :rule_version, Integer
+
+          # @!attribute transaction_token
+          #   The token of the transaction that triggered the rule evaluation
+          #
+          #   @return [String, nil]
+          required :transaction_token, String, nil?: true
+
+          # @!method initialize(token:, actions:, auth_rule_token:, evaluation_time:, event_token:, mode:, rule_version:, transaction_token:, event_stream: :ASA_FALLBACK_AUTHORIZATION)
+          #   @param token [String] Globally unique identifier for the evaluation
+          #
+          #   @param actions [Array<Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::DeclineActionAuthorization, Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::ChallengeActionAuthorization, Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::ApproveActionAsaFallbackAuthorization, Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::PartialApproveActionAsaFallbackAuthorization>] Actions returned by the rule evaluation
+          #
+          #   @param auth_rule_token [String] The Auth Rule token
+          #
+          #   @param evaluation_time [Time] Timestamp of the rule evaluation
+          #
+          #   @param event_token [String] Token of the event that triggered the evaluation
+          #
+          #   @param mode [Symbol, Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Mode] The state of the Auth Rule
+          #
+          #   @param rule_version [Integer] Version of the rule that was evaluated
+          #
+          #   @param transaction_token [String, nil] The token of the transaction that triggered the rule evaluation
+          #
+          #   @param event_stream [Symbol, :ASA_FALLBACK_AUTHORIZATION] The event stream during which the rule was evaluated
+
+          # An applicable fallback rule approves the authorization unless it declines,
+          # challenges, or partially approves it, so this action does not change the
+          # outcome. It records the rule's explanation in the rule results.
+          module Action
+            extend Lithic::Internal::Type::Union
+
+            variant -> { Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::DeclineActionAuthorization }
+
+            variant -> { Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::ChallengeActionAuthorization }
+
+            # An applicable fallback rule approves the authorization unless it declines, challenges, or partially approves it, so this action does not change the outcome. It records the rule's explanation in the rule results.
+            variant -> { Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::ApproveActionAsaFallbackAuthorization }
+
+            variant -> { Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::PartialApproveActionAsaFallbackAuthorization }
+
+            class DeclineActionAuthorization < Lithic::Internal::Type::BaseModel
+              # @!attribute code
+              #   The detailed result code explaining the specific reason for the decline
+              #
+              #   @return [Symbol, Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::DeclineActionAuthorization::Code]
+              required :code,
+                       enum: -> { Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::DeclineActionAuthorization::Code }
+
+              # @!attribute type
+              #
+              #   @return [Symbol, Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::DeclineActionAuthorization::Type]
+              required :type,
+                       enum: -> { Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::DeclineActionAuthorization::Type }
+
+              # @!method initialize(code:, type:)
+              #   @param code [Symbol, Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::DeclineActionAuthorization::Code] The detailed result code explaining the specific reason for the decline
+              #
+              #   @param type [Symbol, Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::DeclineActionAuthorization::Type]
+
+              # The detailed result code explaining the specific reason for the decline
+              #
+              # @see Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::DeclineActionAuthorization#code
+              module Code
+                extend Lithic::Internal::Type::Enum
+
+                ACCOUNT_DAILY_SPEND_LIMIT_EXCEEDED = :ACCOUNT_DAILY_SPEND_LIMIT_EXCEEDED
+                ACCOUNT_DELINQUENT = :ACCOUNT_DELINQUENT
+                ACCOUNT_INACTIVE = :ACCOUNT_INACTIVE
+                ACCOUNT_LIFETIME_SPEND_LIMIT_EXCEEDED = :ACCOUNT_LIFETIME_SPEND_LIMIT_EXCEEDED
+                ACCOUNT_MONTHLY_SPEND_LIMIT_EXCEEDED = :ACCOUNT_MONTHLY_SPEND_LIMIT_EXCEEDED
+                ACCOUNT_PAUSED = :ACCOUNT_PAUSED
+                ACCOUNT_UNDER_REVIEW = :ACCOUNT_UNDER_REVIEW
+                ADDRESS_INCORRECT = :ADDRESS_INCORRECT
+                APPROVED = :APPROVED
+                AUTH_RULE_ALLOWED_COUNTRY = :AUTH_RULE_ALLOWED_COUNTRY
+                AUTH_RULE_ALLOWED_MCC = :AUTH_RULE_ALLOWED_MCC
+                AUTH_RULE_BLOCKED_COUNTRY = :AUTH_RULE_BLOCKED_COUNTRY
+                AUTH_RULE_BLOCKED_MCC = :AUTH_RULE_BLOCKED_MCC
+                AUTH_RULE = :AUTH_RULE
+                CARD_CLOSED = :CARD_CLOSED
+                CARD_CRYPTOGRAM_VALIDATION_FAILURE = :CARD_CRYPTOGRAM_VALIDATION_FAILURE
+                CARD_EXPIRED = :CARD_EXPIRED
+                CARD_EXPIRY_DATE_INCORRECT = :CARD_EXPIRY_DATE_INCORRECT
+                CARD_INVALID = :CARD_INVALID
+                CARD_NOT_ACTIVATED = :CARD_NOT_ACTIVATED
+                CARD_PAUSED = :CARD_PAUSED
+                CARD_PIN_INCORRECT = :CARD_PIN_INCORRECT
+                CARD_RESTRICTED = :CARD_RESTRICTED
+                CARD_SECURITY_CODE_INCORRECT = :CARD_SECURITY_CODE_INCORRECT
+                CARD_SPEND_LIMIT_EXCEEDED = :CARD_SPEND_LIMIT_EXCEEDED
+                CONTACT_CARD_ISSUER = :CONTACT_CARD_ISSUER
+                CUSTOMER_ASA_TIMEOUT = :CUSTOMER_ASA_TIMEOUT
+                CUSTOM_ASA_RESULT = :CUSTOM_ASA_RESULT
+                DECLINED = :DECLINED
+                DO_NOT_HONOR = :DO_NOT_HONOR
+                DRIVER_NUMBER_INVALID = :DRIVER_NUMBER_INVALID
+                FORMAT_ERROR = :FORMAT_ERROR
+                INSUFFICIENT_FUNDING_SOURCE_BALANCE = :INSUFFICIENT_FUNDING_SOURCE_BALANCE
+                INSUFFICIENT_FUNDS = :INSUFFICIENT_FUNDS
+                LITHIC_SYSTEM_ERROR = :LITHIC_SYSTEM_ERROR
+                LITHIC_SYSTEM_RATE_LIMIT = :LITHIC_SYSTEM_RATE_LIMIT
+                MALFORMED_ASA_RESPONSE = :MALFORMED_ASA_RESPONSE
+                MERCHANT_INVALID = :MERCHANT_INVALID
+                MERCHANT_LOCKED_CARD_ATTEMPTED_ELSEWHERE = :MERCHANT_LOCKED_CARD_ATTEMPTED_ELSEWHERE
+                MERCHANT_NOT_PERMITTED = :MERCHANT_NOT_PERMITTED
+                OVER_REVERSAL_ATTEMPTED = :OVER_REVERSAL_ATTEMPTED
+                PIN_BLOCKED = :PIN_BLOCKED
+                PROGRAM_CARD_SPEND_LIMIT_EXCEEDED = :PROGRAM_CARD_SPEND_LIMIT_EXCEEDED
+                PROGRAM_SUSPENDED = :PROGRAM_SUSPENDED
+                PROGRAM_USAGE_RESTRICTION = :PROGRAM_USAGE_RESTRICTION
+                REVERSAL_UNMATCHED = :REVERSAL_UNMATCHED
+                SCA_REQUIRED = :SCA_REQUIRED
+                SECURITY_VIOLATION = :SECURITY_VIOLATION
+                SINGLE_USE_CARD_REATTEMPTED = :SINGLE_USE_CARD_REATTEMPTED
+                SUSPECTED_FRAUD = :SUSPECTED_FRAUD
+                TRANSACTION_INVALID = :TRANSACTION_INVALID
+                TRANSACTION_NOT_PERMITTED_TO_ACQUIRER_OR_TERMINAL = :TRANSACTION_NOT_PERMITTED_TO_ACQUIRER_OR_TERMINAL
+                TRANSACTION_NOT_PERMITTED_TO_ISSUER_OR_CARDHOLDER = :TRANSACTION_NOT_PERMITTED_TO_ISSUER_OR_CARDHOLDER
+                TRANSACTION_PREVIOUSLY_COMPLETED = :TRANSACTION_PREVIOUSLY_COMPLETED
+                UNAUTHORIZED_MERCHANT = :UNAUTHORIZED_MERCHANT
+                VEHICLE_NUMBER_INVALID = :VEHICLE_NUMBER_INVALID
+                CARDHOLDER_CHALLENGED = :CARDHOLDER_CHALLENGED
+                CARDHOLDER_CHALLENGE_FAILED = :CARDHOLDER_CHALLENGE_FAILED
+
+                # @!method self.values
+                #   @return [Array<Symbol>]
+              end
+
+              # @see Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::DeclineActionAuthorization#type
+              module Type
+                extend Lithic::Internal::Type::Enum
+
+                DECLINE = :DECLINE
+
+                # @!method self.values
+                #   @return [Array<Symbol>]
+              end
+            end
+
+            class ChallengeActionAuthorization < Lithic::Internal::Type::BaseModel
+              # @!attribute type
+              #
+              #   @return [Symbol, Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::ChallengeActionAuthorization::Type]
+              required :type,
+                       enum: -> { Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::ChallengeActionAuthorization::Type }
+
+              # @!method initialize(type:)
+              #   @param type [Symbol, Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::ChallengeActionAuthorization::Type]
+
+              # @see Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::ChallengeActionAuthorization#type
+              module Type
+                extend Lithic::Internal::Type::Enum
+
+                CHALLENGE = :CHALLENGE
+
+                # @!method self.values
+                #   @return [Array<Symbol>]
+              end
+            end
+
+            class ApproveActionAsaFallbackAuthorization < Lithic::Internal::Type::BaseModel
+              # @!attribute type
+              #
+              #   @return [Symbol, Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::ApproveActionAsaFallbackAuthorization::Type]
+              required :type,
+                       enum: -> { Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::ApproveActionAsaFallbackAuthorization::Type }
+
+              # @!attribute explanation
+              #   Optional explanation for why this action was taken
+              #
+              #   @return [String, nil]
+              optional :explanation, String
+
+              # @!method initialize(type:, explanation: nil)
+              #   An applicable fallback rule approves the authorization unless it declines,
+              #   challenges, or partially approves it, so this action does not change the
+              #   outcome. It records the rule's explanation in the rule results.
+              #
+              #   @param type [Symbol, Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::ApproveActionAsaFallbackAuthorization::Type]
+              #
+              #   @param explanation [String] Optional explanation for why this action was taken
+
+              # @see Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::ApproveActionAsaFallbackAuthorization#type
+              module Type
+                extend Lithic::Internal::Type::Enum
+
+                APPROVE = :APPROVE
+
+                # @!method self.values
+                #   @return [Array<Symbol>]
+              end
+            end
+
+            class PartialApproveActionAsaFallbackAuthorization < Lithic::Internal::Type::BaseModel
+              # @!attribute approved_amount
+              #   The amount approved, in the smallest unit of the cardholder billing currency
+              #
+              #   @return [Integer]
+              required :approved_amount, Integer
+
+              # @!attribute type
+              #
+              #   @return [Symbol, Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::PartialApproveActionAsaFallbackAuthorization::Type]
+              required :type,
+                       enum: -> { Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::PartialApproveActionAsaFallbackAuthorization::Type }
+
+              # @!attribute explanation
+              #   Optional explanation for why this action was taken
+              #
+              #   @return [String, nil]
+              optional :explanation, String
+
+              # @!method initialize(approved_amount:, type:, explanation: nil)
+              #   @param approved_amount [Integer] The amount approved, in the smallest unit of the cardholder billing currency
+              #
+              #   @param type [Symbol, Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::PartialApproveActionAsaFallbackAuthorization::Type]
+              #
+              #   @param explanation [String] Optional explanation for why this action was taken
+
+              # @see Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::PartialApproveActionAsaFallbackAuthorization#type
+              module Type
+                extend Lithic::Internal::Type::Enum
+
+                PARTIAL_APPROVE = :PARTIAL_APPROVE
+
+                # @!method self.values
+                #   @return [Array<Symbol>]
+              end
+            end
+
+            # @!method self.variants
+            #   @return [Array(Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::DeclineActionAuthorization, Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::ChallengeActionAuthorization, Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::ApproveActionAsaFallbackAuthorization, Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::PartialApproveActionAsaFallbackAuthorization)]
+          end
+
+          # The state of the Auth Rule
+          #
+          # @see Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult#mode
           module Mode
             extend Lithic::Internal::Type::Enum
 
@@ -1309,7 +1610,7 @@ module Lithic
         end
 
         # @!method self.variants
-        #   @return [Array(Lithic::Models::AuthRules::V2ListResultsResponse::AuthorizationResult, Lithic::Models::AuthRules::V2ListResultsResponse::Authentication3DSResult, Lithic::Models::AuthRules::V2ListResultsResponse::TokenizationResult, Lithic::Models::AuthRules::V2ListResultsResponse::ACHResult, Lithic::Models::AuthRules::V2ListResultsResponse::CardTransactionUpdateResult, Lithic::Models::AuthRules::V2ListResultsResponse::ACHPaymentUpdateResult)]
+        #   @return [Array(Lithic::Models::AuthRules::V2ListResultsResponse::AuthorizationResult, Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult, Lithic::Models::AuthRules::V2ListResultsResponse::Authentication3DSResult, Lithic::Models::AuthRules::V2ListResultsResponse::TokenizationResult, Lithic::Models::AuthRules::V2ListResultsResponse::ACHResult, Lithic::Models::AuthRules::V2ListResultsResponse::CardTransactionUpdateResult, Lithic::Models::AuthRules::V2ListResultsResponse::ACHPaymentUpdateResult)]
       end
     end
   end

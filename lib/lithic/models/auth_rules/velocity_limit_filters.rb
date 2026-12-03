@@ -19,6 +19,14 @@ module Lithic
         #   @return [Array<String>, nil]
         optional :exclude_mccs, Lithic::Internal::Type::ArrayOf[String], nil?: true
 
+        # @!attribute exclude_tags
+        #   Tag key-value pairs to exclude from the velocity calculation. Transactions
+        #   matching all specified tag key-value pairs will be excluded from the calculated
+        #   velocity.
+        #
+        #   @return [Hash{Symbol=>String}, nil]
+        optional :exclude_tags, Lithic::Internal::Type::HashOf[String], nil?: true
+
         # @!attribute include_countries
         #   ISO-3166-1 alpha-3 Country Codes to include in the velocity calculation.
         #   Transactions not matching any of the provided will not be included in the
@@ -45,7 +53,15 @@ module Lithic
                  },
                  nil?: true
 
-        # @!method initialize(exclude_countries: nil, exclude_mccs: nil, include_countries: nil, include_mccs: nil, include_pan_entry_modes: nil)
+        # @!attribute include_tags
+        #   Tag key-value pairs to include in the velocity calculation. Only transactions
+        #   matching all specified tag key-value pairs will be included in the calculated
+        #   velocity.
+        #
+        #   @return [Hash{Symbol=>String}, nil]
+        optional :include_tags, Lithic::Internal::Type::HashOf[String], nil?: true
+
+        # @!method initialize(exclude_countries: nil, exclude_mccs: nil, exclude_tags: nil, include_countries: nil, include_mccs: nil, include_pan_entry_modes: nil, include_tags: nil)
         #   Some parameter documentations has been truncated, see
         #   {Lithic::Models::AuthRules::VelocityLimitFilters} for more details.
         #
@@ -53,11 +69,15 @@ module Lithic
         #
         #   @param exclude_mccs [Array<String>, nil] Merchant Category Codes to exclude from the velocity calculation. Transactions m
         #
+        #   @param exclude_tags [Hash{Symbol=>String}, nil] Tag key-value pairs to exclude from the velocity calculation. Transactions match
+        #
         #   @param include_countries [Array<String>, nil] ISO-3166-1 alpha-3 Country Codes to include in the velocity calculation. Transac
         #
         #   @param include_mccs [Array<String>, nil] Merchant Category Codes to include in the velocity calculation. Transactions not
         #
         #   @param include_pan_entry_modes [Array<Symbol, Lithic::Models::AuthRules::VelocityLimitFilters::IncludePanEntryMode>, nil] PAN entry modes to include in the velocity calculation. Transactions not matchin
+        #
+        #   @param include_tags [Hash{Symbol=>String}, nil] Tag key-value pairs to include in the velocity calculation. Only transactions ma
 
         module IncludePanEntryMode
           extend Lithic::Internal::Type::Enum

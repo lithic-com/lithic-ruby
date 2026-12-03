@@ -8,7 +8,7 @@ module Lithic
       # feature provides to the rule at evaluation time.
       #
       # - `AUTHORIZATION`: The authorization request being evaluated. Only available for
-      #   AUTHORIZATION event stream rules.
+      #   AUTHORIZATION and ASA_FALLBACK_AUTHORIZATION event stream rules.
       # - `AUTHENTICATION`: The 3DS authentication request being evaluated. Only
       #   available for THREE_DS_AUTHENTICATION event stream rules.
       # - `TOKENIZATION`: The tokenization request being evaluated. Only available for
@@ -22,29 +22,32 @@ module Lithic
       # - `EXTERNAL_BANK_ACCOUNT`: The external bank account tied to the ACH payment
       #   being evaluated. Only available for ACH_PAYMENT_UPDATE event stream rules.
       # - `CARD`: The card associated with the event. Available for AUTHORIZATION,
-      #   THREE_DS_AUTHENTICATION, and CARD_TRANSACTION_UPDATE event stream rules.
+      #   ASA_FALLBACK_AUTHORIZATION, THREE_DS_AUTHENTICATION, and
+      #   CARD_TRANSACTION_UPDATE event stream rules.
       # - `ACCOUNT_HOLDER`: The account holder associated with the event. Available for
-      #   AUTHORIZATION, THREE_DS_AUTHENTICATION, CARD_TRANSACTION_UPDATE, and
-      #   ACH_PAYMENT_UPDATE event stream rules.
+      #   AUTHORIZATION, ASA_FALLBACK_AUTHORIZATION, THREE_DS_AUTHENTICATION,
+      #   CARD_TRANSACTION_UPDATE, and ACH_PAYMENT_UPDATE event stream rules.
       # - `IP_METADATA`: IP address metadata for the request. Available for
       #   THREE_DS_AUTHENTICATION event stream rules.
-      # - `SPEND_VELOCITY`: Spend velocity data for the card or account. Requires
-      #   `scope`, `period`, and optionally `filters` to configure the velocity
-      #   calculation. Available for AUTHORIZATION and CARD_TRANSACTION_UPDATE event
-      #   stream rules.
+      # - `SPEND_VELOCITY`: Spend velocity data for the card, account, or program.
+      #   `PROGRAM` is supported on ASA_FALLBACK_AUTHORIZATION rules, where its period
+      #   is limited to one day. Requires `scope`, `period`, and optionally `filters` to
+      #   configure the velocity calculation. Available for AUTHORIZATION,
+      #   ASA_FALLBACK_AUTHORIZATION, and CARD_TRANSACTION_UPDATE event stream rules.
       # - `PAYMENT_VELOCITY`: ACH payment velocity data, aggregated over the given
       #   scope. Requires `scope`, `period`, and optionally `filters` to configure the
       #   velocity calculation. Available for ACH_PAYMENT_UPDATE event stream rules.
       # - `CONSECUTIVE_DECLINES`: The number of consecutive declined transactions since
       #   the last approval for the card or account. Requires `scope`. Available for
-      #   AUTHORIZATION and CARD_TRANSACTION_UPDATE event stream rules.
+      #   AUTHORIZATION, ASA_FALLBACK_AUTHORIZATION, and CARD_TRANSACTION_UPDATE event
+      #   stream rules.
       # - `ACH_PAYMENT_HISTORY`: Windowed settled-amount statistics derived from the
       #   financial account's ACH payment history. Requires `scope`. Available for
       #   ACH_PAYMENT_UPDATE event stream rules.
       # - `TRANSACTION_HISTORY_SIGNALS`: Behavioral feature state derived from the
       #   entity's transaction history. Requires `scope` to specify whether to load
-      #   card, account, or business account history. Available for AUTHORIZATION and
-      #   CARD_TRANSACTION_UPDATE event stream rules.
+      #   card, account, or business account history. Available for AUTHORIZATION,
+      #   ASA_FALLBACK_AUTHORIZATION, and CARD_TRANSACTION_UPDATE event stream rules.
       module RuleFeature
         extend Lithic::Internal::Type::Union
 
@@ -268,6 +271,10 @@ module Lithic
           # @!attribute scope
           #   The scope the velocity is calculated for
           #
+          #   `PROGRAM` counts every transaction in the program. Velocity limit rules accept
+          #   it only on the ASA_FALLBACK_AUTHORIZATION event stream, with a period of at most
+          #   one day.
+          #
           #   @return [Symbol, Lithic::Models::AuthRules::RuleFeature::SpendVelocityFeature::Scope]
           required :scope, enum: -> { Lithic::AuthRules::RuleFeature::SpendVelocityFeature::Scope }
 
@@ -288,6 +295,9 @@ module Lithic
           optional :name, String
 
           # @!method initialize(period:, scope:, filters: nil, name: nil, type: :SPEND_VELOCITY)
+          #   Some parameter documentations has been truncated, see
+          #   {Lithic::Models::AuthRules::RuleFeature::SpendVelocityFeature} for more details.
+          #
           #   @param period [Lithic::Models::AuthRules::VelocityLimitPeriod::TrailingWindowObject, Lithic::Models::AuthRules::VelocityLimitPeriod::FixedWindowDay, Lithic::Models::AuthRules::VelocityLimitPeriod::FixedWindowWeek, Lithic::Models::AuthRules::VelocityLimitPeriod::FixedWindowMonth, Lithic::Models::AuthRules::VelocityLimitPeriod::FixedWindowYear] Velocity over the current day since 00:00 / 12 AM in Eastern Time
           #
           #   @param scope [Symbol, Lithic::Models::AuthRules::RuleFeature::SpendVelocityFeature::Scope] The scope the velocity is calculated for
@@ -300,12 +310,17 @@ module Lithic
 
           # The scope the velocity is calculated for
           #
+          # `PROGRAM` counts every transaction in the program. Velocity limit rules accept
+          # it only on the ASA_FALLBACK_AUTHORIZATION event stream, with a period of at most
+          # one day.
+          #
           # @see Lithic::Models::AuthRules::RuleFeature::SpendVelocityFeature#scope
           module Scope
             extend Lithic::Internal::Type::Enum
 
             CARD = :CARD
             ACCOUNT = :ACCOUNT
+            PROGRAM = :PROGRAM
 
             # @!method self.values
             #   @return [Array<Symbol>]

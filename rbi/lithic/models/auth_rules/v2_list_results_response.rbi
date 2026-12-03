@@ -11,6 +11,7 @@ module Lithic
           T.type_alias do
             T.any(
               Lithic::Models::AuthRules::V2ListResultsResponse::AuthorizationResult,
+              Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult,
               Lithic::Models::AuthRules::V2ListResultsResponse::Authentication3DSResult,
               Lithic::Models::AuthRules::V2ListResultsResponse::TokenizationResult,
               Lithic::Models::AuthRules::V2ListResultsResponse::ACHResult,
@@ -675,6 +676,822 @@ module Lithic
               override.returns(
                 T::Array[
                   Lithic::Models::AuthRules::V2ListResultsResponse::AuthorizationResult::Mode::TaggedSymbol
+                ]
+              )
+            end
+            def self.values
+            end
+          end
+        end
+
+        class AsaFallbackAuthorizationResult < Lithic::Internal::Type::BaseModel
+          OrHash =
+            T.type_alias do
+              T.any(
+                Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult,
+                Lithic::Internal::AnyHash
+              )
+            end
+
+          # Globally unique identifier for the evaluation
+          sig { returns(String) }
+          attr_accessor :token
+
+          # Actions returned by the rule evaluation
+          sig do
+            returns(
+              T::Array[
+                Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::Variants
+              ]
+            )
+          end
+          attr_accessor :actions
+
+          # The Auth Rule token
+          sig { returns(String) }
+          attr_accessor :auth_rule_token
+
+          # Timestamp of the rule evaluation
+          sig { returns(Time) }
+          attr_accessor :evaluation_time
+
+          # The event stream during which the rule was evaluated
+          sig { returns(Symbol) }
+          attr_accessor :event_stream
+
+          # Token of the event that triggered the evaluation
+          sig { returns(String) }
+          attr_accessor :event_token
+
+          # The state of the Auth Rule
+          sig do
+            returns(
+              Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Mode::TaggedSymbol
+            )
+          end
+          attr_accessor :mode
+
+          # Version of the rule that was evaluated
+          sig { returns(Integer) }
+          attr_accessor :rule_version
+
+          # The token of the transaction that triggered the rule evaluation
+          sig { returns(T.nilable(String)) }
+          attr_accessor :transaction_token
+
+          sig do
+            params(
+              token: String,
+              actions:
+                T::Array[
+                  T.any(
+                    Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::DeclineActionAuthorization::OrHash,
+                    Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::ChallengeActionAuthorization::OrHash,
+                    Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::ApproveActionAsaFallbackAuthorization::OrHash,
+                    Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::PartialApproveActionAsaFallbackAuthorization::OrHash
+                  )
+                ],
+              auth_rule_token: String,
+              evaluation_time: Time,
+              event_token: String,
+              mode:
+                Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Mode::OrSymbol,
+              rule_version: Integer,
+              transaction_token: T.nilable(String),
+              event_stream: Symbol
+            ).returns(T.attached_class)
+          end
+          def self.new(
+            # Globally unique identifier for the evaluation
+            token:,
+            # Actions returned by the rule evaluation
+            actions:,
+            # The Auth Rule token
+            auth_rule_token:,
+            # Timestamp of the rule evaluation
+            evaluation_time:,
+            # Token of the event that triggered the evaluation
+            event_token:,
+            # The state of the Auth Rule
+            mode:,
+            # Version of the rule that was evaluated
+            rule_version:,
+            # The token of the transaction that triggered the rule evaluation
+            transaction_token:,
+            # The event stream during which the rule was evaluated
+            event_stream: :ASA_FALLBACK_AUTHORIZATION
+          )
+          end
+
+          sig do
+            override.returns(
+              {
+                token: String,
+                actions:
+                  T::Array[
+                    Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::Variants
+                  ],
+                auth_rule_token: String,
+                evaluation_time: Time,
+                event_stream: Symbol,
+                event_token: String,
+                mode:
+                  Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Mode::TaggedSymbol,
+                rule_version: Integer,
+                transaction_token: T.nilable(String)
+              }
+            )
+          end
+          def to_hash
+          end
+
+          # An applicable fallback rule approves the authorization unless it declines,
+          # challenges, or partially approves it, so this action does not change the
+          # outcome. It records the rule's explanation in the rule results.
+          module Action
+            extend Lithic::Internal::Type::Union
+
+            Variants =
+              T.type_alias do
+                T.any(
+                  Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::DeclineActionAuthorization,
+                  Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::ChallengeActionAuthorization,
+                  Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::ApproveActionAsaFallbackAuthorization,
+                  Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::PartialApproveActionAsaFallbackAuthorization
+                )
+              end
+
+            class DeclineActionAuthorization < Lithic::Internal::Type::BaseModel
+              OrHash =
+                T.type_alias do
+                  T.any(
+                    Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::DeclineActionAuthorization,
+                    Lithic::Internal::AnyHash
+                  )
+                end
+
+              # The detailed result code explaining the specific reason for the decline
+              sig do
+                returns(
+                  Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::DeclineActionAuthorization::Code::TaggedSymbol
+                )
+              end
+              attr_accessor :code
+
+              sig do
+                returns(
+                  Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::DeclineActionAuthorization::Type::TaggedSymbol
+                )
+              end
+              attr_accessor :type
+
+              sig do
+                params(
+                  code:
+                    Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::DeclineActionAuthorization::Code::OrSymbol,
+                  type:
+                    Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::DeclineActionAuthorization::Type::OrSymbol
+                ).returns(T.attached_class)
+              end
+              def self.new(
+                # The detailed result code explaining the specific reason for the decline
+                code:,
+                type:
+              )
+              end
+
+              sig do
+                override.returns(
+                  {
+                    code:
+                      Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::DeclineActionAuthorization::Code::TaggedSymbol,
+                    type:
+                      Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::DeclineActionAuthorization::Type::TaggedSymbol
+                  }
+                )
+              end
+              def to_hash
+              end
+
+              # The detailed result code explaining the specific reason for the decline
+              module Code
+                extend Lithic::Internal::Type::Enum
+
+                TaggedSymbol =
+                  T.type_alias do
+                    T.all(
+                      Symbol,
+                      Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::DeclineActionAuthorization::Code
+                    )
+                  end
+                OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+                ACCOUNT_DAILY_SPEND_LIMIT_EXCEEDED =
+                  T.let(
+                    :ACCOUNT_DAILY_SPEND_LIMIT_EXCEEDED,
+                    Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::DeclineActionAuthorization::Code::TaggedSymbol
+                  )
+                ACCOUNT_DELINQUENT =
+                  T.let(
+                    :ACCOUNT_DELINQUENT,
+                    Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::DeclineActionAuthorization::Code::TaggedSymbol
+                  )
+                ACCOUNT_INACTIVE =
+                  T.let(
+                    :ACCOUNT_INACTIVE,
+                    Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::DeclineActionAuthorization::Code::TaggedSymbol
+                  )
+                ACCOUNT_LIFETIME_SPEND_LIMIT_EXCEEDED =
+                  T.let(
+                    :ACCOUNT_LIFETIME_SPEND_LIMIT_EXCEEDED,
+                    Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::DeclineActionAuthorization::Code::TaggedSymbol
+                  )
+                ACCOUNT_MONTHLY_SPEND_LIMIT_EXCEEDED =
+                  T.let(
+                    :ACCOUNT_MONTHLY_SPEND_LIMIT_EXCEEDED,
+                    Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::DeclineActionAuthorization::Code::TaggedSymbol
+                  )
+                ACCOUNT_PAUSED =
+                  T.let(
+                    :ACCOUNT_PAUSED,
+                    Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::DeclineActionAuthorization::Code::TaggedSymbol
+                  )
+                ACCOUNT_UNDER_REVIEW =
+                  T.let(
+                    :ACCOUNT_UNDER_REVIEW,
+                    Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::DeclineActionAuthorization::Code::TaggedSymbol
+                  )
+                ADDRESS_INCORRECT =
+                  T.let(
+                    :ADDRESS_INCORRECT,
+                    Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::DeclineActionAuthorization::Code::TaggedSymbol
+                  )
+                APPROVED =
+                  T.let(
+                    :APPROVED,
+                    Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::DeclineActionAuthorization::Code::TaggedSymbol
+                  )
+                AUTH_RULE_ALLOWED_COUNTRY =
+                  T.let(
+                    :AUTH_RULE_ALLOWED_COUNTRY,
+                    Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::DeclineActionAuthorization::Code::TaggedSymbol
+                  )
+                AUTH_RULE_ALLOWED_MCC =
+                  T.let(
+                    :AUTH_RULE_ALLOWED_MCC,
+                    Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::DeclineActionAuthorization::Code::TaggedSymbol
+                  )
+                AUTH_RULE_BLOCKED_COUNTRY =
+                  T.let(
+                    :AUTH_RULE_BLOCKED_COUNTRY,
+                    Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::DeclineActionAuthorization::Code::TaggedSymbol
+                  )
+                AUTH_RULE_BLOCKED_MCC =
+                  T.let(
+                    :AUTH_RULE_BLOCKED_MCC,
+                    Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::DeclineActionAuthorization::Code::TaggedSymbol
+                  )
+                AUTH_RULE =
+                  T.let(
+                    :AUTH_RULE,
+                    Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::DeclineActionAuthorization::Code::TaggedSymbol
+                  )
+                CARD_CLOSED =
+                  T.let(
+                    :CARD_CLOSED,
+                    Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::DeclineActionAuthorization::Code::TaggedSymbol
+                  )
+                CARD_CRYPTOGRAM_VALIDATION_FAILURE =
+                  T.let(
+                    :CARD_CRYPTOGRAM_VALIDATION_FAILURE,
+                    Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::DeclineActionAuthorization::Code::TaggedSymbol
+                  )
+                CARD_EXPIRED =
+                  T.let(
+                    :CARD_EXPIRED,
+                    Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::DeclineActionAuthorization::Code::TaggedSymbol
+                  )
+                CARD_EXPIRY_DATE_INCORRECT =
+                  T.let(
+                    :CARD_EXPIRY_DATE_INCORRECT,
+                    Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::DeclineActionAuthorization::Code::TaggedSymbol
+                  )
+                CARD_INVALID =
+                  T.let(
+                    :CARD_INVALID,
+                    Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::DeclineActionAuthorization::Code::TaggedSymbol
+                  )
+                CARD_NOT_ACTIVATED =
+                  T.let(
+                    :CARD_NOT_ACTIVATED,
+                    Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::DeclineActionAuthorization::Code::TaggedSymbol
+                  )
+                CARD_PAUSED =
+                  T.let(
+                    :CARD_PAUSED,
+                    Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::DeclineActionAuthorization::Code::TaggedSymbol
+                  )
+                CARD_PIN_INCORRECT =
+                  T.let(
+                    :CARD_PIN_INCORRECT,
+                    Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::DeclineActionAuthorization::Code::TaggedSymbol
+                  )
+                CARD_RESTRICTED =
+                  T.let(
+                    :CARD_RESTRICTED,
+                    Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::DeclineActionAuthorization::Code::TaggedSymbol
+                  )
+                CARD_SECURITY_CODE_INCORRECT =
+                  T.let(
+                    :CARD_SECURITY_CODE_INCORRECT,
+                    Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::DeclineActionAuthorization::Code::TaggedSymbol
+                  )
+                CARD_SPEND_LIMIT_EXCEEDED =
+                  T.let(
+                    :CARD_SPEND_LIMIT_EXCEEDED,
+                    Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::DeclineActionAuthorization::Code::TaggedSymbol
+                  )
+                CONTACT_CARD_ISSUER =
+                  T.let(
+                    :CONTACT_CARD_ISSUER,
+                    Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::DeclineActionAuthorization::Code::TaggedSymbol
+                  )
+                CUSTOMER_ASA_TIMEOUT =
+                  T.let(
+                    :CUSTOMER_ASA_TIMEOUT,
+                    Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::DeclineActionAuthorization::Code::TaggedSymbol
+                  )
+                CUSTOM_ASA_RESULT =
+                  T.let(
+                    :CUSTOM_ASA_RESULT,
+                    Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::DeclineActionAuthorization::Code::TaggedSymbol
+                  )
+                DECLINED =
+                  T.let(
+                    :DECLINED,
+                    Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::DeclineActionAuthorization::Code::TaggedSymbol
+                  )
+                DO_NOT_HONOR =
+                  T.let(
+                    :DO_NOT_HONOR,
+                    Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::DeclineActionAuthorization::Code::TaggedSymbol
+                  )
+                DRIVER_NUMBER_INVALID =
+                  T.let(
+                    :DRIVER_NUMBER_INVALID,
+                    Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::DeclineActionAuthorization::Code::TaggedSymbol
+                  )
+                FORMAT_ERROR =
+                  T.let(
+                    :FORMAT_ERROR,
+                    Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::DeclineActionAuthorization::Code::TaggedSymbol
+                  )
+                INSUFFICIENT_FUNDING_SOURCE_BALANCE =
+                  T.let(
+                    :INSUFFICIENT_FUNDING_SOURCE_BALANCE,
+                    Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::DeclineActionAuthorization::Code::TaggedSymbol
+                  )
+                INSUFFICIENT_FUNDS =
+                  T.let(
+                    :INSUFFICIENT_FUNDS,
+                    Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::DeclineActionAuthorization::Code::TaggedSymbol
+                  )
+                LITHIC_SYSTEM_ERROR =
+                  T.let(
+                    :LITHIC_SYSTEM_ERROR,
+                    Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::DeclineActionAuthorization::Code::TaggedSymbol
+                  )
+                LITHIC_SYSTEM_RATE_LIMIT =
+                  T.let(
+                    :LITHIC_SYSTEM_RATE_LIMIT,
+                    Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::DeclineActionAuthorization::Code::TaggedSymbol
+                  )
+                MALFORMED_ASA_RESPONSE =
+                  T.let(
+                    :MALFORMED_ASA_RESPONSE,
+                    Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::DeclineActionAuthorization::Code::TaggedSymbol
+                  )
+                MERCHANT_INVALID =
+                  T.let(
+                    :MERCHANT_INVALID,
+                    Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::DeclineActionAuthorization::Code::TaggedSymbol
+                  )
+                MERCHANT_LOCKED_CARD_ATTEMPTED_ELSEWHERE =
+                  T.let(
+                    :MERCHANT_LOCKED_CARD_ATTEMPTED_ELSEWHERE,
+                    Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::DeclineActionAuthorization::Code::TaggedSymbol
+                  )
+                MERCHANT_NOT_PERMITTED =
+                  T.let(
+                    :MERCHANT_NOT_PERMITTED,
+                    Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::DeclineActionAuthorization::Code::TaggedSymbol
+                  )
+                OVER_REVERSAL_ATTEMPTED =
+                  T.let(
+                    :OVER_REVERSAL_ATTEMPTED,
+                    Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::DeclineActionAuthorization::Code::TaggedSymbol
+                  )
+                PIN_BLOCKED =
+                  T.let(
+                    :PIN_BLOCKED,
+                    Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::DeclineActionAuthorization::Code::TaggedSymbol
+                  )
+                PROGRAM_CARD_SPEND_LIMIT_EXCEEDED =
+                  T.let(
+                    :PROGRAM_CARD_SPEND_LIMIT_EXCEEDED,
+                    Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::DeclineActionAuthorization::Code::TaggedSymbol
+                  )
+                PROGRAM_SUSPENDED =
+                  T.let(
+                    :PROGRAM_SUSPENDED,
+                    Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::DeclineActionAuthorization::Code::TaggedSymbol
+                  )
+                PROGRAM_USAGE_RESTRICTION =
+                  T.let(
+                    :PROGRAM_USAGE_RESTRICTION,
+                    Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::DeclineActionAuthorization::Code::TaggedSymbol
+                  )
+                REVERSAL_UNMATCHED =
+                  T.let(
+                    :REVERSAL_UNMATCHED,
+                    Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::DeclineActionAuthorization::Code::TaggedSymbol
+                  )
+                SCA_REQUIRED =
+                  T.let(
+                    :SCA_REQUIRED,
+                    Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::DeclineActionAuthorization::Code::TaggedSymbol
+                  )
+                SECURITY_VIOLATION =
+                  T.let(
+                    :SECURITY_VIOLATION,
+                    Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::DeclineActionAuthorization::Code::TaggedSymbol
+                  )
+                SINGLE_USE_CARD_REATTEMPTED =
+                  T.let(
+                    :SINGLE_USE_CARD_REATTEMPTED,
+                    Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::DeclineActionAuthorization::Code::TaggedSymbol
+                  )
+                SUSPECTED_FRAUD =
+                  T.let(
+                    :SUSPECTED_FRAUD,
+                    Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::DeclineActionAuthorization::Code::TaggedSymbol
+                  )
+                TRANSACTION_INVALID =
+                  T.let(
+                    :TRANSACTION_INVALID,
+                    Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::DeclineActionAuthorization::Code::TaggedSymbol
+                  )
+                TRANSACTION_NOT_PERMITTED_TO_ACQUIRER_OR_TERMINAL =
+                  T.let(
+                    :TRANSACTION_NOT_PERMITTED_TO_ACQUIRER_OR_TERMINAL,
+                    Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::DeclineActionAuthorization::Code::TaggedSymbol
+                  )
+                TRANSACTION_NOT_PERMITTED_TO_ISSUER_OR_CARDHOLDER =
+                  T.let(
+                    :TRANSACTION_NOT_PERMITTED_TO_ISSUER_OR_CARDHOLDER,
+                    Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::DeclineActionAuthorization::Code::TaggedSymbol
+                  )
+                TRANSACTION_PREVIOUSLY_COMPLETED =
+                  T.let(
+                    :TRANSACTION_PREVIOUSLY_COMPLETED,
+                    Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::DeclineActionAuthorization::Code::TaggedSymbol
+                  )
+                UNAUTHORIZED_MERCHANT =
+                  T.let(
+                    :UNAUTHORIZED_MERCHANT,
+                    Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::DeclineActionAuthorization::Code::TaggedSymbol
+                  )
+                VEHICLE_NUMBER_INVALID =
+                  T.let(
+                    :VEHICLE_NUMBER_INVALID,
+                    Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::DeclineActionAuthorization::Code::TaggedSymbol
+                  )
+                CARDHOLDER_CHALLENGED =
+                  T.let(
+                    :CARDHOLDER_CHALLENGED,
+                    Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::DeclineActionAuthorization::Code::TaggedSymbol
+                  )
+                CARDHOLDER_CHALLENGE_FAILED =
+                  T.let(
+                    :CARDHOLDER_CHALLENGE_FAILED,
+                    Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::DeclineActionAuthorization::Code::TaggedSymbol
+                  )
+
+                sig do
+                  override.returns(
+                    T::Array[
+                      Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::DeclineActionAuthorization::Code::TaggedSymbol
+                    ]
+                  )
+                end
+                def self.values
+                end
+              end
+
+              module Type
+                extend Lithic::Internal::Type::Enum
+
+                TaggedSymbol =
+                  T.type_alias do
+                    T.all(
+                      Symbol,
+                      Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::DeclineActionAuthorization::Type
+                    )
+                  end
+                OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+                DECLINE =
+                  T.let(
+                    :DECLINE,
+                    Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::DeclineActionAuthorization::Type::TaggedSymbol
+                  )
+
+                sig do
+                  override.returns(
+                    T::Array[
+                      Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::DeclineActionAuthorization::Type::TaggedSymbol
+                    ]
+                  )
+                end
+                def self.values
+                end
+              end
+            end
+
+            class ChallengeActionAuthorization < Lithic::Internal::Type::BaseModel
+              OrHash =
+                T.type_alias do
+                  T.any(
+                    Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::ChallengeActionAuthorization,
+                    Lithic::Internal::AnyHash
+                  )
+                end
+
+              sig do
+                returns(
+                  Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::ChallengeActionAuthorization::Type::TaggedSymbol
+                )
+              end
+              attr_accessor :type
+
+              sig do
+                params(
+                  type:
+                    Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::ChallengeActionAuthorization::Type::OrSymbol
+                ).returns(T.attached_class)
+              end
+              def self.new(type:)
+              end
+
+              sig do
+                override.returns(
+                  {
+                    type:
+                      Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::ChallengeActionAuthorization::Type::TaggedSymbol
+                  }
+                )
+              end
+              def to_hash
+              end
+
+              module Type
+                extend Lithic::Internal::Type::Enum
+
+                TaggedSymbol =
+                  T.type_alias do
+                    T.all(
+                      Symbol,
+                      Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::ChallengeActionAuthorization::Type
+                    )
+                  end
+                OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+                CHALLENGE =
+                  T.let(
+                    :CHALLENGE,
+                    Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::ChallengeActionAuthorization::Type::TaggedSymbol
+                  )
+
+                sig do
+                  override.returns(
+                    T::Array[
+                      Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::ChallengeActionAuthorization::Type::TaggedSymbol
+                    ]
+                  )
+                end
+                def self.values
+                end
+              end
+            end
+
+            class ApproveActionAsaFallbackAuthorization < Lithic::Internal::Type::BaseModel
+              OrHash =
+                T.type_alias do
+                  T.any(
+                    Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::ApproveActionAsaFallbackAuthorization,
+                    Lithic::Internal::AnyHash
+                  )
+                end
+
+              sig do
+                returns(
+                  Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::ApproveActionAsaFallbackAuthorization::Type::TaggedSymbol
+                )
+              end
+              attr_accessor :type
+
+              # Optional explanation for why this action was taken
+              sig { returns(T.nilable(String)) }
+              attr_reader :explanation
+
+              sig { params(explanation: String).void }
+              attr_writer :explanation
+
+              # An applicable fallback rule approves the authorization unless it declines,
+              # challenges, or partially approves it, so this action does not change the
+              # outcome. It records the rule's explanation in the rule results.
+              sig do
+                params(
+                  type:
+                    Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::ApproveActionAsaFallbackAuthorization::Type::OrSymbol,
+                  explanation: String
+                ).returns(T.attached_class)
+              end
+              def self.new(
+                type:,
+                # Optional explanation for why this action was taken
+                explanation: nil
+              )
+              end
+
+              sig do
+                override.returns(
+                  {
+                    type:
+                      Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::ApproveActionAsaFallbackAuthorization::Type::TaggedSymbol,
+                    explanation: String
+                  }
+                )
+              end
+              def to_hash
+              end
+
+              module Type
+                extend Lithic::Internal::Type::Enum
+
+                TaggedSymbol =
+                  T.type_alias do
+                    T.all(
+                      Symbol,
+                      Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::ApproveActionAsaFallbackAuthorization::Type
+                    )
+                  end
+                OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+                APPROVE =
+                  T.let(
+                    :APPROVE,
+                    Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::ApproveActionAsaFallbackAuthorization::Type::TaggedSymbol
+                  )
+
+                sig do
+                  override.returns(
+                    T::Array[
+                      Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::ApproveActionAsaFallbackAuthorization::Type::TaggedSymbol
+                    ]
+                  )
+                end
+                def self.values
+                end
+              end
+            end
+
+            class PartialApproveActionAsaFallbackAuthorization < Lithic::Internal::Type::BaseModel
+              OrHash =
+                T.type_alias do
+                  T.any(
+                    Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::PartialApproveActionAsaFallbackAuthorization,
+                    Lithic::Internal::AnyHash
+                  )
+                end
+
+              # The amount approved, in the smallest unit of the cardholder billing currency
+              sig { returns(Integer) }
+              attr_accessor :approved_amount
+
+              sig do
+                returns(
+                  Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::PartialApproveActionAsaFallbackAuthorization::Type::TaggedSymbol
+                )
+              end
+              attr_accessor :type
+
+              # Optional explanation for why this action was taken
+              sig { returns(T.nilable(String)) }
+              attr_reader :explanation
+
+              sig { params(explanation: String).void }
+              attr_writer :explanation
+
+              sig do
+                params(
+                  approved_amount: Integer,
+                  type:
+                    Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::PartialApproveActionAsaFallbackAuthorization::Type::OrSymbol,
+                  explanation: String
+                ).returns(T.attached_class)
+              end
+              def self.new(
+                # The amount approved, in the smallest unit of the cardholder billing currency
+                approved_amount:,
+                type:,
+                # Optional explanation for why this action was taken
+                explanation: nil
+              )
+              end
+
+              sig do
+                override.returns(
+                  {
+                    approved_amount: Integer,
+                    type:
+                      Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::PartialApproveActionAsaFallbackAuthorization::Type::TaggedSymbol,
+                    explanation: String
+                  }
+                )
+              end
+              def to_hash
+              end
+
+              module Type
+                extend Lithic::Internal::Type::Enum
+
+                TaggedSymbol =
+                  T.type_alias do
+                    T.all(
+                      Symbol,
+                      Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::PartialApproveActionAsaFallbackAuthorization::Type
+                    )
+                  end
+                OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+                PARTIAL_APPROVE =
+                  T.let(
+                    :PARTIAL_APPROVE,
+                    Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::PartialApproveActionAsaFallbackAuthorization::Type::TaggedSymbol
+                  )
+
+                sig do
+                  override.returns(
+                    T::Array[
+                      Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::PartialApproveActionAsaFallbackAuthorization::Type::TaggedSymbol
+                    ]
+                  )
+                end
+                def self.values
+                end
+              end
+            end
+
+            sig do
+              override.returns(
+                T::Array[
+                  Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Action::Variants
+                ]
+              )
+            end
+            def self.variants
+            end
+          end
+
+          # The state of the Auth Rule
+          module Mode
+            extend Lithic::Internal::Type::Enum
+
+            TaggedSymbol =
+              T.type_alias do
+                T.all(
+                  Symbol,
+                  Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Mode
+                )
+              end
+            OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+            ACTIVE =
+              T.let(
+                :ACTIVE,
+                Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Mode::TaggedSymbol
+              )
+            INACTIVE =
+              T.let(
+                :INACTIVE,
+                Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Mode::TaggedSymbol
+              )
+
+            sig do
+              override.returns(
+                T::Array[
+                  Lithic::Models::AuthRules::V2ListResultsResponse::AsaFallbackAuthorizationResult::Mode::TaggedSymbol
                 ]
               )
             end

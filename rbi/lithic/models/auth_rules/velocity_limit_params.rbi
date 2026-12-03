@@ -27,9 +27,15 @@ module Lithic
         attr_accessor :period
 
         # The scope the velocity is calculated for
+        #
+        # `PROGRAM` counts every transaction in the program. Velocity limit rules accept
+        # it only on the ASA_FALLBACK_AUTHORIZATION event stream, with a period of at most
+        # one day.
         sig { returns(Lithic::AuthRules::VelocityLimitParams::Scope::OrSymbol) }
         attr_accessor :scope
 
+        # Tags are set after a transaction is decided, so `include_tags` and
+        # `exclude_tags` don't filter the transaction being evaluated.
         sig { returns(T.nilable(Lithic::AuthRules::VelocityLimitFilters)) }
         attr_reader :filters
 
@@ -89,7 +95,13 @@ module Lithic
           # Velocity over the current day since 00:00 / 12 AM in Eastern Time
           period:,
           # The scope the velocity is calculated for
+          #
+          # `PROGRAM` counts every transaction in the program. Velocity limit rules accept
+          # it only on the ASA_FALLBACK_AUTHORIZATION event stream, with a period of at most
+          # one day.
           scope:,
+          # Tags are set after a transaction is decided, so `include_tags` and
+          # `exclude_tags` don't filter the transaction being evaluated.
           filters: nil,
           # The maximum amount of spend velocity allowed in the period in minor units (the
           # smallest unit of a currency, e.g. cents for USD). Transactions exceeding this
@@ -139,6 +151,10 @@ module Lithic
         end
 
         # The scope the velocity is calculated for
+        #
+        # `PROGRAM` counts every transaction in the program. Velocity limit rules accept
+        # it only on the ASA_FALLBACK_AUTHORIZATION event stream, with a period of at most
+        # one day.
         module Scope
           extend Lithic::Internal::Type::Enum
 
@@ -156,6 +172,11 @@ module Lithic
           ACCOUNT =
             T.let(
               :ACCOUNT,
+              Lithic::AuthRules::VelocityLimitParams::Scope::TaggedSymbol
+            )
+          PROGRAM =
+            T.let(
+              :PROGRAM,
               Lithic::AuthRules::VelocityLimitParams::Scope::TaggedSymbol
             )
 

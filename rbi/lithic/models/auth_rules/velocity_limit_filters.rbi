@@ -23,6 +23,12 @@ module Lithic
         sig { returns(T.nilable(T::Array[String])) }
         attr_accessor :exclude_mccs
 
+        # Tag key-value pairs to exclude from the velocity calculation. Transactions
+        # matching all specified tag key-value pairs will be excluded from the calculated
+        # velocity.
+        sig { returns(T.nilable(T::Hash[Symbol, String])) }
+        attr_accessor :exclude_tags
+
         # ISO-3166-1 alpha-3 Country Codes to include in the velocity calculation.
         # Transactions not matching any of the provided will not be included in the
         # calculated velocity.
@@ -47,10 +53,17 @@ module Lithic
         end
         attr_accessor :include_pan_entry_modes
 
+        # Tag key-value pairs to include in the velocity calculation. Only transactions
+        # matching all specified tag key-value pairs will be included in the calculated
+        # velocity.
+        sig { returns(T.nilable(T::Hash[Symbol, String])) }
+        attr_accessor :include_tags
+
         sig do
           params(
             exclude_countries: T.nilable(T::Array[String]),
             exclude_mccs: T.nilable(T::Array[String]),
+            exclude_tags: T.nilable(T::Hash[Symbol, String]),
             include_countries: T.nilable(T::Array[String]),
             include_mccs: T.nilable(T::Array[String]),
             include_pan_entry_modes:
@@ -58,7 +71,8 @@ module Lithic
                 T::Array[
                   Lithic::AuthRules::VelocityLimitFilters::IncludePanEntryMode::OrSymbol
                 ]
-              )
+              ),
+            include_tags: T.nilable(T::Hash[Symbol, String])
           ).returns(T.attached_class)
         end
         def self.new(
@@ -69,6 +83,10 @@ module Lithic
           # Merchant Category Codes to exclude from the velocity calculation. Transactions
           # matching this MCC will be excluded from the calculated velocity.
           exclude_mccs: nil,
+          # Tag key-value pairs to exclude from the velocity calculation. Transactions
+          # matching all specified tag key-value pairs will be excluded from the calculated
+          # velocity.
+          exclude_tags: nil,
           # ISO-3166-1 alpha-3 Country Codes to include in the velocity calculation.
           # Transactions not matching any of the provided will not be included in the
           # calculated velocity.
@@ -78,7 +96,11 @@ module Lithic
           include_mccs: nil,
           # PAN entry modes to include in the velocity calculation. Transactions not
           # matching any of the provided will not be included in the calculated velocity.
-          include_pan_entry_modes: nil
+          include_pan_entry_modes: nil,
+          # Tag key-value pairs to include in the velocity calculation. Only transactions
+          # matching all specified tag key-value pairs will be included in the calculated
+          # velocity.
+          include_tags: nil
         )
         end
 
@@ -87,6 +109,7 @@ module Lithic
             {
               exclude_countries: T.nilable(T::Array[String]),
               exclude_mccs: T.nilable(T::Array[String]),
+              exclude_tags: T.nilable(T::Hash[Symbol, String]),
               include_countries: T.nilable(T::Array[String]),
               include_mccs: T.nilable(T::Array[String]),
               include_pan_entry_modes:
@@ -94,7 +117,8 @@ module Lithic
                   T::Array[
                     Lithic::AuthRules::VelocityLimitFilters::IncludePanEntryMode::OrSymbol
                   ]
-                )
+                ),
+              include_tags: T.nilable(T::Hash[Symbol, String])
             }
           )
         end
