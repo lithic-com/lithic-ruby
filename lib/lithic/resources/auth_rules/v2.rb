@@ -84,11 +84,13 @@ module Lithic
         #
         # Lists V2 Auth rules
         #
-        # @overload list(account_token: nil, business_account_token: nil, card_token: nil, ending_before: nil, event_stream: nil, event_streams: nil, page_size: nil, scope: nil, starting_after: nil, request_options: {})
+        # @overload list(account_token: nil, business_account_token: nil, card_tags: nil, card_token: nil, ending_before: nil, event_stream: nil, event_streams: nil, page_size: nil, scope: nil, starting_after: nil, request_options: {})
         #
         # @param account_token [String] Only return Auth Rules that are bound to the provided account token.
         #
         # @param business_account_token [String] Only return Auth Rules that are bound to the provided business account token.
+        #
+        # @param card_tags [Hash{Symbol=>String}] Only return Auth Rules that would apply to a card carrying all of these tags, e.
         #
         # @param card_token [String] Only return Auth Rules that are bound to the provided card token.
         #

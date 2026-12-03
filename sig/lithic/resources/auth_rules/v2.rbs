@@ -23,6 +23,7 @@ module Lithic
         def list: (
           ?account_token: String,
           ?business_account_token: String,
+          ?card_tags: ::Hash[Symbol, String],
           ?card_token: String,
           ?ending_before: String,
           ?event_stream: Lithic::Models::AuthRules::event_stream,

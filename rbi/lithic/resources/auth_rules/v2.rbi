@@ -69,6 +69,7 @@ module Lithic
           params(
             account_token: String,
             business_account_token: String,
+            card_tags: T::Hash[Symbol, String],
             card_token: String,
             ending_before: String,
             event_stream: Lithic::AuthRules::EventStream::OrSymbol,
@@ -84,6 +85,12 @@ module Lithic
           account_token: nil,
           # Only return Auth Rules that are bound to the provided business account token.
           business_account_token: nil,
+          # Only return Auth Rules that would apply to a card carrying all of these tags,
+          # e.g. `card_tags[segment]=gold&card_tags[region]=eu`. Returns rules bound to any
+          # of the tags and leaves out rules that exclude one of them. Each key may be given
+          # once, with up to 10 keys. Cannot be combined with `card_token`, `account_token`
+          # or `business_account_token`.
+          card_tags: nil,
           # Only return Auth Rules that are bound to the provided card token.
           card_token: nil,
           # A cursor representing an item's token before which a page of results should end.

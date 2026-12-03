@@ -20,6 +20,16 @@ module Lithic
         #   @return [String, nil]
         optional :business_account_token, String
 
+        # @!attribute card_tags
+        #   Only return Auth Rules that would apply to a card carrying all of these tags,
+        #   e.g. `card_tags[segment]=gold&card_tags[region]=eu`. Returns rules bound to any
+        #   of the tags and leaves out rules that exclude one of them. Each key may be given
+        #   once, with up to 10 keys. Cannot be combined with `card_token`, `account_token`
+        #   or `business_account_token`.
+        #
+        #   @return [Hash{Symbol=>String}, nil]
+        optional :card_tags, Lithic::Internal::Type::HashOf[String]
+
         # @!attribute card_token
         #   Only return Auth Rules that are bound to the provided card token.
         #
@@ -68,13 +78,15 @@ module Lithic
         #   @return [String, nil]
         optional :starting_after, String
 
-        # @!method initialize(account_token: nil, business_account_token: nil, card_token: nil, ending_before: nil, event_stream: nil, event_streams: nil, page_size: nil, scope: nil, starting_after: nil, request_options: {})
+        # @!method initialize(account_token: nil, business_account_token: nil, card_tags: nil, card_token: nil, ending_before: nil, event_stream: nil, event_streams: nil, page_size: nil, scope: nil, starting_after: nil, request_options: {})
         #   Some parameter documentations has been truncated, see
         #   {Lithic::Models::AuthRules::V2ListParams} for more details.
         #
         #   @param account_token [String] Only return Auth Rules that are bound to the provided account token.
         #
         #   @param business_account_token [String] Only return Auth Rules that are bound to the provided business account token.
+        #
+        #   @param card_tags [Hash{Symbol=>String}] Only return Auth Rules that would apply to a card carrying all of these tags, e.
         #
         #   @param card_token [String] Only return Auth Rules that are bound to the provided card token.
         #
