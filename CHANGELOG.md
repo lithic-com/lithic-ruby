@@ -1,5 +1,33 @@
 # Changelog
 
+## [0.25.0](https://github.com/lithic-com/lithic-ruby/compare/v0.24.0...v0.25.0) (2026-12-03)
+
+
+### Features
+
+* **api:** add ALLPOINT to network enums on settlement report and detail endpoints ([57acec4](https://github.com/lithic-com/lithic-ruby/commit/57acec47fdc9c5a7bdd140dda6118d9f43741864))
+* **api:** add AMEX to dispute network enum ([f824486](https://github.com/lithic-com/lithic-ruby/commit/f824486e1e153db150b26794576ad4d3251f7b4b))
+* **api:** add decision_made_by and new rule result values to card transaction events ([1499163](https://github.com/lithic-com/lithic-ruby/commit/149916345e323f595c4d56425c850e49b2ab2080))
+* **api:** add FINAL_CHARGEBACK type to settlement detail records for American Express ([4fe1b8d](https://github.com/lithic-com/lithic-ruby/commit/4fe1b8d0a2219d22604a5108382852f9b9822ba6))
+* **api:** add MONEYPASS and NYCE values to transaction and authorization network enums ([a25998b](https://github.com/lithic-com/lithic-ruby/commit/a25998bd56beb71513f6a1dcf048b1d6e52e25fb))
+* **api:** Document UTC end-of-month card expiry cutoff ([af8a1aa](https://github.com/lithic-com/lithic-ruby/commit/af8a1aa5969ad1c5ec159b329b53830e5bed89e5))
+* **api:** Drop the Fraud Command requirement from IS_DOMESTIC in the hold adjustment guide ([#1543](https://github.com/lithic-com/lithic-ruby/issues/1543)) ([fc2289e](https://github.com/lithic-com/lithic-ruby/commit/fc2289e2001b24387afd244985875dc9a408f641))
+* **api:** Fix statement amount_due.amount description ([ed6056e](https://github.com/lithic-com/lithic-ruby/commit/ed6056eb703d64f91b1220c1c95072adfdb2b1a5))
+* **api:** support Idempotency-Key header on requests and accept non-UUID keys up to 255 chars ([70290ce](https://github.com/lithic-com/lithic-ruby/commit/70290ce7db0f7af272aa01cc75ecad2183226bc3))
+
+
+### Bug Fixes
+
+* **api:** limit memo to 512 characters on hold and external payment requests ([ac877c1](https://github.com/lithic-com/lithic-ruby/commit/ac877c1eb3b61d649bbaed878cffabf821932749))
+* **api:** limit memo to 512 characters when creating or reversing management operations ([b177445](https://github.com/lithic-com/lithic-ruby/commit/b177445b0b2a28af4e28ec4448478f4ae079c996))
+* **api:** remove ATM_DEPOSIT_MISSING from claim reason enum in claim webhook events ([e4381a8](https://github.com/lithic-com/lithic-ruby/commit/e4381a89bce5a53168e8379bfe64d35ec3d765fc))
+
+
+### Documentation
+
+* **api:** clarify auth rule draft version state and error cover dry run of typescript rules ([d3affb3](https://github.com/lithic-com/lithic-ruby/commit/d3affb3b7ce8754841cae5423cd7de8893e862b0))
+* **api:** clarify when dispute claims can be submitted in outstanding_requirements description ([32f1ae5](https://github.com/lithic-com/lithic-ruby/commit/32f1ae56ba6e90811e5aae7a37e2370228212a2c))
+
 ## [0.24.0](https://github.com/lithic-com/lithic-ruby/compare/v0.23.1...v0.24.0) (2026-11-09)
 
 
