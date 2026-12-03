@@ -833,6 +833,24 @@ module Lithic
         #   @return [Time]
         required :created, Time
 
+        # @!attribute decision_made_by
+        #   Who decided this authorization. Null when the event carries no authorization
+        #   decision.
+        #
+        #   - `CUSTOMER_ENDPOINT`: your ASA endpoint. This includes a decline because your
+        #     endpoint did not return a decision and ASA fallback rules did not decide.
+        #   - `CUSTOMER_RULES`: one of your Auth Rules.
+        #   - `LITHIC_RULES`: Lithic, for example an account or card state check, a
+        #     Lithic-managed rule, or an approval with no ASA endpoint and no rule that
+        #     declined or challenged.
+        #   - `ASA_FALLBACK_RULES`: ASA fallback rules, because a decision could not be
+        #     obtained from your ASA endpoint. On approved events, `detailed_results` also
+        #     includes the ASA failure that triggered fallback, for example
+        #     `["APPROVED", "CUSTOMER_ASA_TIMEOUT"]`.
+        #
+        #   @return [Symbol, Lithic::Models::Transaction::Event::DecisionMadeBy, nil]
+        required :decision_made_by, enum: -> { Lithic::Transaction::Event::DecisionMadeBy }, nil?: true
+
         # @!attribute detailed_results
         #
         #   @return [Array<Symbol, Lithic::Models::Transaction::Event::DetailedResult>]
@@ -885,7 +903,7 @@ module Lithic
         #   @return [Lithic::Models::Transaction::Event::NetworkSpecificData, nil]
         optional :network_specific_data, -> { Lithic::Transaction::Event::NetworkSpecificData }, nil?: true
 
-        # @!method initialize(token:, amount:, amounts:, created:, detailed_results:, effective_polarity:, network_info:, result:, rule_results:, type:, account_type: nil, network_specific_data: nil)
+        # @!method initialize(token:, amount:, amounts:, created:, decision_made_by:, detailed_results:, effective_polarity:, network_info:, result:, rule_results:, type:, account_type: nil, network_specific_data: nil)
         #   Some parameter documentations has been truncated, see
         #   {Lithic::Models::Transaction::Event} for more details.
         #
@@ -896,6 +914,8 @@ module Lithic
         #   @param amounts [Lithic::Models::Transaction::Event::Amounts]
         #
         #   @param created [Time] RFC 3339 date and time this event entered the system. UTC time zone.
+        #
+        #   @param decision_made_by [Symbol, Lithic::Models::Transaction::Event::DecisionMadeBy, nil] Who decided this authorization. Null when the event carries no authorization dec
         #
         #   @param detailed_results [Array<Symbol, Lithic::Models::Transaction::Event::DetailedResult>]
         #
@@ -1018,6 +1038,33 @@ module Lithic
             #
             #   @param currency [String] 3-character alphabetic ISO 4217 currency
           end
+        end
+
+        # Who decided this authorization. Null when the event carries no authorization
+        # decision.
+        #
+        # - `CUSTOMER_ENDPOINT`: your ASA endpoint. This includes a decline because your
+        #   endpoint did not return a decision and ASA fallback rules did not decide.
+        # - `CUSTOMER_RULES`: one of your Auth Rules.
+        # - `LITHIC_RULES`: Lithic, for example an account or card state check, a
+        #   Lithic-managed rule, or an approval with no ASA endpoint and no rule that
+        #   declined or challenged.
+        # - `ASA_FALLBACK_RULES`: ASA fallback rules, because a decision could not be
+        #   obtained from your ASA endpoint. On approved events, `detailed_results` also
+        #   includes the ASA failure that triggered fallback, for example
+        #   `["APPROVED", "CUSTOMER_ASA_TIMEOUT"]`.
+        #
+        # @see Lithic::Models::Transaction::Event#decision_made_by
+        module DecisionMadeBy
+          extend Lithic::Internal::Type::Enum
+
+          CUSTOMER_ENDPOINT = :CUSTOMER_ENDPOINT
+          CUSTOMER_RULES = :CUSTOMER_RULES
+          LITHIC_RULES = :LITHIC_RULES
+          ASA_FALLBACK_RULES = :ASA_FALLBACK_RULES
+
+          # @!method self.values
+          #   @return [Array<Symbol>]
         end
 
         module DetailedResult
@@ -1310,16 +1357,16 @@ module Lithic
 
         class RuleResult < Lithic::Internal::Type::BaseModel
           # @!attribute auth_rule_token
-          #   The Auth Rule Token associated with the rule from which the decline originated.
-          #   If this is set to null, then the decline was not associated with a
-          #   customer-configured Auth Rule. This may happen in cases where a transaction is
-          #   declined due to a Lithic-configured security or compliance rule, for example.
+          #   The Auth Rule Token associated with the rule. If this is set to null, then the
+          #   result was not associated with a customer-configured Auth Rule. This may happen
+          #   in cases where a transaction is declined due to a Lithic-configured security or
+          #   compliance rule, for example.
           #
           #   @return [String, nil]
           required :auth_rule_token, String, nil?: true
 
           # @!attribute explanation
-          #   A human-readable explanation outlining the motivation for the rule's decline.
+          #   A human-readable explanation of the rule's result, if the rule provided one.
           #
           #   @return [String, nil]
           required :explanation, String, nil?: true
@@ -1331,7 +1378,10 @@ module Lithic
           required :name, String, nil?: true
 
           # @!attribute result
-          #   The detailed_result associated with this rule's decline.
+          #   The rule's outcome. `APPROVED` when the rule approved, `PARTIALLY_APPROVED` when
+          #   it approved part of the amount, `HOLD_ADJUSTED` when it adjusted the hold, and
+          #   otherwise the detailed_result of its challenge or decline. `PARTIALLY_APPROVED`
+          #   and `HOLD_ADJUSTED` only appear here; the event itself reports `APPROVED`.
           #
           #   @return [Symbol, Lithic::Models::Transaction::Event::RuleResult::Result]
           required :result, enum: -> { Lithic::Transaction::Event::RuleResult::Result }
@@ -1340,15 +1390,18 @@ module Lithic
           #   Some parameter documentations has been truncated, see
           #   {Lithic::Models::Transaction::Event::RuleResult} for more details.
           #
-          #   @param auth_rule_token [String, nil] The Auth Rule Token associated with the rule from which the decline originated.
+          #   @param auth_rule_token [String, nil] The Auth Rule Token associated with the rule. If this is set to null, then the r
           #
-          #   @param explanation [String, nil] A human-readable explanation outlining the motivation for the rule's decline.
+          #   @param explanation [String, nil] A human-readable explanation of the rule's result, if the rule provided one.
           #
           #   @param name [String, nil] The name for the rule, if any was configured.
           #
-          #   @param result [Symbol, Lithic::Models::Transaction::Event::RuleResult::Result] The detailed_result associated with this rule's decline.
+          #   @param result [Symbol, Lithic::Models::Transaction::Event::RuleResult::Result] The rule's outcome. `APPROVED` when the rule approved, `PARTIALLY_APPROVED` when
 
-          # The detailed_result associated with this rule's decline.
+          # The rule's outcome. `APPROVED` when the rule approved, `PARTIALLY_APPROVED` when
+          # it approved part of the amount, `HOLD_ADJUSTED` when it adjusted the hold, and
+          # otherwise the detailed_result of its challenge or decline. `PARTIALLY_APPROVED`
+          # and `HOLD_ADJUSTED` only appear here; the event itself reports `APPROVED`.
           #
           # @see Lithic::Models::Transaction::Event::RuleResult#result
           module Result
@@ -1412,6 +1465,8 @@ module Lithic
             VEHICLE_NUMBER_INVALID = :VEHICLE_NUMBER_INVALID
             CARDHOLDER_CHALLENGED = :CARDHOLDER_CHALLENGED
             CARDHOLDER_CHALLENGE_FAILED = :CARDHOLDER_CHALLENGE_FAILED
+            PARTIALLY_APPROVED = :PARTIALLY_APPROVED
+            HOLD_ADJUSTED = :HOLD_ADJUSTED
 
             # @!method self.values
             #   @return [Array<Symbol>]

@@ -702,6 +702,7 @@ module Lithic
           amount: Integer,
           amounts: Lithic::Transaction::Event::Amounts,
           created: Time,
+          decision_made_by: Lithic::Models::Transaction::Event::decision_made_by?,
           detailed_results: ::Array[Lithic::Models::Transaction::Event::detailed_result],
           effective_polarity: Lithic::Models::Transaction::Event::effective_polarity,
           network_info: Lithic::Transaction::Event::NetworkInfo?,
@@ -720,6 +721,8 @@ module Lithic
         attr_accessor amounts: Lithic::Transaction::Event::Amounts
 
         attr_accessor created: Time
+
+        attr_accessor decision_made_by: Lithic::Models::Transaction::Event::decision_made_by?
 
         attr_accessor detailed_results: ::Array[Lithic::Models::Transaction::Event::detailed_result]
 
@@ -746,6 +749,7 @@ module Lithic
           amount: Integer,
           amounts: Lithic::Transaction::Event::Amounts,
           created: Time,
+          decision_made_by: Lithic::Models::Transaction::Event::decision_made_by?,
           detailed_results: ::Array[Lithic::Models::Transaction::Event::detailed_result],
           effective_polarity: Lithic::Models::Transaction::Event::effective_polarity,
           network_info: Lithic::Transaction::Event::NetworkInfo?,
@@ -761,6 +765,7 @@ module Lithic
           amount: Integer,
           amounts: Lithic::Transaction::Event::Amounts,
           created: Time,
+          decision_made_by: Lithic::Models::Transaction::Event::decision_made_by?,
           detailed_results: ::Array[Lithic::Models::Transaction::Event::detailed_result],
           effective_polarity: Lithic::Models::Transaction::Event::effective_polarity,
           network_info: Lithic::Transaction::Event::NetworkInfo?,
@@ -854,6 +859,23 @@ module Lithic
               currency: String
             }
           end
+        end
+
+        type decision_made_by =
+          :CUSTOMER_ENDPOINT
+          | :CUSTOMER_RULES
+          | :LITHIC_RULES
+          | :ASA_FALLBACK_RULES
+
+        module DecisionMadeBy
+          extend Lithic::Internal::Type::Enum
+
+          CUSTOMER_ENDPOINT: :CUSTOMER_ENDPOINT
+          CUSTOMER_RULES: :CUSTOMER_RULES
+          LITHIC_RULES: :LITHIC_RULES
+          ASA_FALLBACK_RULES: :ASA_FALLBACK_RULES
+
+          def self?.values: -> ::Array[Lithic::Models::Transaction::Event::decision_made_by]
         end
 
         type detailed_result =
@@ -1265,6 +1287,8 @@ module Lithic
             | :VEHICLE_NUMBER_INVALID
             | :CARDHOLDER_CHALLENGED
             | :CARDHOLDER_CHALLENGE_FAILED
+            | :PARTIALLY_APPROVED
+            | :HOLD_ADJUSTED
 
           module Result
             extend Lithic::Internal::Type::Enum
@@ -1327,6 +1351,8 @@ module Lithic
             VEHICLE_NUMBER_INVALID: :VEHICLE_NUMBER_INVALID
             CARDHOLDER_CHALLENGED: :CARDHOLDER_CHALLENGED
             CARDHOLDER_CHALLENGE_FAILED: :CARDHOLDER_CHALLENGE_FAILED
+            PARTIALLY_APPROVED: :PARTIALLY_APPROVED
+            HOLD_ADJUSTED: :HOLD_ADJUSTED
 
             def self?.values: -> ::Array[Lithic::Models::Transaction::Event::RuleResult::result]
           end

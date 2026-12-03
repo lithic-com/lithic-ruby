@@ -1498,6 +1498,26 @@ module Lithic
         sig { returns(Time) }
         attr_accessor :created
 
+        # Who decided this authorization. Null when the event carries no authorization
+        # decision.
+        #
+        # - `CUSTOMER_ENDPOINT`: your ASA endpoint. This includes a decline because your
+        #   endpoint did not return a decision and ASA fallback rules did not decide.
+        # - `CUSTOMER_RULES`: one of your Auth Rules.
+        # - `LITHIC_RULES`: Lithic, for example an account or card state check, a
+        #   Lithic-managed rule, or an approval with no ASA endpoint and no rule that
+        #   declined or challenged.
+        # - `ASA_FALLBACK_RULES`: ASA fallback rules, because a decision could not be
+        #   obtained from your ASA endpoint. On approved events, `detailed_results` also
+        #   includes the ASA failure that triggered fallback, for example
+        #   `["APPROVED", "CUSTOMER_ASA_TIMEOUT"]`.
+        sig do
+          returns(
+            T.nilable(Lithic::Transaction::Event::DecisionMadeBy::TaggedSymbol)
+          )
+        end
+        attr_accessor :decision_made_by
+
         sig do
           returns(
             T::Array[Lithic::Transaction::Event::DetailedResult::TaggedSymbol]
@@ -1574,6 +1594,8 @@ module Lithic
             amount: Integer,
             amounts: Lithic::Transaction::Event::Amounts::OrHash,
             created: Time,
+            decision_made_by:
+              T.nilable(Lithic::Transaction::Event::DecisionMadeBy::OrSymbol),
             detailed_results:
               T::Array[Lithic::Transaction::Event::DetailedResult::OrSymbol],
             effective_polarity:
@@ -1597,6 +1619,20 @@ module Lithic
           amounts:,
           # RFC 3339 date and time this event entered the system. UTC time zone.
           created:,
+          # Who decided this authorization. Null when the event carries no authorization
+          # decision.
+          #
+          # - `CUSTOMER_ENDPOINT`: your ASA endpoint. This includes a decline because your
+          #   endpoint did not return a decision and ASA fallback rules did not decide.
+          # - `CUSTOMER_RULES`: one of your Auth Rules.
+          # - `LITHIC_RULES`: Lithic, for example an account or card state check, a
+          #   Lithic-managed rule, or an approval with no ASA endpoint and no rule that
+          #   declined or challenged.
+          # - `ASA_FALLBACK_RULES`: ASA fallback rules, because a decision could not be
+          #   obtained from your ASA endpoint. On approved events, `detailed_results` also
+          #   includes the ASA failure that triggered fallback, for example
+          #   `["APPROVED", "CUSTOMER_ASA_TIMEOUT"]`.
+          decision_made_by:,
           detailed_results:,
           # Indicates whether the transaction event is a credit or debit to the account.
           effective_polarity:,
@@ -1626,6 +1662,10 @@ module Lithic
               amount: Integer,
               amounts: Lithic::Transaction::Event::Amounts,
               created: Time,
+              decision_made_by:
+                T.nilable(
+                  Lithic::Transaction::Event::DecisionMadeBy::TaggedSymbol
+                ),
               detailed_results:
                 T::Array[
                   Lithic::Transaction::Event::DetailedResult::TaggedSymbol
@@ -1849,6 +1889,58 @@ module Lithic
             end
             def to_hash
             end
+          end
+        end
+
+        # Who decided this authorization. Null when the event carries no authorization
+        # decision.
+        #
+        # - `CUSTOMER_ENDPOINT`: your ASA endpoint. This includes a decline because your
+        #   endpoint did not return a decision and ASA fallback rules did not decide.
+        # - `CUSTOMER_RULES`: one of your Auth Rules.
+        # - `LITHIC_RULES`: Lithic, for example an account or card state check, a
+        #   Lithic-managed rule, or an approval with no ASA endpoint and no rule that
+        #   declined or challenged.
+        # - `ASA_FALLBACK_RULES`: ASA fallback rules, because a decision could not be
+        #   obtained from your ASA endpoint. On approved events, `detailed_results` also
+        #   includes the ASA failure that triggered fallback, for example
+        #   `["APPROVED", "CUSTOMER_ASA_TIMEOUT"]`.
+        module DecisionMadeBy
+          extend Lithic::Internal::Type::Enum
+
+          TaggedSymbol =
+            T.type_alias do
+              T.all(Symbol, Lithic::Transaction::Event::DecisionMadeBy)
+            end
+          OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+          CUSTOMER_ENDPOINT =
+            T.let(
+              :CUSTOMER_ENDPOINT,
+              Lithic::Transaction::Event::DecisionMadeBy::TaggedSymbol
+            )
+          CUSTOMER_RULES =
+            T.let(
+              :CUSTOMER_RULES,
+              Lithic::Transaction::Event::DecisionMadeBy::TaggedSymbol
+            )
+          LITHIC_RULES =
+            T.let(
+              :LITHIC_RULES,
+              Lithic::Transaction::Event::DecisionMadeBy::TaggedSymbol
+            )
+          ASA_FALLBACK_RULES =
+            T.let(
+              :ASA_FALLBACK_RULES,
+              Lithic::Transaction::Event::DecisionMadeBy::TaggedSymbol
+            )
+
+          sig do
+            override.returns(
+              T::Array[Lithic::Transaction::Event::DecisionMadeBy::TaggedSymbol]
+            )
+          end
+          def self.values
           end
         end
 
@@ -2699,14 +2791,14 @@ module Lithic
               )
             end
 
-          # The Auth Rule Token associated with the rule from which the decline originated.
-          # If this is set to null, then the decline was not associated with a
-          # customer-configured Auth Rule. This may happen in cases where a transaction is
-          # declined due to a Lithic-configured security or compliance rule, for example.
+          # The Auth Rule Token associated with the rule. If this is set to null, then the
+          # result was not associated with a customer-configured Auth Rule. This may happen
+          # in cases where a transaction is declined due to a Lithic-configured security or
+          # compliance rule, for example.
           sig { returns(T.nilable(String)) }
           attr_accessor :auth_rule_token
 
-          # A human-readable explanation outlining the motivation for the rule's decline.
+          # A human-readable explanation of the rule's result, if the rule provided one.
           sig { returns(T.nilable(String)) }
           attr_accessor :explanation
 
@@ -2714,7 +2806,10 @@ module Lithic
           sig { returns(T.nilable(String)) }
           attr_accessor :name
 
-          # The detailed_result associated with this rule's decline.
+          # The rule's outcome. `APPROVED` when the rule approved, `PARTIALLY_APPROVED` when
+          # it approved part of the amount, `HOLD_ADJUSTED` when it adjusted the hold, and
+          # otherwise the detailed_result of its challenge or decline. `PARTIALLY_APPROVED`
+          # and `HOLD_ADJUSTED` only appear here; the event itself reports `APPROVED`.
           sig do
             returns(
               Lithic::Transaction::Event::RuleResult::Result::TaggedSymbol
@@ -2731,16 +2826,19 @@ module Lithic
             ).returns(T.attached_class)
           end
           def self.new(
-            # The Auth Rule Token associated with the rule from which the decline originated.
-            # If this is set to null, then the decline was not associated with a
-            # customer-configured Auth Rule. This may happen in cases where a transaction is
-            # declined due to a Lithic-configured security or compliance rule, for example.
+            # The Auth Rule Token associated with the rule. If this is set to null, then the
+            # result was not associated with a customer-configured Auth Rule. This may happen
+            # in cases where a transaction is declined due to a Lithic-configured security or
+            # compliance rule, for example.
             auth_rule_token:,
-            # A human-readable explanation outlining the motivation for the rule's decline.
+            # A human-readable explanation of the rule's result, if the rule provided one.
             explanation:,
             # The name for the rule, if any was configured.
             name:,
-            # The detailed_result associated with this rule's decline.
+            # The rule's outcome. `APPROVED` when the rule approved, `PARTIALLY_APPROVED` when
+            # it approved part of the amount, `HOLD_ADJUSTED` when it adjusted the hold, and
+            # otherwise the detailed_result of its challenge or decline. `PARTIALLY_APPROVED`
+            # and `HOLD_ADJUSTED` only appear here; the event itself reports `APPROVED`.
             result:
           )
           end
@@ -2759,7 +2857,10 @@ module Lithic
           def to_hash
           end
 
-          # The detailed_result associated with this rule's decline.
+          # The rule's outcome. `APPROVED` when the rule approved, `PARTIALLY_APPROVED` when
+          # it approved part of the amount, `HOLD_ADJUSTED` when it adjusted the hold, and
+          # otherwise the detailed_result of its challenge or decline. `PARTIALLY_APPROVED`
+          # and `HOLD_ADJUSTED` only appear here; the event itself reports `APPROVED`.
           module Result
             extend Lithic::Internal::Type::Enum
 
@@ -3057,6 +3158,16 @@ module Lithic
             CARDHOLDER_CHALLENGE_FAILED =
               T.let(
                 :CARDHOLDER_CHALLENGE_FAILED,
+                Lithic::Transaction::Event::RuleResult::Result::TaggedSymbol
+              )
+            PARTIALLY_APPROVED =
+              T.let(
+                :PARTIALLY_APPROVED,
+                Lithic::Transaction::Event::RuleResult::Result::TaggedSymbol
+              )
+            HOLD_ADJUSTED =
+              T.let(
+                :HOLD_ADJUSTED,
                 Lithic::Transaction::Event::RuleResult::Result::TaggedSymbol
               )
 
