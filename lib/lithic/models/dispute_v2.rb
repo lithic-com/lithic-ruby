@@ -343,19 +343,24 @@ module Lithic
             required :polarity, enum: -> { Lithic::DisputeV2::Event::Financial::Data::Polarity }
 
             # @!attribute stage
-            #   Stage at which the financial event occurred
+            #   Stage at which the financial event occurred. `FINAL_CHARGEBACK` applies to
+            #   American Express only, where the issuer disputes the representment and liability
+            #   moves back to the acquirer
             #
             #   @return [Symbol, Lithic::Models::DisputeV2::Event::Financial::Data::Stage]
             required :stage, enum: -> { Lithic::DisputeV2::Event::Financial::Data::Stage }
 
             # @!method initialize(amount:, polarity:, stage:)
+            #   Some parameter documentations has been truncated, see
+            #   {Lithic::Models::DisputeV2::Event::Financial::Data} for more details.
+            #
             #   Details specific to financial events
             #
             #   @param amount [Integer] Amount in minor units
             #
             #   @param polarity [Symbol, Lithic::Models::DisputeV2::Event::Financial::Data::Polarity] Direction of funds flow
             #
-            #   @param stage [Symbol, Lithic::Models::DisputeV2::Event::Financial::Data::Stage] Stage at which the financial event occurred
+            #   @param stage [Symbol, Lithic::Models::DisputeV2::Event::Financial::Data::Stage] Stage at which the financial event occurred. `FINAL_CHARGEBACK` applies to Ameri
 
             # Direction of funds flow
             #
@@ -370,7 +375,9 @@ module Lithic
               #   @return [Array<Symbol>]
             end
 
-            # Stage at which the financial event occurred
+            # Stage at which the financial event occurred. `FINAL_CHARGEBACK` applies to
+            # American Express only, where the issuer disputes the representment and liability
+            # moves back to the acquirer
             #
             # @see Lithic::Models::DisputeV2::Event::Financial::Data#stage
             module Stage
@@ -378,6 +385,7 @@ module Lithic
 
               CHARGEBACK = :CHARGEBACK
               REPRESENTMENT = :REPRESENTMENT
+              FINAL_CHARGEBACK = :FINAL_CHARGEBACK
               PREARBITRATION = :PREARBITRATION
               ARBITRATION = :ARBITRATION
               COLLABORATION = :COLLABORATION

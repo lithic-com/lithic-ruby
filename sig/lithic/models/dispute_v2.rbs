@@ -285,6 +285,7 @@ module Lithic
             type stage =
               :CHARGEBACK
               | :REPRESENTMENT
+              | :FINAL_CHARGEBACK
               | :PREARBITRATION
               | :ARBITRATION
               | :COLLABORATION
@@ -294,6 +295,7 @@ module Lithic
 
               CHARGEBACK: :CHARGEBACK
               REPRESENTMENT: :REPRESENTMENT
+              FINAL_CHARGEBACK: :FINAL_CHARGEBACK
               PREARBITRATION: :PREARBITRATION
               ARBITRATION: :ARBITRATION
               COLLABORATION: :COLLABORATION

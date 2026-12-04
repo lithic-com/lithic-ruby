@@ -570,7 +570,9 @@ module Lithic
             end
             attr_accessor :polarity
 
-            # Stage at which the financial event occurred
+            # Stage at which the financial event occurred. `FINAL_CHARGEBACK` applies to
+            # American Express only, where the issuer disputes the representment and liability
+            # moves back to the acquirer
             sig do
               returns(
                 Lithic::DisputeV2::Event::Financial::Data::Stage::TaggedSymbol
@@ -593,7 +595,9 @@ module Lithic
               amount:,
               # Direction of funds flow
               polarity:,
-              # Stage at which the financial event occurred
+              # Stage at which the financial event occurred. `FINAL_CHARGEBACK` applies to
+              # American Express only, where the issuer disputes the representment and liability
+              # moves back to the acquirer
               stage:
             )
             end
@@ -647,7 +651,9 @@ module Lithic
               end
             end
 
-            # Stage at which the financial event occurred
+            # Stage at which the financial event occurred. `FINAL_CHARGEBACK` applies to
+            # American Express only, where the issuer disputes the representment and liability
+            # moves back to the acquirer
             module Stage
               extend Lithic::Internal::Type::Enum
 
@@ -668,6 +674,11 @@ module Lithic
               REPRESENTMENT =
                 T.let(
                   :REPRESENTMENT,
+                  Lithic::DisputeV2::Event::Financial::Data::Stage::TaggedSymbol
+                )
+              FINAL_CHARGEBACK =
+                T.let(
+                  :FINAL_CHARGEBACK,
                   Lithic::DisputeV2::Event::Financial::Data::Stage::TaggedSymbol
                 )
               PREARBITRATION =
