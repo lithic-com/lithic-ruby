@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.26.0](https://github.com/lithic-com/lithic-ruby/compare/v0.25.0...v0.26.0) (2026-12-04)
+
+
+### Features
+
+* **api:** add card_tags filter to list auth rules endpoint ([4061d7f](https://github.com/lithic-com/lithic-ruby/commit/4061d7fb5c1218ef96cffc8c3ecab6a6160b6a9f))
+* **api:** add FINAL_CHARGEBACK stage to dispute financial events for American Express disputes ([b5a655b](https://github.com/lithic-com/lithic-ruby/commit/b5a655bdfbbe401ae47f0239bfc1745f9bc3761d))
+
+
+### Bug Fixes
+
+* **api:** remove AVG and STDEV transaction amount attributes from auth rule conditions ([356ddea](https://github.com/lithic-com/lithic-ruby/commit/356ddea6a643d07f11c1c5dc52cbb63cb43d5666))
+
 ## [0.25.0](https://github.com/lithic-com/lithic-ruby/compare/v0.24.0...v0.25.0) (2026-12-03)
 
 
