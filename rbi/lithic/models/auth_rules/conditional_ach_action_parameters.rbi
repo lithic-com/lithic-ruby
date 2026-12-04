@@ -646,7 +646,7 @@ module Lithic
           # - `COMPANY_NAME`: The name of the company initiating the ACH transaction.
           # - `COMPANY_ID`: The company ID (also known as Standard Entry Class (SEC) Company
           #   ID) of the entity initiating the ACH transaction.
-          # - `TIMESTAMP`: The timestamp of the ACH transaction in ISO 8601 format.
+          # - `TIMESTAMP`: The timestamp of the event in ISO 8601 format.
           # - `TRANSACTION_AMOUNT`: The amount of the ACH transaction in minor units
           #   (cents). Use an integer value.
           # - `SEC_CODE`: Standard Entry Class code indicating the type of ACH transaction.
@@ -686,7 +686,7 @@ module Lithic
             # - `COMPANY_NAME`: The name of the company initiating the ACH transaction.
             # - `COMPANY_ID`: The company ID (also known as Standard Entry Class (SEC) Company
             #   ID) of the entity initiating the ACH transaction.
-            # - `TIMESTAMP`: The timestamp of the ACH transaction in ISO 8601 format.
+            # - `TIMESTAMP`: The timestamp of the event in ISO 8601 format.
             # - `TRANSACTION_AMOUNT`: The amount of the ACH transaction in minor units
             #   (cents). Use an integer value.
             # - `SEC_CODE`: Standard Entry Class code indicating the type of ACH transaction.
@@ -723,7 +723,7 @@ module Lithic
           # - `COMPANY_NAME`: The name of the company initiating the ACH transaction.
           # - `COMPANY_ID`: The company ID (also known as Standard Entry Class (SEC) Company
           #   ID) of the entity initiating the ACH transaction.
-          # - `TIMESTAMP`: The timestamp of the ACH transaction in ISO 8601 format.
+          # - `TIMESTAMP`: The timestamp of the event in ISO 8601 format.
           # - `TRANSACTION_AMOUNT`: The amount of the ACH transaction in minor units
           #   (cents). Use an integer value.
           # - `SEC_CODE`: Standard Entry Class code indicating the type of ACH transaction.

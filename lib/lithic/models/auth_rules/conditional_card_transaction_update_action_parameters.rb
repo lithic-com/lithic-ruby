@@ -66,10 +66,10 @@ module Lithic
           #   - `WALLET_TYPE`: For transactions using a digital wallet token, indicates the
           #     source of the token. Valid values are `APPLE_PAY`, `GOOGLE_PAY`,
           #     `SAMSUNG_PAY`, `MASTERPASS`, `MERCHANT`, `OTHER`, `NONE`.
-          #   - `CARD_AGE`: The age of the card in seconds at the time of the transaction. Use
-          #     an integer value.
-          #   - `ACCOUNT_AGE`: The age of the account in seconds at the time of the
-          #     transaction. Use an integer value. For programs where Lithic does not manage
+          #   - `CARD_AGE`: The age of the card in seconds at the time of evaluation. Use an
+          #     integer value.
+          #   - `ACCOUNT_AGE`: The age of the account holder's account in seconds at the time
+          #     of evaluation. Use an integer value. For programs where Lithic does not manage
           #     or retain account holder data, this attribute does not evaluate.
           #   - `SPEND_VELOCITY_COUNT`: The number of transactions matching the specified
           #     filters within the given period. Requires `parameters` with `scope`, `period`,
@@ -81,13 +81,6 @@ module Lithic
           #     entity's transaction history. Null if fewer than 30 approved transactions in
           #     the specified window. Requires `parameters.scope` and `parameters.interval`.
           #     Use a decimal value.
-          #   - `AVG_TRANSACTION_AMOUNT`: The average approved transaction amount for the
-          #     entity over the specified window, in cents. Requires `parameters.scope` and
-          #     `parameters.interval`. Use a decimal value.
-          #   - `STDEV_TRANSACTION_AMOUNT`: The standard deviation of approved transaction
-          #     amounts for the entity over the specified window, in cents. Null if fewer than
-          #     30 approved transactions in the specified window. Requires `parameters.scope`
-          #     and `parameters.interval`. Use a decimal value.
           #   - `IS_NEW_COUNTRY`: Whether the transaction's merchant country has not been seen
           #     in the entity's transaction history. Valid values are `TRUE`, `FALSE`.
           #     Requires `parameters.scope`.
@@ -97,8 +90,9 @@ module Lithic
           #   - `IS_FIRST_TRANSACTION`: Whether this is the first transaction for the entity.
           #     Valid values are `TRUE`, `FALSE`. Requires `parameters.scope`.
           #   - `CONSECUTIVE_DECLINES`: The number of consecutive declined transactions for
-          #     the entity over the last 30 days (rolling). Requires `parameters.scope`. Use
-          #     an integer value.
+          #     the entity since its most recent approved transaction, or over the last 30
+          #     days if there is none. Requires `parameters.scope`. Not supported for
+          #     `BUSINESS_ACCOUNT` scope. Use an integer value.
           #   - `TIME_SINCE_LAST_TRANSACTION`: The number of days since the last approved
           #     transaction for the entity, rounded to the nearest whole day. Requires
           #     `parameters.scope`. Use an integer value.
@@ -143,13 +137,11 @@ module Lithic
           # @!attribute parameters
           #   Additional parameters for certain attributes. Required when `attribute` is
           #   `SPEND_VELOCITY_COUNT` or `SPEND_VELOCITY_AMOUNT` (require `scope`, `period`,
-          #   and optional `filters`); `AMOUNT_Z_SCORE`, `AVG_TRANSACTION_AMOUNT`,
-          #   `STDEV_TRANSACTION_AMOUNT`, `IS_NEW_COUNTRY`, `IS_NEW_MCC`,
+          #   and optional `filters`); `AMOUNT_Z_SCORE`, `IS_NEW_COUNTRY`, `IS_NEW_MCC`,
           #   `IS_FIRST_TRANSACTION`, `CONSECUTIVE_DECLINES`, `TIME_SINCE_LAST_TRANSACTION`,
           #   or `DISTINCT_COUNTRY_COUNT` (require `scope`, and additionally `interval` for
-          #   the statistical attributes); or `TRAVEL_SPEED` or
-          #   `DISTANCE_FROM_LAST_TRANSACTION` (require `unit`). Not used for other
-          #   attributes.
+          #   `AMOUNT_Z_SCORE`); or `TRAVEL_SPEED` or `DISTANCE_FROM_LAST_TRANSACTION`
+          #   (require `unit`). Not used for other attributes.
           #
           #   @return [Lithic::Models::AuthRules::ConditionalCardTransactionUpdateActionParameters::Condition::Parameters, nil]
           optional :parameters,
@@ -211,10 +203,10 @@ module Lithic
           # - `WALLET_TYPE`: For transactions using a digital wallet token, indicates the
           #   source of the token. Valid values are `APPLE_PAY`, `GOOGLE_PAY`,
           #   `SAMSUNG_PAY`, `MASTERPASS`, `MERCHANT`, `OTHER`, `NONE`.
-          # - `CARD_AGE`: The age of the card in seconds at the time of the transaction. Use
-          #   an integer value.
-          # - `ACCOUNT_AGE`: The age of the account in seconds at the time of the
-          #   transaction. Use an integer value. For programs where Lithic does not manage
+          # - `CARD_AGE`: The age of the card in seconds at the time of evaluation. Use an
+          #   integer value.
+          # - `ACCOUNT_AGE`: The age of the account holder's account in seconds at the time
+          #   of evaluation. Use an integer value. For programs where Lithic does not manage
           #   or retain account holder data, this attribute does not evaluate.
           # - `SPEND_VELOCITY_COUNT`: The number of transactions matching the specified
           #   filters within the given period. Requires `parameters` with `scope`, `period`,
@@ -226,13 +218,6 @@ module Lithic
           #   entity's transaction history. Null if fewer than 30 approved transactions in
           #   the specified window. Requires `parameters.scope` and `parameters.interval`.
           #   Use a decimal value.
-          # - `AVG_TRANSACTION_AMOUNT`: The average approved transaction amount for the
-          #   entity over the specified window, in cents. Requires `parameters.scope` and
-          #   `parameters.interval`. Use a decimal value.
-          # - `STDEV_TRANSACTION_AMOUNT`: The standard deviation of approved transaction
-          #   amounts for the entity over the specified window, in cents. Null if fewer than
-          #   30 approved transactions in the specified window. Requires `parameters.scope`
-          #   and `parameters.interval`. Use a decimal value.
           # - `IS_NEW_COUNTRY`: Whether the transaction's merchant country has not been seen
           #   in the entity's transaction history. Valid values are `TRUE`, `FALSE`.
           #   Requires `parameters.scope`.
@@ -242,8 +227,9 @@ module Lithic
           # - `IS_FIRST_TRANSACTION`: Whether this is the first transaction for the entity.
           #   Valid values are `TRUE`, `FALSE`. Requires `parameters.scope`.
           # - `CONSECUTIVE_DECLINES`: The number of consecutive declined transactions for
-          #   the entity over the last 30 days (rolling). Requires `parameters.scope`. Use
-          #   an integer value.
+          #   the entity since its most recent approved transaction, or over the last 30
+          #   days if there is none. Requires `parameters.scope`. Not supported for
+          #   `BUSINESS_ACCOUNT` scope. Use an integer value.
           # - `TIME_SINCE_LAST_TRANSACTION`: The number of days since the last approved
           #   transaction for the entity, rounded to the nearest whole day. Requires
           #   `parameters.scope`. Use an integer value.
@@ -290,8 +276,6 @@ module Lithic
             SPEND_VELOCITY_COUNT = :SPEND_VELOCITY_COUNT
             SPEND_VELOCITY_AMOUNT = :SPEND_VELOCITY_AMOUNT
             AMOUNT_Z_SCORE = :AMOUNT_Z_SCORE
-            AVG_TRANSACTION_AMOUNT = :AVG_TRANSACTION_AMOUNT
-            STDEV_TRANSACTION_AMOUNT = :STDEV_TRANSACTION_AMOUNT
             IS_NEW_COUNTRY = :IS_NEW_COUNTRY
             IS_NEW_MCC = :IS_NEW_MCC
             IS_FIRST_TRANSACTION = :IS_FIRST_TRANSACTION
@@ -315,9 +299,8 @@ module Lithic
             optional :filters, -> { Lithic::AuthRules::SpendVelocityFilters }
 
             # @!attribute interval
-            #   The time window for statistical attributes (`AMOUNT_Z_SCORE`,
-            #   `AVG_TRANSACTION_AMOUNT`, `STDEV_TRANSACTION_AMOUNT`). Use `LIFETIME` for
-            #   all-time history or a specific window (`7D`, `30D`, `90D`).
+            #   The time window for `AMOUNT_Z_SCORE`. Use `LIFETIME` for all-time history or a
+            #   specific window (`7D`, `30D`, `90D`).
             #
             #   @return [Symbol, Lithic::Models::AuthRules::ConditionalCardTransactionUpdateActionParameters::Condition::Parameters::Interval, nil]
             optional :interval,
@@ -356,17 +339,15 @@ module Lithic
             #
             #   Additional parameters for certain attributes. Required when `attribute` is
             #   `SPEND_VELOCITY_COUNT` or `SPEND_VELOCITY_AMOUNT` (require `scope`, `period`,
-            #   and optional `filters`); `AMOUNT_Z_SCORE`, `AVG_TRANSACTION_AMOUNT`,
-            #   `STDEV_TRANSACTION_AMOUNT`, `IS_NEW_COUNTRY`, `IS_NEW_MCC`,
+            #   and optional `filters`); `AMOUNT_Z_SCORE`, `IS_NEW_COUNTRY`, `IS_NEW_MCC`,
             #   `IS_FIRST_TRANSACTION`, `CONSECUTIVE_DECLINES`, `TIME_SINCE_LAST_TRANSACTION`,
             #   or `DISTINCT_COUNTRY_COUNT` (require `scope`, and additionally `interval` for
-            #   the statistical attributes); or `TRAVEL_SPEED` or
-            #   `DISTANCE_FROM_LAST_TRANSACTION` (require `unit`). Not used for other
-            #   attributes.
+            #   `AMOUNT_Z_SCORE`); or `TRAVEL_SPEED` or `DISTANCE_FROM_LAST_TRANSACTION`
+            #   (require `unit`). Not used for other attributes.
             #
             #   @param filters [Lithic::Models::AuthRules::SpendVelocityFilters]
             #
-            #   @param interval [Symbol, Lithic::Models::AuthRules::ConditionalCardTransactionUpdateActionParameters::Condition::Parameters::Interval] The time window for statistical attributes (`AMOUNT_Z_SCORE`, `AVG_TRANSACTION_A
+            #   @param interval [Symbol, Lithic::Models::AuthRules::ConditionalCardTransactionUpdateActionParameters::Condition::Parameters::Interval] The time window for `AMOUNT_Z_SCORE`. Use `LIFETIME` for all-time history or a s
             #
             #   @param period [Lithic::Models::AuthRules::VelocityLimitPeriod::TrailingWindowObject, Lithic::Models::AuthRules::VelocityLimitPeriod::FixedWindowDay, Lithic::Models::AuthRules::VelocityLimitPeriod::FixedWindowWeek, Lithic::Models::AuthRules::VelocityLimitPeriod::FixedWindowMonth, Lithic::Models::AuthRules::VelocityLimitPeriod::FixedWindowYear] The time period over which to calculate the spend velocity.
             #
@@ -375,9 +356,8 @@ module Lithic
             #   @param unit [Symbol, Lithic::Models::AuthRules::ConditionalCardTransactionUpdateActionParameters::Condition::Parameters::Unit] The unit for impossible travel attributes. Required when `attribute` is
             #   `TRAVEL\_
 
-            # The time window for statistical attributes (`AMOUNT_Z_SCORE`,
-            # `AVG_TRANSACTION_AMOUNT`, `STDEV_TRANSACTION_AMOUNT`). Use `LIFETIME` for
-            # all-time history or a specific window (`7D`, `30D`, `90D`).
+            # The time window for `AMOUNT_Z_SCORE`. Use `LIFETIME` for all-time history or a
+            # specific window (`7D`, `30D`, `90D`).
             #
             # @see Lithic::Models::AuthRules::ConditionalCardTransactionUpdateActionParameters::Condition::Parameters#interval
             module Interval
