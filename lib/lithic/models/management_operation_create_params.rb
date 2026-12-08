@@ -136,6 +136,7 @@ module Lithic
         QUARTERLY = :QUARTERLY
         MONTHLY = :MONTHLY
         FEE = :FEE
+        EXTERNAL_INTEREST_EARNED = :EXTERNAL_INTEREST_EARNED
 
         # @!method self.values
         #   @return [Array<Symbol>]

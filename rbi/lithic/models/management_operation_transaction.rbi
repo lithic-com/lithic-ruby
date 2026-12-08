@@ -592,6 +592,16 @@ module Lithic
               :INTEREST_REVERSAL,
               Lithic::ManagementOperationTransaction::Event::Type::TaggedSymbol
             )
+          EXTERNAL_INTEREST_EARNED =
+            T.let(
+              :EXTERNAL_INTEREST_EARNED,
+              Lithic::ManagementOperationTransaction::Event::Type::TaggedSymbol
+            )
+          EXTERNAL_INTEREST_EARNED_REVERSAL =
+            T.let(
+              :EXTERNAL_INTEREST_EARNED_REVERSAL,
+              Lithic::ManagementOperationTransaction::Event::Type::TaggedSymbol
+            )
           INSTALLMENT_FEE =
             T.let(
               :INSTALLMENT_FEE,

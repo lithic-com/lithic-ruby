@@ -128,6 +128,7 @@ module Lithic
         | :QUARTERLY
         | :MONTHLY
         | :FEE
+        | :EXTERNAL_INTEREST_EARNED
 
       module EventType
         extend Lithic::Internal::Type::Enum
@@ -145,6 +146,7 @@ module Lithic
         QUARTERLY: :QUARTERLY
         MONTHLY: :MONTHLY
         FEE: :FEE
+        EXTERNAL_INTEREST_EARNED: :EXTERNAL_INTEREST_EARNED
 
         def self?.values: -> ::Array[Lithic::Models::ManagementOperationCreateParams::event_type]
       end

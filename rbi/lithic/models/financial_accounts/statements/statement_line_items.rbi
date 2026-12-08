@@ -617,6 +617,16 @@ module Lithic
                   :EXTERNAL_FEDNOW_SETTLED,
                   Lithic::FinancialAccounts::Statements::StatementLineItems::Data::EventType::TaggedSymbol
                 )
+              EXTERNAL_INTEREST_EARNED =
+                T.let(
+                  :EXTERNAL_INTEREST_EARNED,
+                  Lithic::FinancialAccounts::Statements::StatementLineItems::Data::EventType::TaggedSymbol
+                )
+              EXTERNAL_INTEREST_EARNED_REVERSAL =
+                T.let(
+                  :EXTERNAL_INTEREST_EARNED_REVERSAL,
+                  Lithic::FinancialAccounts::Statements::StatementLineItems::Data::EventType::TaggedSymbol
+                )
               EXTERNAL_RTP_CANCELED =
                 T.let(
                   :EXTERNAL_RTP_CANCELED,

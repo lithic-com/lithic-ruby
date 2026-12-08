@@ -302,6 +302,11 @@ module Lithic
             :FEE,
             Lithic::ManagementOperationCreateParams::EventType::TaggedSymbol
           )
+        EXTERNAL_INTEREST_EARNED =
+          T.let(
+            :EXTERNAL_INTEREST_EARNED,
+            Lithic::ManagementOperationCreateParams::EventType::TaggedSymbol
+          )
 
         sig do
           override.returns(
