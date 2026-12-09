@@ -10,8 +10,7 @@ module Lithic
         auth_rule_tokens: ::Array[String],
         cardholder_currency: String,
         comment: String,
-        substatus: Lithic::Models::Account::substatus?,
-        verification_address: Lithic::Account::VerificationAddress
+        substatus: Lithic::Models::Account::substatus?
       }
 
     class Account < Lithic::Internal::Type::BaseModel
@@ -43,12 +42,6 @@ module Lithic
 
       attr_accessor substatus: Lithic::Models::Account::substatus?
 
-      attr_reader verification_address: Lithic::Account::VerificationAddress?
-
-      def verification_address=: (
-        Lithic::Account::VerificationAddress
-      ) -> Lithic::Account::VerificationAddress
-
       def initialize: (
         token: String,
         created: Time?,
@@ -58,8 +51,7 @@ module Lithic
         ?auth_rule_tokens: ::Array[String],
         ?cardholder_currency: String,
         ?comment: String,
-        ?substatus: Lithic::Models::Account::substatus?,
-        ?verification_address: Lithic::Account::VerificationAddress
+        ?substatus: Lithic::Models::Account::substatus?
       ) -> void
 
       def to_hash: -> {
@@ -71,8 +63,7 @@ module Lithic
         auth_rule_tokens: ::Array[String],
         cardholder_currency: String,
         comment: String,
-        substatus: Lithic::Models::Account::substatus?,
-        verification_address: Lithic::Account::VerificationAddress
+        substatus: Lithic::Models::Account::substatus?
       }
 
       type spend_limit = { daily: Integer, lifetime: Integer, monthly: Integer }
@@ -160,50 +151,6 @@ module Lithic
         OTHER: :OTHER
 
         def self?.values: -> ::Array[Lithic::Models::Account::substatus]
-      end
-
-      type verification_address =
-        {
-          :address1 => String,
-          city: String,
-          country: String,
-          postal_code: String,
-          state: String,
-          :address2 => String
-        }
-
-      class VerificationAddress < Lithic::Internal::Type::BaseModel
-        attr_accessor address1: String
-
-        attr_accessor city: String
-
-        attr_accessor country: String
-
-        attr_accessor postal_code: String
-
-        attr_accessor state: String
-
-        attr_reader address2: String?
-
-        def address2=: (String) -> String
-
-        def initialize: (
-          address1: String,
-          city: String,
-          country: String,
-          postal_code: String,
-          state: String,
-          ?address2: String
-        ) -> void
-
-        def to_hash: -> {
-          :address1 => String,
-          city: String,
-          country: String,
-          postal_code: String,
-          state: String,
-          :address2 => String
-        }
       end
     end
   end

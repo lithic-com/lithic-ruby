@@ -103,16 +103,6 @@ module Lithic
       sig { returns(T.nilable(Lithic::Account::Substatus::TaggedSymbol)) }
       attr_accessor :substatus
 
-      sig { returns(T.nilable(Lithic::Account::VerificationAddress)) }
-      attr_reader :verification_address
-
-      sig do
-        params(
-          verification_address: Lithic::Account::VerificationAddress::OrHash
-        ).void
-      end
-      attr_writer :verification_address
-
       sig do
         params(
           token: String,
@@ -123,8 +113,7 @@ module Lithic
           auth_rule_tokens: T::Array[String],
           cardholder_currency: String,
           comment: String,
-          substatus: T.nilable(Lithic::Account::Substatus::OrSymbol),
-          verification_address: Lithic::Account::VerificationAddress::OrHash
+          substatus: T.nilable(Lithic::Account::Substatus::OrSymbol)
         ).returns(T.attached_class)
       end
       def self.new(
@@ -189,8 +178,7 @@ module Lithic
         # - `OTHER` - The reason for the account's current status does not fall into any
         #   of the above categories. A comment should be provided to specify the
         #   particular reason.
-        substatus: nil,
-        verification_address: nil
+        substatus: nil
       )
       end
 
@@ -205,8 +193,7 @@ module Lithic
             auth_rule_tokens: T::Array[String],
             cardholder_currency: String,
             comment: String,
-            substatus: T.nilable(Lithic::Account::Substatus::TaggedSymbol),
-            verification_address: Lithic::Account::VerificationAddress
+            substatus: T.nilable(Lithic::Account::Substatus::TaggedSymbol)
           }
         )
       end
@@ -400,90 +387,6 @@ module Lithic
           override.returns(T::Array[Lithic::Account::Substatus::TaggedSymbol])
         end
         def self.values
-        end
-      end
-
-      class VerificationAddress < Lithic::Internal::Type::BaseModel
-        OrHash =
-          T.type_alias do
-            T.any(
-              Lithic::Account::VerificationAddress,
-              Lithic::Internal::AnyHash
-            )
-          end
-
-        # Valid deliverable address (no PO boxes).
-        sig { returns(String) }
-        attr_accessor :address1
-
-        # City name.
-        sig { returns(String) }
-        attr_accessor :city
-
-        # Country name. Only USA is currently supported.
-        sig { returns(String) }
-        attr_accessor :country
-
-        # Valid postal code. Only USA postal codes (ZIP codes) are currently supported,
-        # entered as a five-digit postal code or nine-digit postal code (ZIP+4) using the
-        # format 12345-1234.
-        sig { returns(String) }
-        attr_accessor :postal_code
-
-        # Valid state code. Only USA state codes are currently supported, entered in
-        # uppercase ISO 3166-2 two-character format.
-        sig { returns(String) }
-        attr_accessor :state
-
-        # Unit or apartment number (if applicable).
-        sig { returns(T.nilable(String)) }
-        attr_reader :address2
-
-        sig { params(address2: String).void }
-        attr_writer :address2
-
-        sig do
-          params(
-            address1: String,
-            city: String,
-            country: String,
-            postal_code: String,
-            state: String,
-            address2: String
-          ).returns(T.attached_class)
-        end
-        def self.new(
-          # Valid deliverable address (no PO boxes).
-          address1:,
-          # City name.
-          city:,
-          # Country name. Only USA is currently supported.
-          country:,
-          # Valid postal code. Only USA postal codes (ZIP codes) are currently supported,
-          # entered as a five-digit postal code or nine-digit postal code (ZIP+4) using the
-          # format 12345-1234.
-          postal_code:,
-          # Valid state code. Only USA state codes are currently supported, entered in
-          # uppercase ISO 3166-2 two-character format.
-          state:,
-          # Unit or apartment number (if applicable).
-          address2: nil
-        )
-        end
-
-        sig do
-          override.returns(
-            {
-              address1: String,
-              city: String,
-              country: String,
-              postal_code: String,
-              state: String,
-              address2: String
-            }
-          )
-        end
-        def to_hash
         end
       end
     end

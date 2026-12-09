@@ -85,18 +85,7 @@ module Lithic
       #   @return [Symbol, Lithic::Models::AccountUpdateParams::Substatus, nil]
       optional :substatus, enum: -> { Lithic::AccountUpdateParams::Substatus }, nil?: true
 
-      # @!attribute verification_address
-      #   @deprecated
-      #
-      #   Address used during Address Verification Service (AVS) checks during
-      #   transactions if enabled via Auth Rules. This field is deprecated as AVS checks
-      #   are no longer supported by Auth Rules. The field will be removed from the schema
-      #   in a future release.
-      #
-      #   @return [Lithic::Models::AccountUpdateParams::VerificationAddress, nil]
-      optional :verification_address, -> { Lithic::AccountUpdateParams::VerificationAddress }
-
-      # @!method initialize(account_token:, comment: nil, daily_spend_limit: nil, lifetime_spend_limit: nil, monthly_spend_limit: nil, state: nil, substatus: nil, verification_address: nil, request_options: {})
+      # @!method initialize(account_token:, comment: nil, daily_spend_limit: nil, lifetime_spend_limit: nil, monthly_spend_limit: nil, state: nil, substatus: nil, request_options: {})
       #   Some parameter documentations has been truncated, see
       #   {Lithic::Models::AccountUpdateParams} for more details.
       #
@@ -113,8 +102,6 @@ module Lithic
       #   @param state [Symbol, Lithic::Models::AccountUpdateParams::State] Account states.
       #
       #   @param substatus [Symbol, Lithic::Models::AccountUpdateParams::Substatus, nil] Account state substatus values:
-      #
-      #   @param verification_address [Lithic::Models::AccountUpdateParams::VerificationAddress] Address used during Address Verification Service (AVS) checks during transaction
       #
       #   @param request_options [Lithic::RequestOptions, Hash{Symbol=>Object}]
 
@@ -171,52 +158,6 @@ module Lithic
 
         # @!method self.values
         #   @return [Array<Symbol>]
-      end
-
-      # @deprecated
-      class VerificationAddress < Lithic::Internal::Type::BaseModel
-        # @!attribute address1
-        #
-        #   @return [String, nil]
-        optional :address1, String
-
-        # @!attribute address2
-        #
-        #   @return [String, nil]
-        optional :address2, String
-
-        # @!attribute city
-        #
-        #   @return [String, nil]
-        optional :city, String
-
-        # @!attribute country
-        #
-        #   @return [String, nil]
-        optional :country, String
-
-        # @!attribute postal_code
-        #
-        #   @return [String, nil]
-        optional :postal_code, String
-
-        # @!attribute state
-        #
-        #   @return [String, nil]
-        optional :state, String
-
-        # @!method initialize(address1: nil, address2: nil, city: nil, country: nil, postal_code: nil, state: nil)
-        #   Address used during Address Verification Service (AVS) checks during
-        #   transactions if enabled via Auth Rules. This field is deprecated as AVS checks
-        #   are no longer supported by Auth Rules. The field will be removed from the schema
-        #   in a future release.
-        #
-        #   @param address1 [String]
-        #   @param address2 [String]
-        #   @param city [String]
-        #   @param country [String]
-        #   @param postal_code [String]
-        #   @param state [String]
       end
     end
   end

@@ -92,23 +92,6 @@ module Lithic
       end
       attr_accessor :substatus
 
-      # Address used during Address Verification Service (AVS) checks during
-      # transactions if enabled via Auth Rules. This field is deprecated as AVS checks
-      # are no longer supported by Auth Rules. The field will be removed from the schema
-      # in a future release.
-      sig do
-        returns(T.nilable(Lithic::AccountUpdateParams::VerificationAddress))
-      end
-      attr_reader :verification_address
-
-      sig do
-        params(
-          verification_address:
-            Lithic::AccountUpdateParams::VerificationAddress::OrHash
-        ).void
-      end
-      attr_writer :verification_address
-
       sig do
         params(
           account_token: String,
@@ -119,8 +102,6 @@ module Lithic
           state: Lithic::AccountUpdateParams::State::OrSymbol,
           substatus:
             T.nilable(Lithic::AccountUpdateParams::Substatus::OrSymbol),
-          verification_address:
-            Lithic::AccountUpdateParams::VerificationAddress::OrHash,
           request_options: Lithic::RequestOptions::OrHash
         ).returns(T.attached_class)
       end
@@ -175,11 +156,6 @@ module Lithic
         #   of the above categories. A comment should be provided to specify the
         #   particular reason.
         substatus: nil,
-        # Address used during Address Verification Service (AVS) checks during
-        # transactions if enabled via Auth Rules. This field is deprecated as AVS checks
-        # are no longer supported by Auth Rules. The field will be removed from the schema
-        # in a future release.
-        verification_address: nil,
         request_options: {}
       )
       end
@@ -195,8 +171,6 @@ module Lithic
             state: Lithic::AccountUpdateParams::State::OrSymbol,
             substatus:
               T.nilable(Lithic::AccountUpdateParams::Substatus::OrSymbol),
-            verification_address:
-              Lithic::AccountUpdateParams::VerificationAddress,
             request_options: Lithic::RequestOptions
           }
         )
@@ -306,91 +280,6 @@ module Lithic
           )
         end
         def self.values
-        end
-      end
-
-      class VerificationAddress < Lithic::Internal::Type::BaseModel
-        OrHash =
-          T.type_alias do
-            T.any(
-              Lithic::AccountUpdateParams::VerificationAddress,
-              Lithic::Internal::AnyHash
-            )
-          end
-
-        sig { returns(T.nilable(String)) }
-        attr_reader :address1
-
-        sig { params(address1: String).void }
-        attr_writer :address1
-
-        sig { returns(T.nilable(String)) }
-        attr_reader :address2
-
-        sig { params(address2: String).void }
-        attr_writer :address2
-
-        sig { returns(T.nilable(String)) }
-        attr_reader :city
-
-        sig { params(city: String).void }
-        attr_writer :city
-
-        sig { returns(T.nilable(String)) }
-        attr_reader :country
-
-        sig { params(country: String).void }
-        attr_writer :country
-
-        sig { returns(T.nilable(String)) }
-        attr_reader :postal_code
-
-        sig { params(postal_code: String).void }
-        attr_writer :postal_code
-
-        sig { returns(T.nilable(String)) }
-        attr_reader :state
-
-        sig { params(state: String).void }
-        attr_writer :state
-
-        # Address used during Address Verification Service (AVS) checks during
-        # transactions if enabled via Auth Rules. This field is deprecated as AVS checks
-        # are no longer supported by Auth Rules. The field will be removed from the schema
-        # in a future release.
-        sig do
-          params(
-            address1: String,
-            address2: String,
-            city: String,
-            country: String,
-            postal_code: String,
-            state: String
-          ).returns(T.attached_class)
-        end
-        def self.new(
-          address1: nil,
-          address2: nil,
-          city: nil,
-          country: nil,
-          postal_code: nil,
-          state: nil
-        )
-        end
-
-        sig do
-          override.returns(
-            {
-              address1: String,
-              address2: String,
-              city: String,
-              country: String,
-              postal_code: String,
-              state: String
-            }
-          )
-        end
-        def to_hash
         end
       end
     end

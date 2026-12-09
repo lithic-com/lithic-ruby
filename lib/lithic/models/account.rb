@@ -104,13 +104,7 @@ module Lithic
       #   @return [Symbol, Lithic::Models::Account::Substatus, nil]
       optional :substatus, enum: -> { Lithic::Account::Substatus }, nil?: true
 
-      # @!attribute verification_address
-      #   @deprecated
-      #
-      #   @return [Lithic::Models::Account::VerificationAddress, nil]
-      optional :verification_address, -> { Lithic::Account::VerificationAddress }
-
-      # @!method initialize(token:, created:, spend_limit:, state:, account_holder: nil, auth_rule_tokens: nil, cardholder_currency: nil, comment: nil, substatus: nil, verification_address: nil)
+      # @!method initialize(token:, created:, spend_limit:, state:, account_holder: nil, auth_rule_tokens: nil, cardholder_currency: nil, comment: nil, substatus: nil)
       #   Some parameter documentations has been truncated, see {Lithic::Models::Account}
       #   for more details.
       #
@@ -131,8 +125,6 @@ module Lithic
       #   @param comment [String] Additional context or information related to the account.
       #
       #   @param substatus [Symbol, Lithic::Models::Account::Substatus, nil] Account state substatus values:
-      #
-      #   @param verification_address [Lithic::Models::Account::VerificationAddress]
 
       # @see Lithic::Models::Account#spend_limit
       class SpendLimit < Lithic::Internal::Type::BaseModel
@@ -276,66 +268,6 @@ module Lithic
 
         # @!method self.values
         #   @return [Array<Symbol>]
-      end
-
-      # @deprecated
-      #
-      # @see Lithic::Models::Account#verification_address
-      class VerificationAddress < Lithic::Internal::Type::BaseModel
-        # @!attribute address1
-        #   Valid deliverable address (no PO boxes).
-        #
-        #   @return [String]
-        required :address1, String
-
-        # @!attribute city
-        #   City name.
-        #
-        #   @return [String]
-        required :city, String
-
-        # @!attribute country
-        #   Country name. Only USA is currently supported.
-        #
-        #   @return [String]
-        required :country, String
-
-        # @!attribute postal_code
-        #   Valid postal code. Only USA postal codes (ZIP codes) are currently supported,
-        #   entered as a five-digit postal code or nine-digit postal code (ZIP+4) using the
-        #   format 12345-1234.
-        #
-        #   @return [String]
-        required :postal_code, String
-
-        # @!attribute state
-        #   Valid state code. Only USA state codes are currently supported, entered in
-        #   uppercase ISO 3166-2 two-character format.
-        #
-        #   @return [String]
-        required :state, String
-
-        # @!attribute address2
-        #   Unit or apartment number (if applicable).
-        #
-        #   @return [String, nil]
-        optional :address2, String
-
-        # @!method initialize(address1:, city:, country:, postal_code:, state:, address2: nil)
-        #   Some parameter documentations has been truncated, see
-        #   {Lithic::Models::Account::VerificationAddress} for more details.
-        #
-        #   @param address1 [String] Valid deliverable address (no PO boxes).
-        #
-        #   @param city [String] City name.
-        #
-        #   @param country [String] Country name. Only USA is currently supported.
-        #
-        #   @param postal_code [String] Valid postal code. Only USA postal codes (ZIP codes) are currently supported, en
-        #
-        #   @param state [String] Valid state code. Only USA state codes are currently supported, entered in upper
-        #
-        #   @param address2 [String] Unit or apartment number (if applicable).
       end
     end
   end

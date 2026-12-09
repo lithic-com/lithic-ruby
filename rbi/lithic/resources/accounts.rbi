@@ -30,8 +30,6 @@ module Lithic
           state: Lithic::AccountUpdateParams::State::OrSymbol,
           substatus:
             T.nilable(Lithic::AccountUpdateParams::Substatus::OrSymbol),
-          verification_address:
-            Lithic::AccountUpdateParams::VerificationAddress::OrHash,
           request_options: Lithic::RequestOptions::OrHash
         ).returns(Lithic::Account)
       end
@@ -87,11 +85,6 @@ module Lithic
         #   of the above categories. A comment should be provided to specify the
         #   particular reason.
         substatus: nil,
-        # Address used during Address Verification Service (AVS) checks during
-        # transactions if enabled via Auth Rules. This field is deprecated as AVS checks
-        # are no longer supported by Auth Rules. The field will be removed from the schema
-        # in a future release.
-        verification_address: nil,
         request_options: {}
       )
       end
