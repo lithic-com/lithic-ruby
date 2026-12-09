@@ -180,6 +180,7 @@ module Lithic
         INCORRECT_AMOUNT = :INCORRECT_AMOUNT
         ATM_CASH_NOT_DISPENSED = :ATM_CASH_NOT_DISPENSED
         ATM_DEPOSIT_WRONG_AMOUNT = :ATM_DEPOSIT_WRONG_AMOUNT
+        ATM_DEPOSIT_MISSING = :ATM_DEPOSIT_MISSING
 
         # @!method self.values
         #   @return [Array<Symbol>]

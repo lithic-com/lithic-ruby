@@ -126,6 +126,7 @@ module Lithic
         | :INCORRECT_AMOUNT
         | :ATM_CASH_NOT_DISPENSED
         | :ATM_DEPOSIT_WRONG_AMOUNT
+        | :ATM_DEPOSIT_MISSING
 
       module Reason
         extend Lithic::Internal::Type::Enum
@@ -149,6 +150,7 @@ module Lithic
         INCORRECT_AMOUNT: :INCORRECT_AMOUNT
         ATM_CASH_NOT_DISPENSED: :ATM_CASH_NOT_DISPENSED
         ATM_DEPOSIT_WRONG_AMOUNT: :ATM_DEPOSIT_WRONG_AMOUNT
+        ATM_DEPOSIT_MISSING: :ATM_DEPOSIT_MISSING
 
         def self?.values: -> ::Array[Lithic::Models::ClaimCreatedWebhookEvent::reason]
       end
