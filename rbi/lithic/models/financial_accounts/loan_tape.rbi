@@ -55,6 +55,10 @@ module Lithic
         sig { returns(String) }
         attr_accessor :credit_product_token
 
+        # 3-character alphabetic ISO 4217 code for the currency of the loan tape
+        sig { returns(String) }
+        attr_accessor :currency
+
         # Date of transactions that this loan tape covers
         sig { returns(Date) }
         attr_accessor :date
@@ -195,6 +199,7 @@ module Lithic
             created: Time,
             credit_limit: Integer,
             credit_product_token: String,
+            currency: String,
             date: Date,
             day_totals: Lithic::StatementTotals::OrHash,
             ending_balance: Integer,
@@ -238,6 +243,8 @@ module Lithic
           credit_limit:,
           # Globally unique identifier for a credit product
           credit_product_token:,
+          # 3-character alphabetic ISO 4217 code for the currency of the loan tape
+          currency:,
           # Date of transactions that this loan tape covers
           date:,
           day_totals:,
@@ -281,6 +288,7 @@ module Lithic
               created: Time,
               credit_limit: Integer,
               credit_product_token: String,
+              currency: String,
               date: Date,
               day_totals: Lithic::StatementTotals,
               ending_balance: Integer,

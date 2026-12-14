@@ -28,6 +28,12 @@ module Lithic
           #   @return [Time]
           required :created, Time
 
+          # @!attribute currency
+          #   3-character alphabetic ISO 4217 code for the currency of the installment plan
+          #
+          #   @return [String]
+          required :currency, String
+
           # @!attribute fee_amount
           #   Enrollment fee charged when the plan was created in cents
           #
@@ -131,7 +137,7 @@ module Lithic
           #   @return [Time]
           required :updated, Time
 
-          # @!method initialize(token:, closed_at:, created:, fee_amount:, installment_plan_adjustment:, installment_plan_token:, installment_plan_total:, installments:, installments_outstanding:, installments_paid:, num_installments:, principal_amount:, source_amounts:, source_id:, source_type:, start_date:, state:, total_paid:, updated:)
+          # @!method initialize(token:, closed_at:, created:, currency:, fee_amount:, installment_plan_adjustment:, installment_plan_token:, installment_plan_total:, installments:, installments_outstanding:, installments_paid:, num_installments:, principal_amount:, source_amounts:, source_id:, source_type:, start_date:, state:, total_paid:, updated:)
           #   Some parameter documentations has been truncated, see
           #   {Lithic::Models::FinancialAccounts::InstallmentPlans::InstallmentPlanStatement}
           #   for more details.
@@ -145,6 +151,8 @@ module Lithic
           #   @param closed_at [Date, nil] Date the plan was paid off or cancelled, or null if it was still open as of this
           #
           #   @param created [Time] Timestamp of when the installment plan was created
+          #
+          #   @param currency [String] 3-character alphabetic ISO 4217 code for the currency of the installment plan
           #
           #   @param fee_amount [Integer] Enrollment fee charged when the plan was created in cents
           #

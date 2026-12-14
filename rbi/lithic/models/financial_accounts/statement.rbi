@@ -53,6 +53,10 @@ module Lithic
         sig { returns(T.nilable(String)) }
         attr_accessor :credit_product_token
 
+        # 3-character alphabetic ISO 4217 code for the currency of the statement
+        sig { returns(String) }
+        attr_accessor :currency
+
         # Number of days in the billing cycle
         sig { returns(Integer) }
         attr_accessor :days_in_billing_cycle
@@ -164,6 +168,7 @@ module Lithic
             created: Time,
             credit_limit: Integer,
             credit_product_token: T.nilable(String),
+            currency: String,
             days_in_billing_cycle: Integer,
             ending_balance: Integer,
             financial_account_token: String,
@@ -202,6 +207,8 @@ module Lithic
           credit_limit:,
           # Globally unique identifier for a credit product
           credit_product_token:,
+          # 3-character alphabetic ISO 4217 code for the currency of the statement
+          currency:,
           # Number of days in the billing cycle
           days_in_billing_cycle:,
           # Balance at the end of the billing period. For charge cards, this should be the
@@ -244,6 +251,7 @@ module Lithic
               created: Time,
               credit_limit: Integer,
               credit_product_token: T.nilable(String),
+              currency: String,
               days_in_billing_cycle: Integer,
               ending_balance: Integer,
               financial_account_token: String,

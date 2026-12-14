@@ -31,6 +31,10 @@ module Lithic
           sig { returns(Time) }
           attr_accessor :created
 
+          # 3-character alphabetic ISO 4217 code for the currency of the installment plan
+          sig { returns(String) }
+          attr_accessor :currency
+
           # Enrollment fee charged when the plan was created in cents
           sig { returns(Integer) }
           attr_accessor :fee_amount
@@ -136,6 +140,7 @@ module Lithic
               token: String,
               closed_at: T.nilable(Date),
               created: Time,
+              currency: String,
               fee_amount: Integer,
               installment_plan_adjustment: Integer,
               installment_plan_token: String,
@@ -173,6 +178,8 @@ module Lithic
             closed_at:,
             # Timestamp of when the installment plan was created
             created:,
+            # 3-character alphabetic ISO 4217 code for the currency of the installment plan
+            currency:,
             # Enrollment fee charged when the plan was created in cents
             fee_amount:,
             # Amount credited to this plan after the plan was recalculated, as of this
@@ -219,6 +226,7 @@ module Lithic
                 token: String,
                 closed_at: T.nilable(Date),
                 created: Time,
+                currency: String,
                 fee_amount: Integer,
                 installment_plan_adjustment: Integer,
                 installment_plan_token: String,

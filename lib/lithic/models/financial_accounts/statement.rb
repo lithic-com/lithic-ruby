@@ -45,6 +45,12 @@ module Lithic
         #   @return [String, nil]
         required :credit_product_token, String, nil?: true
 
+        # @!attribute currency
+        #   3-character alphabetic ISO 4217 code for the currency of the statement
+        #
+        #   @return [String]
+        required :currency, String
+
         # @!attribute days_in_billing_cycle
         #   Number of days in the billing cycle
         #
@@ -137,7 +143,7 @@ module Lithic
         #   @return [Lithic::Models::StatementTotals, nil]
         optional :statement_totals, -> { Lithic::StatementTotals }
 
-        # @!method initialize(token:, account_standing:, amount_due:, available_credit:, created:, credit_limit:, credit_product_token:, days_in_billing_cycle:, ending_balance:, financial_account_token:, payment_due_date:, period_totals:, starting_balance:, statement_end_date:, statement_start_date:, statement_type:, updated:, ytd_totals:, interest_details: nil, next_payment_due_date: nil, next_statement_end_date: nil, payoff_details: nil, statement_totals: nil)
+        # @!method initialize(token:, account_standing:, amount_due:, available_credit:, created:, credit_limit:, credit_product_token:, currency:, days_in_billing_cycle:, ending_balance:, financial_account_token:, payment_due_date:, period_totals:, starting_balance:, statement_end_date:, statement_start_date:, statement_type:, updated:, ytd_totals:, interest_details: nil, next_payment_due_date: nil, next_statement_end_date: nil, payoff_details: nil, statement_totals: nil)
         #   Some parameter documentations has been truncated, see
         #   {Lithic::Models::FinancialAccounts::Statement} for more details.
         #
@@ -154,6 +160,8 @@ module Lithic
         #   @param credit_limit [Integer] This is the maximum credit balance extended by the lender in cents
         #
         #   @param credit_product_token [String, nil] Globally unique identifier for a credit product
+        #
+        #   @param currency [String] 3-character alphabetic ISO 4217 code for the currency of the statement
         #
         #   @param days_in_billing_cycle [Integer] Number of days in the billing cycle
         #

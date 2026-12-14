@@ -9,6 +9,7 @@ module Lithic
             token: String,
             closed_at: Date?,
             created: Time,
+            currency: String,
             fee_amount: Integer,
             installment_plan_adjustment: Integer,
             installment_plan_token: String,
@@ -33,6 +34,8 @@ module Lithic
           attr_accessor closed_at: Date?
 
           attr_accessor created: Time
+
+          attr_accessor currency: String
 
           attr_accessor fee_amount: Integer
 
@@ -70,6 +73,7 @@ module Lithic
             token: String,
             closed_at: Date?,
             created: Time,
+            currency: String,
             fee_amount: Integer,
             installment_plan_adjustment: Integer,
             installment_plan_token: String,
@@ -92,6 +96,7 @@ module Lithic
             token: String,
             closed_at: Date?,
             created: Time,
+            currency: String,
             fee_amount: Integer,
             installment_plan_adjustment: Integer,
             installment_plan_token: String,

@@ -47,6 +47,12 @@ module Lithic
         #   @return [String]
         required :credit_product_token, String
 
+        # @!attribute currency
+        #   3-character alphabetic ISO 4217 code for the currency of the loan tape
+        #
+        #   @return [String]
+        required :currency, String
+
         # @!attribute date
         #   Date of transactions that this loan tape covers
         #
@@ -146,7 +152,7 @@ module Lithic
         #   @return [String, nil]
         optional :tier, String, nil?: true
 
-        # @!method initialize(token:, account_standing:, available_credit:, balances:, created:, credit_limit:, credit_product_token:, date:, day_totals:, ending_balance:, excess_credits:, financial_account_token:, interest_details:, minimum_payment_balance:, payment_allocation:, payment_only_allocation:, period_totals:, previous_statement_balance:, starting_balance:, updated:, version:, ytd_totals:, day_of_period: nil, tier: nil)
+        # @!method initialize(token:, account_standing:, available_credit:, balances:, created:, credit_limit:, credit_product_token:, currency:, date:, day_totals:, ending_balance:, excess_credits:, financial_account_token:, interest_details:, minimum_payment_balance:, payment_allocation:, payment_only_allocation:, period_totals:, previous_statement_balance:, starting_balance:, updated:, version:, ytd_totals:, day_of_period: nil, tier: nil)
         #   Some parameter documentations has been truncated, see
         #   {Lithic::Models::FinancialAccounts::LoanTape} for more details.
         #
@@ -163,6 +169,8 @@ module Lithic
         #   @param credit_limit [Integer] For prepay accounts, this is the minimum prepay balance that must be maintained.
         #
         #   @param credit_product_token [String] Globally unique identifier for a credit product
+        #
+        #   @param currency [String] 3-character alphabetic ISO 4217 code for the currency of the loan tape
         #
         #   @param date [Date] Date of transactions that this loan tape covers
         #
