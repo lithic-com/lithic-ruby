@@ -122,6 +122,12 @@ module Lithic
           # - `WALLET_TYPE`: For transactions using a digital wallet token, indicates the
           #   source of the token. Valid values are `APPLE_PAY`, `GOOGLE_PAY`,
           #   `SAMSUNG_PAY`, `MASTERPASS`, `MERCHANT`, `OTHER`, `NONE`.
+          # - `CARD_STATE`: The current state of the card. Valid values are `CLOSED`,
+          #   `OPEN`, `PAUSED`, `PENDING_ACTIVATION`, `PENDING_FULFILLMENT`.
+          # - `CARD_TYPE`: The type of the card associated with the transaction. Valid
+          #   values are `MERCHANT_LOCKED`, `PHYSICAL`, `SINGLE_USE`, `VIRTUAL`.
+          # - `PIN_STATUS`: The current state of card's PIN. Valid values are `NOT_SET`,
+          #   `OK`, `BLOCKED`.
           # - `CARD_AGE`: The age of the card in seconds at the time of evaluation. Use an
           #   integer value.
           # - `ACCOUNT_AGE`: The age of the account holder's account in seconds at the time
@@ -266,6 +272,12 @@ module Lithic
             # - `WALLET_TYPE`: For transactions using a digital wallet token, indicates the
             #   source of the token. Valid values are `APPLE_PAY`, `GOOGLE_PAY`,
             #   `SAMSUNG_PAY`, `MASTERPASS`, `MERCHANT`, `OTHER`, `NONE`.
+            # - `CARD_STATE`: The current state of the card. Valid values are `CLOSED`,
+            #   `OPEN`, `PAUSED`, `PENDING_ACTIVATION`, `PENDING_FULFILLMENT`.
+            # - `CARD_TYPE`: The type of the card associated with the transaction. Valid
+            #   values are `MERCHANT_LOCKED`, `PHYSICAL`, `SINGLE_USE`, `VIRTUAL`.
+            # - `PIN_STATUS`: The current state of card's PIN. Valid values are `NOT_SET`,
+            #   `OK`, `BLOCKED`.
             # - `CARD_AGE`: The age of the card in seconds at the time of evaluation. Use an
             #   integer value.
             # - `ACCOUNT_AGE`: The age of the account holder's account in seconds at the time
@@ -391,6 +403,12 @@ module Lithic
           # - `WALLET_TYPE`: For transactions using a digital wallet token, indicates the
           #   source of the token. Valid values are `APPLE_PAY`, `GOOGLE_PAY`,
           #   `SAMSUNG_PAY`, `MASTERPASS`, `MERCHANT`, `OTHER`, `NONE`.
+          # - `CARD_STATE`: The current state of the card. Valid values are `CLOSED`,
+          #   `OPEN`, `PAUSED`, `PENDING_ACTIVATION`, `PENDING_FULFILLMENT`.
+          # - `CARD_TYPE`: The type of the card associated with the transaction. Valid
+          #   values are `MERCHANT_LOCKED`, `PHYSICAL`, `SINGLE_USE`, `VIRTUAL`.
+          # - `PIN_STATUS`: The current state of card's PIN. Valid values are `NOT_SET`,
+          #   `OK`, `BLOCKED`.
           # - `CARD_AGE`: The age of the card in seconds at the time of evaluation. Use an
           #   integer value.
           # - `ACCOUNT_AGE`: The age of the account holder's account in seconds at the time
@@ -512,6 +530,21 @@ module Lithic
             WALLET_TYPE =
               T.let(
                 :WALLET_TYPE,
+                Lithic::AuthRules::ConditionalCardTransactionUpdateActionParameters::Condition::Attribute::TaggedSymbol
+              )
+            CARD_STATE =
+              T.let(
+                :CARD_STATE,
+                Lithic::AuthRules::ConditionalCardTransactionUpdateActionParameters::Condition::Attribute::TaggedSymbol
+              )
+            CARD_TYPE =
+              T.let(
+                :CARD_TYPE,
+                Lithic::AuthRules::ConditionalCardTransactionUpdateActionParameters::Condition::Attribute::TaggedSymbol
+              )
+            PIN_STATUS =
+              T.let(
+                :PIN_STATUS,
                 Lithic::AuthRules::ConditionalCardTransactionUpdateActionParameters::Condition::Attribute::TaggedSymbol
               )
             CARD_AGE =

@@ -70,6 +70,9 @@ module Lithic
             | :LIABILITY_SHIFT
             | :PAN_ENTRY_MODE
             | :WALLET_TYPE
+            | :CARD_STATE
+            | :CARD_TYPE
+            | :PIN_STATUS
             | :CARD_AGE
             | :ACCOUNT_AGE
             | :SPEND_VELOCITY_COUNT
@@ -101,6 +104,9 @@ module Lithic
             LIABILITY_SHIFT: :LIABILITY_SHIFT
             PAN_ENTRY_MODE: :PAN_ENTRY_MODE
             WALLET_TYPE: :WALLET_TYPE
+            CARD_STATE: :CARD_STATE
+            CARD_TYPE: :CARD_TYPE
+            PIN_STATUS: :PIN_STATUS
             CARD_AGE: :CARD_AGE
             ACCOUNT_AGE: :ACCOUNT_AGE
             SPEND_VELOCITY_COUNT: :SPEND_VELOCITY_COUNT

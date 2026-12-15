@@ -32,6 +32,13 @@ module Lithic
       # - `CASH_AMOUNT`: The cash amount of the transaction in minor units (cents). This
       #   represents the amount of cash being withdrawn or advanced. Use an integer
       #   value.
+      # - `AMOUNT_CERTAINTY`: Whether the authorization amount is final or an estimate
+      #   that the merchant may revise when the transaction clears. Valid values are
+      #   `FINAL`, `ESTIMATED`, `UNKNOWN`. `FINAL` applies only where the network
+      #   explicitly marks the amount as final. `UNKNOWN` means the network did not
+      #   indicate finality. When the authorization has no amount to assess, such as a
+      #   zero-amount account verification, the attribute has no value and matches no
+      #   condition, including `IS_NOT_ONE_OF`.
       # - `RISK_SCORE`: Network-provided score assessing risk level associated with a
       #   given authorization. Scores are on a range of 0-999, with 0 representing the
       #   lowest risk and 999 representing the highest risk. For Visa transactions,
@@ -51,6 +58,11 @@ module Lithic
       #   the trailing 24 hours up and until the authorization. Use an integer value.
       # - `CARD_STATE`: The current state of the card. Valid values are `CLOSED`,
       #   `OPEN`, `PAUSED`, `PENDING_ACTIVATION`, `PENDING_FULFILLMENT`.
+      # - `CARD_TYPE`: The type of the card associated with the transaction. Valid
+      #   values are `MERCHANT_LOCKED`, `PHYSICAL`, `SINGLE_USE`, `VIRTUAL`.
+      # - `CARD_PROGRAM_FAMILY`: The program family of the card associated with the
+      #   transaction. Valid values are `CONSUMER`, `COMMERCIAL`. For programs with no
+      #   family configured, the family is treated as `CONSUMER`.
       # - `PIN_ENTERED`: Indicates whether a PIN was entered during the transaction.
       #   Valid values are `TRUE`, `FALSE`.
       # - `PIN_STATUS`: The current state of card's PIN. Valid values are `NOT_SET`,
@@ -131,6 +143,7 @@ module Lithic
         PAN_ENTRY_MODE = :PAN_ENTRY_MODE
         TRANSACTION_AMOUNT = :TRANSACTION_AMOUNT
         CASH_AMOUNT = :CASH_AMOUNT
+        AMOUNT_CERTAINTY = :AMOUNT_CERTAINTY
         RISK_SCORE = :RISK_SCORE
         CARD_TRANSACTION_COUNT_15_M = :CARD_TRANSACTION_COUNT_15M
         CARD_TRANSACTION_COUNT_1_H = :CARD_TRANSACTION_COUNT_1H
@@ -139,6 +152,8 @@ module Lithic
         CARD_DECLINE_COUNT_1_H = :CARD_DECLINE_COUNT_1H
         CARD_DECLINE_COUNT_24_H = :CARD_DECLINE_COUNT_24H
         CARD_STATE = :CARD_STATE
+        CARD_TYPE = :CARD_TYPE
+        CARD_PROGRAM_FAMILY = :CARD_PROGRAM_FAMILY
         PIN_ENTERED = :PIN_ENTERED
         PIN_STATUS = :PIN_STATUS
         WALLET_TYPE = :WALLET_TYPE
