@@ -1297,6 +1297,11 @@ module Lithic
 
         ACCOUNT_PAUSED =
           T.let(:ACCOUNT_PAUSED, Lithic::Transaction::Result::TaggedSymbol)
+        ACCOUNT_STATE_REVIEW =
+          T.let(
+            :ACCOUNT_STATE_REVIEW,
+            Lithic::Transaction::Result::TaggedSymbol
+          )
         ACCOUNT_STATE_TRANSACTION_FAIL =
           T.let(
             :ACCOUNT_STATE_TRANSACTION_FAIL,
@@ -1315,6 +1320,8 @@ module Lithic
         CARD_PAUSED =
           T.let(:CARD_PAUSED, Lithic::Transaction::Result::TaggedSymbol)
         DECLINED = T.let(:DECLINED, Lithic::Transaction::Result::TaggedSymbol)
+        DO_NOT_HONOR_ADVICE =
+          T.let(:DO_NOT_HONOR_ADVICE, Lithic::Transaction::Result::TaggedSymbol)
         FRAUD_ADVICE =
           T.let(:FRAUD_ADVICE, Lithic::Transaction::Result::TaggedSymbol)
         IGNORED_TTL_EXPIRY =
@@ -1341,6 +1348,11 @@ module Lithic
           T.let(:INVALID_TRANSACTION, Lithic::Transaction::Result::TaggedSymbol)
         MERCHANT_BLACKLIST =
           T.let(:MERCHANT_BLACKLIST, Lithic::Transaction::Result::TaggedSymbol)
+        MERCHANT_INVALID_ADVICE =
+          T.let(
+            :MERCHANT_INVALID_ADVICE,
+            Lithic::Transaction::Result::TaggedSymbol
+          )
         ORIGINAL_NOT_FOUND =
           T.let(:ORIGINAL_NOT_FOUND, Lithic::Transaction::Result::TaggedSymbol)
         PREVIOUSLY_COMPLETED =
@@ -1363,6 +1375,8 @@ module Lithic
             :UNAUTHORIZED_MERCHANT,
             Lithic::Transaction::Result::TaggedSymbol
           )
+        UNKNOWN_CARDUSER =
+          T.let(:UNKNOWN_CARDUSER, Lithic::Transaction::Result::TaggedSymbol)
         UNKNOWN_HOST_TIMEOUT =
           T.let(
             :UNKNOWN_HOST_TIMEOUT,
@@ -2661,6 +2675,11 @@ module Lithic
               :ACCOUNT_PAUSED,
               Lithic::Transaction::Event::Result::TaggedSymbol
             )
+          ACCOUNT_STATE_REVIEW =
+            T.let(
+              :ACCOUNT_STATE_REVIEW,
+              Lithic::Transaction::Event::Result::TaggedSymbol
+            )
           ACCOUNT_STATE_TRANSACTION_FAIL =
             T.let(
               :ACCOUNT_STATE_TRANSACTION_FAIL,
@@ -2690,6 +2709,11 @@ module Lithic
             )
           DECLINED =
             T.let(:DECLINED, Lithic::Transaction::Event::Result::TaggedSymbol)
+          DO_NOT_HONOR_ADVICE =
+            T.let(
+              :DO_NOT_HONOR_ADVICE,
+              Lithic::Transaction::Event::Result::TaggedSymbol
+            )
           FRAUD_ADVICE =
             T.let(
               :FRAUD_ADVICE,
@@ -2740,6 +2764,11 @@ module Lithic
               :MERCHANT_BLACKLIST,
               Lithic::Transaction::Event::Result::TaggedSymbol
             )
+          MERCHANT_INVALID_ADVICE =
+            T.let(
+              :MERCHANT_INVALID_ADVICE,
+              Lithic::Transaction::Event::Result::TaggedSymbol
+            )
           ORIGINAL_NOT_FOUND =
             T.let(
               :ORIGINAL_NOT_FOUND,
@@ -2763,6 +2792,11 @@ module Lithic
           UNAUTHORIZED_MERCHANT =
             T.let(
               :UNAUTHORIZED_MERCHANT,
+              Lithic::Transaction::Event::Result::TaggedSymbol
+            )
+          UNKNOWN_CARDUSER =
+            T.let(
+              :UNKNOWN_CARDUSER,
               Lithic::Transaction::Event::Result::TaggedSymbol
             )
           UNKNOWN_HOST_TIMEOUT =
