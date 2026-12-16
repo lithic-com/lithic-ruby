@@ -412,6 +412,11 @@ module Lithic
                   :ACH_ORIGINATION_SETTLED,
                   Lithic::FinancialAccounts::Statements::StatementLineItems::Data::EventType::TaggedSymbol
                 )
+              ACH_ORIGINATION_SUBMITTED =
+                T.let(
+                  :ACH_ORIGINATION_SUBMITTED,
+                  Lithic::FinancialAccounts::Statements::StatementLineItems::Data::EventType::TaggedSymbol
+                )
               ACH_RECEIPT_PROCESSED =
                 T.let(
                   :ACH_RECEIPT_PROCESSED,
