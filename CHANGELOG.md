@@ -1,5 +1,30 @@
 # Changelog
 
+## [0.26.0](https://github.com/lithic-com/lithic-ruby/compare/v0.25.0...v0.26.0) (2026-12-16)
+
+
+### Features
+
+* **api:** add ACH_ORIGINATION_SUBMITTED event type to payment and financial transaction events ([b767825](https://github.com/lithic-com/lithic-ruby/commit/b7678256ee1ad96807f55b122a7e050b42bfeb67))
+* **api:** add ATM_DEPOSIT_MISSING reason to dispute intake claims ([438a44a](https://github.com/lithic-com/lithic-ruby/commit/438a44a5d11b1ba65866a59bf7678deefa568f28))
+* **api:** add card type, card program family, and amount certainty attributes to auth rules ([8ffc7b1](https://github.com/lithic-com/lithic-ruby/commit/8ffc7b1de350abc6d09dfdf818402421dad101da))
+* **api:** add card_tags filter to list auth rules endpoint ([4061d7f](https://github.com/lithic-com/lithic-ruby/commit/4061d7fb5c1218ef96cffc8c3ecab6a6160b6a9f))
+* **api:** add currency field to statement, loan tape, and installment plan responses ([f8b3bbc](https://github.com/lithic-com/lithic-ruby/commit/f8b3bbc96c8caf5bbc2096f61b789a23c429eab7))
+* **api:** add external interest earned event types to management operations ([ae4ad47](https://github.com/lithic-com/lithic-ruby/commit/ae4ad47d9eab8701ef35720bcc5046fabacb0cdd))
+* **api:** add FINAL_CHARGEBACK stage to dispute financial events for American Express disputes ([b5a655b](https://github.com/lithic-com/lithic-ruby/commit/b5a655bdfbbe401ae47f0239bfc1745f9bc3761d))
+* **api:** add new decline result values to transaction and transaction event result ([e81814f](https://github.com/lithic-com/lithic-ruby/commit/e81814f6e6b744c96f1736e78578fcbce522ada5))
+* **api:** Remove deprecated verification_address from the account spec ([4285326](https://github.com/lithic-com/lithic-ruby/commit/428532641bb0dc15d28b81ea52045952629d67ad))
+
+
+### Bug Fixes
+
+* **api:** remove AVG and STDEV transaction amount attributes from auth rule conditions ([356ddea](https://github.com/lithic-com/lithic-ruby/commit/356ddea6a643d07f11c1c5dc52cbb63cb43d5666))
+
+
+### Documentation
+
+* **api:** clarify transaction event detailed_results include the ASA failure on fallback declines ([6c9344f](https://github.com/lithic-com/lithic-ruby/commit/6c9344f065bc603c07e72cd8d60cd55e1c4e8eed))
+
 ## [0.25.0](https://github.com/lithic-com/lithic-ruby/compare/v0.24.0...v0.25.0) (2026-12-03)
 
 
