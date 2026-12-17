@@ -19,7 +19,7 @@ module Lithic
       def retrieve(event_token, request_options: {})
       end
 
-      # List all events.
+      # List all events. Events older than 90 days are not returned.
       sig do
         params(
           begin_: Time,

@@ -31,7 +31,7 @@ module Lithic
       # Some parameter documentations has been truncated, see
       # {Lithic::Models::EventListParams} for more details.
       #
-      # List all events.
+      # List all events. Events older than 90 days are not returned.
       #
       # @overload list(begin_: nil, end_: nil, ending_before: nil, event_types: nil, page_size: nil, starting_after: nil, with_content: nil, request_options: {})
       #
