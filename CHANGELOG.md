@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.27.0](https://github.com/lithic-com/lithic-ruby/compare/v0.26.0...v0.27.0) (2026-12-18)
+
+
+### Features
+
+* **api:** add ACH_ORIGINATION_SUBMITTED event type to payment simulate action ([1ab5ffb](https://github.com/lithic-com/lithic-ruby/commit/1ab5ffbd10ac7186b8182a2ff354e73efad205da))
+* **api:** increase maximum page_size to 250 for event and event subscription list endpoints ([9f691ec](https://github.com/lithic-com/lithic-ruby/commit/9f691ec9b41774f9346552aebd08a64e753eb74f))
+
+
+### Documentation
+
+* **api:** document 409 conflict responses for external payment create, release, and cancel ([9231c46](https://github.com/lithic-com/lithic-ruby/commit/9231c46c05bd83a88e4e583f96e40fe8927d10e1))
+
 ## [0.26.0](https://github.com/lithic-com/lithic-ruby/compare/v0.25.0...v0.26.0) (2026-12-16)
 
 
