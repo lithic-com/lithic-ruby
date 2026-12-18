@@ -118,6 +118,11 @@ module Lithic
             :ACH_ORIGINATION_REVIEWED,
             Lithic::PaymentSimulateActionParams::EventType::TaggedSymbol
           )
+        ACH_ORIGINATION_SUBMITTED =
+          T.let(
+            :ACH_ORIGINATION_SUBMITTED,
+            Lithic::PaymentSimulateActionParams::EventType::TaggedSymbol
+          )
         ACH_ORIGINATION_RELEASED =
           T.let(
             :ACH_ORIGINATION_RELEASED,
