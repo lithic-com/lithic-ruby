@@ -30,7 +30,7 @@ module Lithic
           #
           # List network total records with optional filters. Not available in sandbox.
           #
-          # @overload list(begin_: nil, end_: nil, ending_before: nil, institution_id: nil, network: nil, page_size: nil, report_date: nil, report_date_begin: nil, report_date_end: nil, settlement_institution_id: nil, starting_after: nil, request_options: {})
+          # @overload list(begin_: nil, end_: nil, ending_before: nil, institution_id: nil, lithic_report_date: nil, lithic_report_date_begin: nil, lithic_report_date_end: nil, network: nil, network_report_date: nil, network_report_date_begin: nil, network_report_date_end: nil, page_size: nil, report_date: nil, report_date_begin: nil, report_date_end: nil, settlement_institution_id: nil, starting_after: nil, request_options: {})
           #
           # @param begin_ [Time] Datetime in RFC 3339 format. Only entries created on or after the specified time
           #
@@ -40,15 +40,27 @@ module Lithic
           #
           # @param institution_id [String] Institution ID to filter on.
           #
+          # @param lithic_report_date [Date] Singular Lithic report date to filter on (YYYY-MM-DD). Cannot be populated in co
+          #
+          # @param lithic_report_date_begin [Date] Earliest Lithic report date to filter on, inclusive (YYYY-MM-DD)
+          #
+          # @param lithic_report_date_end [Date] Latest Lithic report date to filter on, inclusive (YYYY-MM-DD)
+          #
           # @param network [Symbol, Lithic::Models::Reports::Settlement::NetworkTotalListParams::Network] Network to filter on.
+          #
+          # @param network_report_date [Date] Singular network report date to filter on (YYYY-MM-DD). Cannot be populated in c
+          #
+          # @param network_report_date_begin [Date] Earliest network report date to filter on, inclusive (YYYY-MM-DD). Cannot be pop
+          #
+          # @param network_report_date_end [Date] Latest network report date to filter on, inclusive (YYYY-MM-DD). Cannot be popul
           #
           # @param page_size [Integer] Number of records per page.
           #
-          # @param report_date [Date] Singular report date to filter on (YYYY-MM-DD). Cannot be populated in conjuncti
+          # @param report_date [Date] Deprecated: Use network_report_date. Singular report date to filter on (YYYY-MM-
           #
-          # @param report_date_begin [Date] Earliest report date to filter on, inclusive (YYYY-MM-DD).
+          # @param report_date_begin [Date] Deprecated: Use network_report_date_begin. Earliest report date to filter on, in
           #
-          # @param report_date_end [Date] Latest report date to filter on, inclusive (YYYY-MM-DD).
+          # @param report_date_end [Date] Deprecated: Use network_report_date_end. Latest report date to filter on, inclus
           #
           # @param settlement_institution_id [String] Settlement institution ID to filter on.
           #

@@ -6,9 +6,12 @@ module Lithic
         amounts: Lithic::NetworkTotal::Amounts,
         created: Time,
         currency: String,
+        expected_value_date: Date,
         institution_id: String,
         is_complete: bool,
+        lithic_report_date: Date,
         network: Lithic::Models::NetworkTotal::network,
+        network_report_date: Date,
         report_date: Date,
         settlement_institution_id: String,
         settlement_service: String,
@@ -25,11 +28,17 @@ module Lithic
 
       attr_accessor currency: String
 
+      attr_accessor expected_value_date: Date
+
       attr_accessor institution_id: String
 
       attr_accessor is_complete: bool
 
+      attr_accessor lithic_report_date: Date
+
       attr_accessor network: Lithic::Models::NetworkTotal::network
+
+      attr_accessor network_report_date: Date
 
       attr_accessor report_date: Date
 
@@ -48,9 +57,12 @@ module Lithic
         amounts: Lithic::NetworkTotal::Amounts,
         created: Time,
         currency: String,
+        expected_value_date: Date,
         institution_id: String,
         is_complete: bool,
+        lithic_report_date: Date,
         network: Lithic::Models::NetworkTotal::network,
+        network_report_date: Date,
         report_date: Date,
         settlement_institution_id: String,
         settlement_service: String,
@@ -63,9 +75,12 @@ module Lithic
         amounts: Lithic::NetworkTotal::Amounts,
         created: Time,
         currency: String,
+        expected_value_date: Date,
         institution_id: String,
         is_complete: bool,
+        lithic_report_date: Date,
         network: Lithic::Models::NetworkTotal::network,
+        network_report_date: Date,
         report_date: Date,
         settlement_institution_id: String,
         settlement_service: String,
@@ -108,7 +123,14 @@ module Lithic
       end
 
       type network =
-        :ALLPOINT | :AMEX | :VISA | :MASTERCARD | :MAESTRO | :INTERLINK
+        :ALLPOINT
+        | :AMEX
+        | :VISA
+        | :MASTERCARD
+        | :MAESTRO
+        | :INTERLINK
+        | :MONEYPASS
+        | :NYCE
 
       module Network
         extend Lithic::Internal::Type::Enum
@@ -119,6 +141,8 @@ module Lithic
         MASTERCARD: :MASTERCARD
         MAESTRO: :MAESTRO
         INTERLINK: :INTERLINK
+        MONEYPASS: :MONEYPASS
+        NYCE: :NYCE
 
         def self?.values: -> ::Array[Lithic::Models::NetworkTotal::network]
       end

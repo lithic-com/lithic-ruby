@@ -47,6 +47,28 @@ module Lithic
           sig { params(institution_id: String).void }
           attr_writer :institution_id
 
+          # Singular Lithic report date to filter on (YYYY-MM-DD). Cannot be populated in
+          # conjunction with lithic_report_date_begin or lithic_report_date_end
+          sig { returns(T.nilable(Date)) }
+          attr_reader :lithic_report_date
+
+          sig { params(lithic_report_date: Date).void }
+          attr_writer :lithic_report_date
+
+          # Earliest Lithic report date to filter on, inclusive (YYYY-MM-DD)
+          sig { returns(T.nilable(Date)) }
+          attr_reader :lithic_report_date_begin
+
+          sig { params(lithic_report_date_begin: Date).void }
+          attr_writer :lithic_report_date_begin
+
+          # Latest Lithic report date to filter on, inclusive (YYYY-MM-DD)
+          sig { returns(T.nilable(Date)) }
+          attr_reader :lithic_report_date_end
+
+          sig { params(lithic_report_date_end: Date).void }
+          attr_writer :lithic_report_date_end
+
           # Network to filter on.
           sig do
             returns(
@@ -65,6 +87,31 @@ module Lithic
           end
           attr_writer :network
 
+          # Singular network report date to filter on (YYYY-MM-DD). Cannot be populated in
+          # conjunction with network_report_date_begin, network_report_date_end or the
+          # report_date parameters
+          sig { returns(T.nilable(Date)) }
+          attr_reader :network_report_date
+
+          sig { params(network_report_date: Date).void }
+          attr_writer :network_report_date
+
+          # Earliest network report date to filter on, inclusive (YYYY-MM-DD). Cannot be
+          # populated in conjunction with the report_date parameters
+          sig { returns(T.nilable(Date)) }
+          attr_reader :network_report_date_begin
+
+          sig { params(network_report_date_begin: Date).void }
+          attr_writer :network_report_date_begin
+
+          # Latest network report date to filter on, inclusive (YYYY-MM-DD). Cannot be
+          # populated in conjunction with the report_date parameters
+          sig { returns(T.nilable(Date)) }
+          attr_reader :network_report_date_end
+
+          sig { params(network_report_date_end: Date).void }
+          attr_writer :network_report_date_end
+
           # Number of records per page.
           sig { returns(T.nilable(Integer)) }
           attr_reader :page_size
@@ -72,22 +119,25 @@ module Lithic
           sig { params(page_size: Integer).void }
           attr_writer :page_size
 
-          # Singular report date to filter on (YYYY-MM-DD). Cannot be populated in
-          # conjunction with report_date_begin or report_date_end.
+          # Deprecated: Use network_report_date. Singular report date to filter on
+          # (YYYY-MM-DD). Cannot be populated in conjunction with report_date_begin or
+          # report_date_end
           sig { returns(T.nilable(Date)) }
           attr_reader :report_date
 
           sig { params(report_date: Date).void }
           attr_writer :report_date
 
-          # Earliest report date to filter on, inclusive (YYYY-MM-DD).
+          # Deprecated: Use network_report_date_begin. Earliest report date to filter on,
+          # inclusive (YYYY-MM-DD)
           sig { returns(T.nilable(Date)) }
           attr_reader :report_date_begin
 
           sig { params(report_date_begin: Date).void }
           attr_writer :report_date_begin
 
-          # Latest report date to filter on, inclusive (YYYY-MM-DD).
+          # Deprecated: Use network_report_date_end. Latest report date to filter on,
+          # inclusive (YYYY-MM-DD)
           sig { returns(T.nilable(Date)) }
           attr_reader :report_date_end
 
@@ -115,8 +165,14 @@ module Lithic
               end_: Time,
               ending_before: String,
               institution_id: String,
+              lithic_report_date: Date,
+              lithic_report_date_begin: Date,
+              lithic_report_date_end: Date,
               network:
                 Lithic::Reports::Settlement::NetworkTotalListParams::Network::OrSymbol,
+              network_report_date: Date,
+              network_report_date_begin: Date,
+              network_report_date_end: Date,
               page_size: Integer,
               report_date: Date,
               report_date_begin: Date,
@@ -138,16 +194,36 @@ module Lithic
             ending_before: nil,
             # Institution ID to filter on.
             institution_id: nil,
+            # Singular Lithic report date to filter on (YYYY-MM-DD). Cannot be populated in
+            # conjunction with lithic_report_date_begin or lithic_report_date_end
+            lithic_report_date: nil,
+            # Earliest Lithic report date to filter on, inclusive (YYYY-MM-DD)
+            lithic_report_date_begin: nil,
+            # Latest Lithic report date to filter on, inclusive (YYYY-MM-DD)
+            lithic_report_date_end: nil,
             # Network to filter on.
             network: nil,
+            # Singular network report date to filter on (YYYY-MM-DD). Cannot be populated in
+            # conjunction with network_report_date_begin, network_report_date_end or the
+            # report_date parameters
+            network_report_date: nil,
+            # Earliest network report date to filter on, inclusive (YYYY-MM-DD). Cannot be
+            # populated in conjunction with the report_date parameters
+            network_report_date_begin: nil,
+            # Latest network report date to filter on, inclusive (YYYY-MM-DD). Cannot be
+            # populated in conjunction with the report_date parameters
+            network_report_date_end: nil,
             # Number of records per page.
             page_size: nil,
-            # Singular report date to filter on (YYYY-MM-DD). Cannot be populated in
-            # conjunction with report_date_begin or report_date_end.
+            # Deprecated: Use network_report_date. Singular report date to filter on
+            # (YYYY-MM-DD). Cannot be populated in conjunction with report_date_begin or
+            # report_date_end
             report_date: nil,
-            # Earliest report date to filter on, inclusive (YYYY-MM-DD).
+            # Deprecated: Use network_report_date_begin. Earliest report date to filter on,
+            # inclusive (YYYY-MM-DD)
             report_date_begin: nil,
-            # Latest report date to filter on, inclusive (YYYY-MM-DD).
+            # Deprecated: Use network_report_date_end. Latest report date to filter on,
+            # inclusive (YYYY-MM-DD)
             report_date_end: nil,
             # Settlement institution ID to filter on.
             settlement_institution_id: nil,
@@ -165,8 +241,14 @@ module Lithic
                 end_: Time,
                 ending_before: String,
                 institution_id: String,
+                lithic_report_date: Date,
+                lithic_report_date_begin: Date,
+                lithic_report_date_end: Date,
                 network:
                   Lithic::Reports::Settlement::NetworkTotalListParams::Network::OrSymbol,
+                network_report_date: Date,
+                network_report_date_begin: Date,
+                network_report_date_end: Date,
                 page_size: Integer,
                 report_date: Date,
                 report_date_begin: Date,
@@ -221,6 +303,16 @@ module Lithic
             INTERLINK =
               T.let(
                 :INTERLINK,
+                Lithic::Reports::Settlement::NetworkTotalListParams::Network::TaggedSymbol
+              )
+            MONEYPASS =
+              T.let(
+                :MONEYPASS,
+                Lithic::Reports::Settlement::NetworkTotalListParams::Network::TaggedSymbol
+              )
+            NYCE =
+              T.let(
+                :NYCE,
                 Lithic::Reports::Settlement::NetworkTotalListParams::Network::TaggedSymbol
               )
 

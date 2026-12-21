@@ -24,6 +24,10 @@ module Lithic
       sig { returns(String) }
       attr_accessor :currency
 
+      # Date the funds are expected to be transferred. YYYY-MM-DD format.
+      sig { returns(Date) }
+      attr_accessor :expected_value_date
+
       # The institution that activity occurred on. For Mastercard: ICA (Interbank Card
       # Association). For Maestro: institution ID. For Visa: lowest level SRE
       # (Settlement Reporting Entity).
@@ -35,12 +39,22 @@ module Lithic
       sig { returns(T::Boolean) }
       attr_accessor :is_complete
 
-      # Card network where the transaction took place. ALLPOINT, AMEX, VISA, MASTERCARD,
-      # MAESTRO, or INTERLINK.
+      # Date the network total is reported on in the Settlement Summary and Details.
+      # YYYY-MM-DD format.
+      sig { returns(Date) }
+      attr_accessor :lithic_report_date
+
+      # Card network where the transaction took place.
       sig { returns(Lithic::NetworkTotal::Network::TaggedSymbol) }
       attr_accessor :network
 
-      # Date that the network total record applies to. YYYY-MM-DD format.
+      # Date the network uses for activity during authorization and in reporting.
+      # YYYY-MM-DD format.
+      sig { returns(Date) }
+      attr_accessor :network_report_date
+
+      # Deprecated: Use `network_report_date`. Date that the network total record
+      # applies to. YYYY-MM-DD format.
       sig { returns(Date) }
       attr_accessor :report_date
 
@@ -71,9 +85,12 @@ module Lithic
           amounts: Lithic::NetworkTotal::Amounts::OrHash,
           created: Time,
           currency: String,
+          expected_value_date: Date,
           institution_id: String,
           is_complete: T::Boolean,
+          lithic_report_date: Date,
           network: Lithic::NetworkTotal::Network::OrSymbol,
+          network_report_date: Date,
           report_date: Date,
           settlement_institution_id: String,
           settlement_service: String,
@@ -89,6 +106,8 @@ module Lithic
         created:,
         # 3-character alphabetic ISO 4217 code.
         currency:,
+        # Date the funds are expected to be transferred. YYYY-MM-DD format.
+        expected_value_date:,
         # The institution that activity occurred on. For Mastercard: ICA (Interbank Card
         # Association). For Maestro: institution ID. For Visa: lowest level SRE
         # (Settlement Reporting Entity).
@@ -96,10 +115,16 @@ module Lithic
         # Indicates that all settlement records related to this Network Total are
         # available in the details endpoint.
         is_complete:,
-        # Card network where the transaction took place. ALLPOINT, AMEX, VISA, MASTERCARD,
-        # MAESTRO, or INTERLINK.
+        # Date the network total is reported on in the Settlement Summary and Details.
+        # YYYY-MM-DD format.
+        lithic_report_date:,
+        # Card network where the transaction took place.
         network:,
-        # Date that the network total record applies to. YYYY-MM-DD format.
+        # Date the network uses for activity during authorization and in reporting.
+        # YYYY-MM-DD format.
+        network_report_date:,
+        # Deprecated: Use `network_report_date`. Date that the network total record
+        # applies to. YYYY-MM-DD format.
         report_date:,
         # The institution responsible for settlement. For Mastercard: same as
         # `institution_id`. For Maestro: billing ICA. For Visa: Funds Transfer SRE
@@ -121,9 +146,12 @@ module Lithic
             amounts: Lithic::NetworkTotal::Amounts,
             created: Time,
             currency: String,
+            expected_value_date: Date,
             institution_id: String,
             is_complete: T::Boolean,
+            lithic_report_date: Date,
             network: Lithic::NetworkTotal::Network::TaggedSymbol,
+            network_report_date: Date,
             report_date: Date,
             settlement_institution_id: String,
             settlement_service: String,
@@ -196,8 +224,7 @@ module Lithic
         end
       end
 
-      # Card network where the transaction took place. ALLPOINT, AMEX, VISA, MASTERCARD,
-      # MAESTRO, or INTERLINK.
+      # Card network where the transaction took place.
       module Network
         extend Lithic::Internal::Type::Enum
 
@@ -213,6 +240,9 @@ module Lithic
         MAESTRO = T.let(:MAESTRO, Lithic::NetworkTotal::Network::TaggedSymbol)
         INTERLINK =
           T.let(:INTERLINK, Lithic::NetworkTotal::Network::TaggedSymbol)
+        MONEYPASS =
+          T.let(:MONEYPASS, Lithic::NetworkTotal::Network::TaggedSymbol)
+        NYCE = T.let(:NYCE, Lithic::NetworkTotal::Network::TaggedSymbol)
 
         sig do
           override.returns(

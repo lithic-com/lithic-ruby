@@ -8,7 +8,13 @@ module Lithic
             end_: Time,
             ending_before: String,
             institution_id: String,
+            lithic_report_date: Date,
+            lithic_report_date_begin: Date,
+            lithic_report_date_end: Date,
             network: Lithic::Models::Reports::Settlement::NetworkTotalListParams::network,
+            network_report_date: Date,
+            network_report_date_begin: Date,
+            network_report_date_end: Date,
             page_size: Integer,
             report_date: Date,
             report_date_begin: Date,
@@ -38,11 +44,35 @@ module Lithic
 
           def institution_id=: (String) -> String
 
+          attr_reader lithic_report_date: Date?
+
+          def lithic_report_date=: (Date) -> Date
+
+          attr_reader lithic_report_date_begin: Date?
+
+          def lithic_report_date_begin=: (Date) -> Date
+
+          attr_reader lithic_report_date_end: Date?
+
+          def lithic_report_date_end=: (Date) -> Date
+
           attr_reader network: Lithic::Models::Reports::Settlement::NetworkTotalListParams::network?
 
           def network=: (
             Lithic::Models::Reports::Settlement::NetworkTotalListParams::network
           ) -> Lithic::Models::Reports::Settlement::NetworkTotalListParams::network
+
+          attr_reader network_report_date: Date?
+
+          def network_report_date=: (Date) -> Date
+
+          attr_reader network_report_date_begin: Date?
+
+          def network_report_date_begin=: (Date) -> Date
+
+          attr_reader network_report_date_end: Date?
+
+          def network_report_date_end=: (Date) -> Date
 
           attr_reader page_size: Integer?
 
@@ -73,7 +103,13 @@ module Lithic
             ?end_: Time,
             ?ending_before: String,
             ?institution_id: String,
+            ?lithic_report_date: Date,
+            ?lithic_report_date_begin: Date,
+            ?lithic_report_date_end: Date,
             ?network: Lithic::Models::Reports::Settlement::NetworkTotalListParams::network,
+            ?network_report_date: Date,
+            ?network_report_date_begin: Date,
+            ?network_report_date_end: Date,
             ?page_size: Integer,
             ?report_date: Date,
             ?report_date_begin: Date,
@@ -88,7 +124,13 @@ module Lithic
             end_: Time,
             ending_before: String,
             institution_id: String,
+            lithic_report_date: Date,
+            lithic_report_date_begin: Date,
+            lithic_report_date_end: Date,
             network: Lithic::Models::Reports::Settlement::NetworkTotalListParams::network,
+            network_report_date: Date,
+            network_report_date_begin: Date,
+            network_report_date_end: Date,
             page_size: Integer,
             report_date: Date,
             report_date_begin: Date,
@@ -99,7 +141,14 @@ module Lithic
           }
 
           type network =
-            :ALLPOINT | :AMEX | :VISA | :MASTERCARD | :MAESTRO | :INTERLINK
+            :ALLPOINT
+            | :AMEX
+            | :VISA
+            | :MASTERCARD
+            | :MAESTRO
+            | :INTERLINK
+            | :MONEYPASS
+            | :NYCE
 
           module Network
             extend Lithic::Internal::Type::Enum
@@ -110,6 +159,8 @@ module Lithic
             MASTERCARD: :MASTERCARD
             MAESTRO: :MAESTRO
             INTERLINK: :INTERLINK
+            MONEYPASS: :MONEYPASS
+            NYCE: :NYCE
 
             def self?.values: -> ::Array[Lithic::Models::Reports::Settlement::NetworkTotalListParams::network]
           end
