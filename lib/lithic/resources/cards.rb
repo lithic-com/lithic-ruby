@@ -13,7 +13,9 @@ module Lithic
       # {Lithic::Models::CardCreateParams} for more details.
       #
       # Create a new virtual or physical card. Parameters `shipping_address` and
-      # `product_id` only apply to physical cards.
+      # `product_id` only apply to physical cards. Scoped API keys do not receive `pan`
+      # or `cvv` from this endpoint. Use `POST /v1/cards/with_pan` to create a card and
+      # retrieve them.
       #
       # @overload create(type:, account_token: nil, bulk_order_token: nil, card_program_token: nil, carrier: nil, digital_card_art_token: nil, exp_month: nil, exp_year: nil, memo: nil, pin: nil, product_id: nil, replacement_account_token: nil, replacement_comment: nil, replacement_for: nil, replacement_substatus: nil, shipping_address: nil, shipping_method: nil, spend_limit: nil, spend_limit_duration: nil, state: nil, tags: nil, request_options: {})
       #
@@ -69,7 +71,9 @@ module Lithic
         @client.request(method: :post, path: "v1/cards", body: parsed, model: Lithic::Card, options: options)
       end
 
-      # Get card configuration such as spend limit and state.
+      # Get card configuration such as spend limit and state. Scoped API keys do not
+      # receive `pan` or `cvv` from this endpoint. Use
+      # `GET /v1/cards/{card_token}/with_pan` to retrieve them.
       #
       # @overload retrieve(card_token, request_options: {})
       #
@@ -95,7 +99,8 @@ module Lithic
       # unchanged.
       #
       # _Note: setting a card to a `CLOSED` state is a final action that cannot be
-      # undone._
+      # undone._ Scoped API keys do not receive `pan` or `cvv` from this endpoint. Use
+      # `GET /v1/cards/{card_token}/with_pan` to retrieve them.
       #
       # @overload update(card_token, comment: nil, digital_card_art_token: nil, memo: nil, network_program_token: nil, pin: nil, pin_status: nil, spend_limit: nil, spend_limit_duration: nil, state: nil, substatus: nil, tags: nil, request_options: {})
       #
@@ -142,7 +147,8 @@ module Lithic
       # Some parameter documentations has been truncated, see
       # {Lithic::Models::CardListParams} for more details.
       #
-      # List cards.
+      # List cards. Scoped API keys do not receive `pan` or `cvv` from this endpoint.
+      # Use `GET /v1/cards/{card_token}/with_pan` to retrieve them.
       #
       # @overload list(account_token: nil, begin_: nil, end_: nil, ending_before: nil, memo: nil, page_size: nil, starting_after: nil, state: nil, request_options: {})
       #
@@ -192,7 +198,8 @@ module Lithic
       # converted. The card program cannot be changed as part of the conversion. Cards
       # must be in an `OPEN` state to be converted. Only applies to cards of type
       # `VIRTUAL` (or existing cards with deprecated types of `DIGITAL_WALLET` and
-      # `UNLOCKED`).
+      # `UNLOCKED`). Scoped API keys do not receive `pan` or `cvv` from this endpoint.
+      # Use `GET /v1/cards/{card_token}/with_pan` to retrieve them.
       #
       # @overload convert_physical(card_token, shipping_address:, carrier: nil, product_id: nil, shipping_method: nil, request_options: {})
       #
@@ -398,6 +405,9 @@ module Lithic
       #
       # Clients must contact their Lithic account manager for access to this endpoint.
       #
+      # Scoped API keys do not receive `pan` or `cvv` from this endpoint. Use
+      # `GET /v1/cards/{card_token}/with_pan` to retrieve them.
+      #
       # @overload reassign_account(card_token, new_account_token:, request_options: {})
       #
       # @param card_token [String]
@@ -428,7 +438,8 @@ module Lithic
       # original card can continue to be used until the new card is activated. Only
       # applies to cards of type `PHYSICAL`. A card can be reissued or renewed a total
       # of 8 times. Returns `409` if the card is still ongoing manufacturing when using
-      # Thales as a manufacturer.
+      # Thales as a manufacturer. Scoped API keys do not receive `pan` or `cvv` from
+      # this endpoint. Use `GET /v1/cards/{card_token}/with_pan` to retrieve them.
       #
       # @overload reissue(card_token, carrier: nil, product_id: nil, shipping_address: nil, shipping_method: nil, request_options: {})
       #
@@ -470,7 +481,9 @@ module Lithic
       # the card will retain the same card token and PAN and receive an updated expiry
       # and CVC2 code. `product_id`, `shipping_method`, `shipping_address`, `carrier`
       # are only relevant for renewing `PHYSICAL` cards. Returns `409` if the card is
-      # still ongoing manufacturing when using Thales as a manufacturer.
+      # still ongoing manufacturing when using Thales as a manufacturer. Scoped API keys
+      # do not receive `pan` or `cvv` from this endpoint. Use
+      # `GET /v1/cards/{card_token}/with_pan` to retrieve them.
       #
       # @overload renew(card_token, shipping_address:, carrier: nil, exp_month: nil, exp_year: nil, product_id: nil, shipping_method: nil, request_options: {})
       #
