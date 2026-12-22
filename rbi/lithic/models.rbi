@@ -147,6 +147,8 @@ module Lithic
 
   CardCreateParams = Lithic::Models::CardCreateParams
 
+  CardCreateWithPanParams = Lithic::Models::CardCreateWithPanParams
+
   CardEmbedParams = Lithic::Models::CardEmbedParams
 
   CardholderAuthentication = Lithic::Models::CardholderAuthentication
@@ -178,6 +180,8 @@ module Lithic
   CardRetrieveSignalsParams = Lithic::Models::CardRetrieveSignalsParams
 
   CardRetrieveSpendLimitsParams = Lithic::Models::CardRetrieveSpendLimitsParams
+
+  CardRetrieveWithPanParams = Lithic::Models::CardRetrieveWithPanParams
 
   Cards = Lithic::Models::Cards
 

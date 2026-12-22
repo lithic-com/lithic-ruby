@@ -1,0 +1,45 @@
+module Lithic
+  module Models
+    type card_retrieve_with_pan_params =
+      {
+        card_token: String,
+        include: ::Array[Lithic::Models::CardRetrieveWithPanParams::include_]
+      }
+      & Lithic::Internal::Type::request_parameters
+
+    class CardRetrieveWithPanParams < Lithic::Internal::Type::BaseModel
+      extend Lithic::Internal::Type::RequestParameters::Converter
+      include Lithic::Internal::Type::RequestParameters
+
+      attr_accessor card_token: String
+
+      attr_reader include: ::Array[Lithic::Models::CardRetrieveWithPanParams::include_]?
+
+      def include=: (
+        ::Array[Lithic::Models::CardRetrieveWithPanParams::include_]
+      ) -> ::Array[Lithic::Models::CardRetrieveWithPanParams::include_]
+
+      def initialize: (
+        card_token: String,
+        ?include: ::Array[Lithic::Models::CardRetrieveWithPanParams::include_],
+        ?request_options: Lithic::request_opts
+      ) -> void
+
+      def to_hash: -> {
+        card_token: String,
+        include: ::Array[Lithic::Models::CardRetrieveWithPanParams::include_],
+        request_options: Lithic::RequestOptions
+      }
+
+      type include_ = :cvv
+
+      module Include
+        extend Lithic::Internal::Type::Enum
+
+        CVV: :cvv
+
+        def self?.values: -> ::Array[Lithic::Models::CardRetrieveWithPanParams::include_]
+      end
+    end
+  end
+end

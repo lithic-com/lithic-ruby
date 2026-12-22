@@ -1,0 +1,281 @@
+module Lithic
+  module Models
+    type card_create_with_pan_params =
+      {
+        type: Lithic::Models::CardCreateWithPanParams::type_,
+        include: ::Array[Lithic::Models::CardCreateWithPanParams::include_],
+        account_token: String,
+        bulk_order_token: String,
+        card_program_token: String,
+        carrier: Lithic::Carrier,
+        digital_card_art_token: String,
+        exp_month: String,
+        exp_year: String,
+        memo: String,
+        pin: String,
+        product_id: String,
+        replacement_account_token: String,
+        replacement_comment: String,
+        replacement_for: String,
+        replacement_substatus: Lithic::Models::CardCreateWithPanParams::replacement_substatus,
+        shipping_address: Lithic::ShippingAddress,
+        shipping_method: Lithic::Models::CardCreateWithPanParams::shipping_method,
+        spend_limit: Integer,
+        spend_limit_duration: Lithic::Models::spend_limit_duration,
+        state: Lithic::Models::CardCreateWithPanParams::state,
+        tags: ::Hash[Symbol, String]
+      }
+      & Lithic::Internal::Type::request_parameters
+
+    class CardCreateWithPanParams < Lithic::Internal::Type::BaseModel
+      extend Lithic::Internal::Type::RequestParameters::Converter
+      include Lithic::Internal::Type::RequestParameters
+
+      attr_accessor type: Lithic::Models::CardCreateWithPanParams::type_
+
+      attr_reader include: ::Array[Lithic::Models::CardCreateWithPanParams::include_]?
+
+      def include=: (
+        ::Array[Lithic::Models::CardCreateWithPanParams::include_]
+      ) -> ::Array[Lithic::Models::CardCreateWithPanParams::include_]
+
+      attr_reader account_token: String?
+
+      def account_token=: (String) -> String
+
+      attr_reader bulk_order_token: String?
+
+      def bulk_order_token=: (String) -> String
+
+      attr_reader card_program_token: String?
+
+      def card_program_token=: (String) -> String
+
+      attr_reader carrier: Lithic::Carrier?
+
+      def carrier=: (Lithic::Carrier) -> Lithic::Carrier
+
+      attr_reader digital_card_art_token: String?
+
+      def digital_card_art_token=: (String) -> String
+
+      attr_reader exp_month: String?
+
+      def exp_month=: (String) -> String
+
+      attr_reader exp_year: String?
+
+      def exp_year=: (String) -> String
+
+      attr_reader memo: String?
+
+      def memo=: (String) -> String
+
+      attr_reader pin: String?
+
+      def pin=: (String) -> String
+
+      attr_reader product_id: String?
+
+      def product_id=: (String) -> String
+
+      attr_reader replacement_account_token: String?
+
+      def replacement_account_token=: (String) -> String
+
+      attr_reader replacement_comment: String?
+
+      def replacement_comment=: (String) -> String
+
+      attr_reader replacement_for: String?
+
+      def replacement_for=: (String) -> String
+
+      attr_reader replacement_substatus: Lithic::Models::CardCreateWithPanParams::replacement_substatus?
+
+      def replacement_substatus=: (
+        Lithic::Models::CardCreateWithPanParams::replacement_substatus
+      ) -> Lithic::Models::CardCreateWithPanParams::replacement_substatus
+
+      attr_reader shipping_address: Lithic::ShippingAddress?
+
+      def shipping_address=: (
+        Lithic::ShippingAddress
+      ) -> Lithic::ShippingAddress
+
+      attr_reader shipping_method: Lithic::Models::CardCreateWithPanParams::shipping_method?
+
+      def shipping_method=: (
+        Lithic::Models::CardCreateWithPanParams::shipping_method
+      ) -> Lithic::Models::CardCreateWithPanParams::shipping_method
+
+      attr_reader spend_limit: Integer?
+
+      def spend_limit=: (Integer) -> Integer
+
+      attr_reader spend_limit_duration: Lithic::Models::spend_limit_duration?
+
+      def spend_limit_duration=: (
+        Lithic::Models::spend_limit_duration
+      ) -> Lithic::Models::spend_limit_duration
+
+      attr_reader state: Lithic::Models::CardCreateWithPanParams::state?
+
+      def state=: (
+        Lithic::Models::CardCreateWithPanParams::state
+      ) -> Lithic::Models::CardCreateWithPanParams::state
+
+      attr_reader tags: ::Hash[Symbol, String]?
+
+      def tags=: (::Hash[Symbol, String]) -> ::Hash[Symbol, String]
+
+      def initialize: (
+        type: Lithic::Models::CardCreateWithPanParams::type_,
+        ?include: ::Array[Lithic::Models::CardCreateWithPanParams::include_],
+        ?account_token: String,
+        ?bulk_order_token: String,
+        ?card_program_token: String,
+        ?carrier: Lithic::Carrier,
+        ?digital_card_art_token: String,
+        ?exp_month: String,
+        ?exp_year: String,
+        ?memo: String,
+        ?pin: String,
+        ?product_id: String,
+        ?replacement_account_token: String,
+        ?replacement_comment: String,
+        ?replacement_for: String,
+        ?replacement_substatus: Lithic::Models::CardCreateWithPanParams::replacement_substatus,
+        ?shipping_address: Lithic::ShippingAddress,
+        ?shipping_method: Lithic::Models::CardCreateWithPanParams::shipping_method,
+        ?spend_limit: Integer,
+        ?spend_limit_duration: Lithic::Models::spend_limit_duration,
+        ?state: Lithic::Models::CardCreateWithPanParams::state,
+        ?tags: ::Hash[Symbol, String],
+        ?request_options: Lithic::request_opts
+      ) -> void
+
+      def to_hash: -> {
+        type: Lithic::Models::CardCreateWithPanParams::type_,
+        include: ::Array[Lithic::Models::CardCreateWithPanParams::include_],
+        account_token: String,
+        bulk_order_token: String,
+        card_program_token: String,
+        carrier: Lithic::Carrier,
+        digital_card_art_token: String,
+        exp_month: String,
+        exp_year: String,
+        memo: String,
+        pin: String,
+        product_id: String,
+        replacement_account_token: String,
+        replacement_comment: String,
+        replacement_for: String,
+        replacement_substatus: Lithic::Models::CardCreateWithPanParams::replacement_substatus,
+        shipping_address: Lithic::ShippingAddress,
+        shipping_method: Lithic::Models::CardCreateWithPanParams::shipping_method,
+        spend_limit: Integer,
+        spend_limit_duration: Lithic::Models::spend_limit_duration,
+        state: Lithic::Models::CardCreateWithPanParams::state,
+        tags: ::Hash[Symbol, String],
+        request_options: Lithic::RequestOptions
+      }
+
+      type type_ =
+        :MERCHANT_LOCKED
+        | :PHYSICAL
+        | :SINGLE_USE
+        | :VIRTUAL
+        | :UNLOCKED
+        | :DIGITAL_WALLET
+
+      module Type
+        extend Lithic::Internal::Type::Enum
+
+        MERCHANT_LOCKED: :MERCHANT_LOCKED
+        PHYSICAL: :PHYSICAL
+        SINGLE_USE: :SINGLE_USE
+        VIRTUAL: :VIRTUAL
+        UNLOCKED: :UNLOCKED
+        DIGITAL_WALLET: :DIGITAL_WALLET
+
+        def self?.values: -> ::Array[Lithic::Models::CardCreateWithPanParams::type_]
+      end
+
+      type include_ = :cvv
+
+      module Include
+        extend Lithic::Internal::Type::Enum
+
+        CVV: :cvv
+
+        def self?.values: -> ::Array[Lithic::Models::CardCreateWithPanParams::include_]
+      end
+
+      type replacement_substatus =
+        :LOST
+        | :COMPROMISED
+        | :DAMAGED
+        | :END_USER_REQUEST
+        | :ISSUER_REQUEST
+        | :NOT_ACTIVE
+        | :SUSPICIOUS_ACTIVITY
+        | :INTERNAL_REVIEW
+        | :EXPIRED
+        | :UNDELIVERABLE
+        | :OTHER
+
+      module ReplacementSubstatus
+        extend Lithic::Internal::Type::Enum
+
+        LOST: :LOST
+        COMPROMISED: :COMPROMISED
+        DAMAGED: :DAMAGED
+        END_USER_REQUEST: :END_USER_REQUEST
+        ISSUER_REQUEST: :ISSUER_REQUEST
+        NOT_ACTIVE: :NOT_ACTIVE
+        SUSPICIOUS_ACTIVITY: :SUSPICIOUS_ACTIVITY
+        INTERNAL_REVIEW: :INTERNAL_REVIEW
+        EXPIRED: :EXPIRED
+        UNDELIVERABLE: :UNDELIVERABLE
+        OTHER: :OTHER
+
+        def self?.values: -> ::Array[Lithic::Models::CardCreateWithPanParams::replacement_substatus]
+      end
+
+      type shipping_method =
+        :"2_DAY"
+        | :BULK
+        | :EXPEDITED
+        | :EXPRESS
+        | :PRIORITY
+        | :STANDARD
+        | :STANDARD_WITH_TRACKING
+
+      module ShippingMethod
+        extend Lithic::Internal::Type::Enum
+
+        SHIPPING_METHOD_2_DAY: :"2_DAY"
+        BULK: :BULK
+        EXPEDITED: :EXPEDITED
+        EXPRESS: :EXPRESS
+        PRIORITY: :PRIORITY
+        STANDARD: :STANDARD
+        STANDARD_WITH_TRACKING: :STANDARD_WITH_TRACKING
+
+        def self?.values: -> ::Array[Lithic::Models::CardCreateWithPanParams::shipping_method]
+      end
+
+      type state = :OPEN | :PAUSED
+
+      module State
+        extend Lithic::Internal::Type::Enum
+
+        OPEN: :OPEN
+        PAUSED: :PAUSED
+
+        def self?.values: -> ::Array[Lithic::Models::CardCreateWithPanParams::state]
+      end
+    end
+  end
+end

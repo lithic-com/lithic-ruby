@@ -72,6 +72,32 @@ module Lithic
         ?request_options: Lithic::request_opts
       ) -> Lithic::Card
 
+      def create_with_pan: (
+        type: Lithic::Models::CardCreateWithPanParams::type_,
+        ?include: ::Array[Lithic::Models::CardCreateWithPanParams::include_],
+        ?account_token: String,
+        ?bulk_order_token: String,
+        ?card_program_token: String,
+        ?carrier: Lithic::Carrier,
+        ?digital_card_art_token: String,
+        ?exp_month: String,
+        ?exp_year: String,
+        ?memo: String,
+        ?pin: String,
+        ?product_id: String,
+        ?replacement_account_token: String,
+        ?replacement_comment: String,
+        ?replacement_for: String,
+        ?replacement_substatus: Lithic::Models::CardCreateWithPanParams::replacement_substatus,
+        ?shipping_address: Lithic::ShippingAddress,
+        ?shipping_method: Lithic::Models::CardCreateWithPanParams::shipping_method,
+        ?spend_limit: Integer,
+        ?spend_limit_duration: Lithic::Models::spend_limit_duration,
+        ?state: Lithic::Models::CardCreateWithPanParams::state,
+        ?tags: ::Hash[Symbol, String],
+        ?request_options: Lithic::request_opts
+      ) -> Lithic::Card
+
       def embed: (
         embed_request: String,
         hmac: String,
@@ -124,6 +150,12 @@ module Lithic
         String card_token,
         ?request_options: Lithic::request_opts
       ) -> Lithic::CardSpendLimits
+
+      def retrieve_with_pan: (
+        String card_token,
+        ?include: ::Array[Lithic::Models::CardRetrieveWithPanParams::include_],
+        ?request_options: Lithic::request_opts
+      ) -> Lithic::Card
 
       def search_by_pan: (
         pan: String,

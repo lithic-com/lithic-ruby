@@ -222,6 +222,78 @@ module Lithic
         )
       end
 
+      # Some parameter documentations has been truncated, see
+      # {Lithic::Models::CardCreateWithPanParams} for more details.
+      #
+      # Create a card and return it including the full PAN, and optionally the CVV.
+      # Accepts the same parameters as Create card, except `bulk_order_token`, which is
+      # not supported. Requires PCI access on your program.
+      #
+      # @overload create_with_pan(type:, include: nil, account_token: nil, bulk_order_token: nil, card_program_token: nil, carrier: nil, digital_card_art_token: nil, exp_month: nil, exp_year: nil, memo: nil, pin: nil, product_id: nil, replacement_account_token: nil, replacement_comment: nil, replacement_for: nil, replacement_substatus: nil, shipping_address: nil, shipping_method: nil, spend_limit: nil, spend_limit_duration: nil, state: nil, tags: nil, request_options: {})
+      #
+      # @param type [Symbol, Lithic::Models::CardCreateWithPanParams::Type] Body param: Card types:
+      #
+      # @param include [Array<Symbol, Lithic::Models::CardCreateWithPanParams::Include>] Query param: Additional data to include in the response. Pass `cvv` to also retu
+      #
+      # @param account_token [String] Body param: Globally unique identifier for the account that the card will be ass
+      #
+      # @param bulk_order_token [String] Body param: Globally unique identifier for an existing bulk order to associate t
+      #
+      # @param card_program_token [String] Body param: For card programs with more than one BIN range. This must be configu
+      #
+      # @param carrier [Lithic::Models::Carrier] Body param
+      #
+      # @param digital_card_art_token [String] Body param: Specifies the digital card art to be displayed in the user’s digital
+      #
+      # @param exp_month [String] Body param: Two digit (MM) expiry month. If neither `exp_month` nor `exp_year` i
+      #
+      # @param exp_year [String] Body param: Four digit (yyyy) expiry year. If neither `exp_month` nor `exp_year`
+      #
+      # @param memo [String] Body param: Friendly name to identify the card.
+      #
+      # @param pin [String] Body param: Encrypted PIN block (in base64). Applies to cards of type `PHYSICAL`
+      #
+      # @param product_id [String] Body param: Only applicable to cards of type `PHYSICAL`. This must be configured
+      #
+      # @param replacement_account_token [String] Body param: Restricted field limited to select use cases. Lithic will reach out
+      #
+      # @param replacement_comment [String] Body param: Additional context or information related to the card that this card
+      #
+      # @param replacement_for [String] Body param: Globally unique identifier for the card that this card will replace.
+      #
+      # @param replacement_substatus [Symbol, Lithic::Models::CardCreateWithPanParams::ReplacementSubstatus] Body param: Card state substatus values for the card that this card will replace
+      #
+      # @param shipping_address [Lithic::Models::ShippingAddress] Body param
+      #
+      # @param shipping_method [Symbol, Lithic::Models::CardCreateWithPanParams::ShippingMethod] Body param: Shipping method for the card. Only applies to cards of type PHYSICAL
+      #
+      # @param spend_limit [Integer] Body param: Amount (in cents) to limit approved authorizations (e.g. 100000 woul
+      #
+      # @param spend_limit_duration [Symbol, Lithic::Models::SpendLimitDuration] Body param: Spend limit duration values:
+      #
+      # @param state [Symbol, Lithic::Models::CardCreateWithPanParams::State] Body param: Card state values:
+      #
+      # @param tags [Hash{Symbol=>String}] Body param: Key-value pairs to tag the card with. A replacement card does not in
+      #
+      # @param request_options [Lithic::RequestOptions, Hash{Symbol=>Object}, nil]
+      #
+      # @return [Lithic::Models::Card]
+      #
+      # @see Lithic::Models::CardCreateWithPanParams
+      def create_with_pan(params)
+        query_params = [:include]
+        parsed, options = Lithic::CardCreateWithPanParams.dump_request(params)
+        query = Lithic::Internal::Util.encode_query_params(parsed.slice(*query_params))
+        @client.request(
+          method: :post,
+          path: "v1/cards/with_pan",
+          query: query,
+          body: parsed.except(*query_params),
+          model: Lithic::Card,
+          options: options
+        )
+      end
+
       # @deprecated
       #
       # **Deprecated.** Use the modern embedded card flow instead: create a session with
@@ -479,10 +551,41 @@ module Lithic
         )
       end
 
+      # Some parameter documentations has been truncated, see
+      # {Lithic::Models::CardRetrieveWithPanParams} for more details.
+      #
+      # Get a card including the full PAN, and optionally the CVV. Requires PCI access
+      # on your program.
+      #
+      # @overload retrieve_with_pan(card_token, include: nil, request_options: {})
+      #
+      # @param card_token [String]
+      #
+      # @param include [Array<Symbol, Lithic::Models::CardRetrieveWithPanParams::Include>] Additional data to include in the response. Pass `cvv` to also return the card's
+      #
+      # @param request_options [Lithic::RequestOptions, Hash{Symbol=>Object}, nil]
+      #
+      # @return [Lithic::Models::Card]
+      #
+      # @see Lithic::Models::CardRetrieveWithPanParams
+      def retrieve_with_pan(card_token, params = {})
+        parsed, options = Lithic::CardRetrieveWithPanParams.dump_request(params)
+        query = Lithic::Internal::Util.encode_query_params(parsed)
+        @client.request(
+          method: :get,
+          path: ["v1/cards/%1$s/with_pan", card_token],
+          query: query,
+          model: Lithic::Card,
+          options: options
+        )
+      end
+
       # Get card configuration such as spend limit and state. Customers must be PCI
       # compliant to use this endpoint. Please contact
-      # [support.lithic.com](https://support.lithic.com/) for questions. _Note: this is
-      # a `POST` endpoint because it is more secure to send sensitive data in a request
+      # [support.lithic.com](https://support.lithic.com/) for questions. Scoped API keys
+      # do not receive `pan` or `cvv` from this endpoint. Use
+      # `GET /v1/cards/{card_token}/with_pan` to retrieve the CVV. _Note: this is a
+      # `POST` endpoint because it is more secure to send sensitive data in a request
       # body than in a URL._
       #
       # @overload search_by_pan(pan:, request_options: {})
