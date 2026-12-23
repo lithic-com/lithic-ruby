@@ -11,6 +11,7 @@ module Lithic
         required :action, union: -> { Lithic::AuthRules::CardTransactionUpdateAction }
 
         # @!attribute conditions
+        #   Conditions that must all match for the action to apply, up to 100
         #
         #   @return [Array<Lithic::Models::AuthRules::ConditionalCardTransactionUpdateActionParameters::Condition>]
         required :conditions,
@@ -19,7 +20,7 @@ module Lithic
         # @!method initialize(action:, conditions:)
         #   @param action [Lithic::Models::AuthRules::CardTransactionUpdateAction::TagAction, Lithic::Models::AuthRules::CardTransactionUpdateAction::CreateCaseAction] The action to take if the conditions are met.
         #
-        #   @param conditions [Array<Lithic::Models::AuthRules::ConditionalCardTransactionUpdateActionParameters::Condition>]
+        #   @param conditions [Array<Lithic::Models::AuthRules::ConditionalCardTransactionUpdateActionParameters::Condition>] Conditions that must all match for the action to apply, up to 100
 
         class Condition < Lithic::Internal::Type::BaseModel
           # @!attribute attribute

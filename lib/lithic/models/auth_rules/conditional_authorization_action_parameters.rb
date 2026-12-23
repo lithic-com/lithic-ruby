@@ -11,6 +11,7 @@ module Lithic
         required :action, union: -> { Lithic::AuthRules::ConditionalAuthorizationActionParameters::Action }
 
         # @!attribute conditions
+        #   Conditions that must all match for the action to apply, up to 100
         #
         #   @return [Array<Lithic::Models::AuthRules::AuthRuleCondition>]
         required :conditions, -> { Lithic::Internal::Type::ArrayOf[Lithic::AuthRules::AuthRuleCondition] }
@@ -18,7 +19,7 @@ module Lithic
         # @!method initialize(action:, conditions:)
         #   @param action [Symbol, Lithic::Models::AuthRules::ConditionalAuthorizationActionParameters::Action::AuthorizationAction, Lithic::Models::AuthRules::ConditionalAuthorizationActionParameters::Action::HoldAdjustmentAction] The action to take if the conditions are met.
         #
-        #   @param conditions [Array<Lithic::Models::AuthRules::AuthRuleCondition>]
+        #   @param conditions [Array<Lithic::Models::AuthRules::AuthRuleCondition>] Conditions that must all match for the action to apply, up to 100
 
         # The action to take if the conditions are met.
         #

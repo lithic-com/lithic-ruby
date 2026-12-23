@@ -11,6 +11,7 @@ module Lithic
         required :action, union: -> { Lithic::AuthRules::ConditionalACHActionParameters::Action }
 
         # @!attribute conditions
+        #   Conditions that must all match for the action to apply, up to 100
         #
         #   @return [Array<Lithic::Models::AuthRules::ConditionalACHActionParameters::Condition>]
         required :conditions,
@@ -19,7 +20,7 @@ module Lithic
         # @!method initialize(action:, conditions:)
         #   @param action [Lithic::Models::AuthRules::ConditionalACHActionParameters::Action::ApproveActionACH, Lithic::Models::AuthRules::ConditionalACHActionParameters::Action::ReturnAction] The action to take if the conditions are met.
         #
-        #   @param conditions [Array<Lithic::Models::AuthRules::ConditionalACHActionParameters::Condition>]
+        #   @param conditions [Array<Lithic::Models::AuthRules::ConditionalACHActionParameters::Condition>] Conditions that must all match for the action to apply, up to 100
 
         # The action to take if the conditions are met.
         #

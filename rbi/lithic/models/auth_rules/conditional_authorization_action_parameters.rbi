@@ -23,6 +23,7 @@ module Lithic
         end
         attr_accessor :action
 
+        # Conditions that must all match for the action to apply, up to 100
         sig { returns(T::Array[Lithic::AuthRules::AuthRuleCondition]) }
         attr_accessor :conditions
 
@@ -39,6 +40,7 @@ module Lithic
         def self.new(
           # The action to take if the conditions are met.
           action:,
+          # Conditions that must all match for the action to apply, up to 100
           conditions:
         )
         end

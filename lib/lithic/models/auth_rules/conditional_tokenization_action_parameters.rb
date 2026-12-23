@@ -11,6 +11,7 @@ module Lithic
         required :action, union: -> { Lithic::AuthRules::ConditionalTokenizationActionParameters::Action }
 
         # @!attribute conditions
+        #   Conditions that must all match for the action to apply, up to 100
         #
         #   @return [Array<Lithic::Models::AuthRules::ConditionalTokenizationActionParameters::Condition>]
         required :conditions,
@@ -19,7 +20,7 @@ module Lithic
         # @!method initialize(action:, conditions:)
         #   @param action [Lithic::Models::AuthRules::ConditionalTokenizationActionParameters::Action::DeclineActionTokenization, Lithic::Models::AuthRules::ConditionalTokenizationActionParameters::Action::RequireTfaAction] The action to take if the conditions are met.
         #
-        #   @param conditions [Array<Lithic::Models::AuthRules::ConditionalTokenizationActionParameters::Condition>]
+        #   @param conditions [Array<Lithic::Models::AuthRules::ConditionalTokenizationActionParameters::Condition>] Conditions that must all match for the action to apply, up to 100
 
         # The action to take if the conditions are met.
         #

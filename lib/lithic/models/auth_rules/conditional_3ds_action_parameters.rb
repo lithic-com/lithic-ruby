@@ -11,6 +11,7 @@ module Lithic
         required :action, enum: -> { Lithic::AuthRules::Conditional3DSActionParameters::Action }
 
         # @!attribute conditions
+        #   Conditions that must all match for the action to apply, up to 100
         #
         #   @return [Array<Lithic::Models::AuthRules::Conditional3DSActionParameters::Condition>]
         required :conditions,
@@ -19,7 +20,7 @@ module Lithic
         # @!method initialize(action:, conditions:)
         #   @param action [Symbol, Lithic::Models::AuthRules::Conditional3DSActionParameters::Action] The action to take if the conditions are met.
         #
-        #   @param conditions [Array<Lithic::Models::AuthRules::Conditional3DSActionParameters::Condition>]
+        #   @param conditions [Array<Lithic::Models::AuthRules::Conditional3DSActionParameters::Condition>] Conditions that must all match for the action to apply, up to 100
 
         # The action to take if the conditions are met.
         #
