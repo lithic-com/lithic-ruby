@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.27.0](https://github.com/lithic-com/lithic-ruby/compare/v0.26.0...v0.27.0) (2026-12-23)
+
+
+### Features
+
+* **api:** add ACH_ORIGINATION_SUBMITTED event type to payment simulate action ([1ab5ffb](https://github.com/lithic-com/lithic-ruby/commit/1ab5ffbd10ac7186b8182a2ff354e73efad205da))
+* **api:** add create with PAN and retrieve with PAN endpoints to cards ([60306c9](https://github.com/lithic-com/lithic-ruby/commit/60306c92c7809d432090c5d467d7064880c2fa36))
+* **api:** add network and lithic report date filters and fields to network totals ([c2e5a8d](https://github.com/lithic-com/lithic-ruby/commit/c2e5a8d37cdfffedf2230352ebec44b2714fd6b0))
+* **api:** increase maximum page_size to 250 for event and event subscription list endpoints ([9f691ec](https://github.com/lithic-com/lithic-ruby/commit/9f691ec9b41774f9346552aebd08a64e753eb74f))
+
+
+### Documentation
+
+* **api:** clarify when accounts open after updating credit configuration on financial accounts ([19f0e5f](https://github.com/lithic-com/lithic-ruby/commit/19f0e5f1a3f9741a828a5a84fe9a37083b9cb928))
+* **api:** document 100-condition limit on conditional auth rule conditions ([3d9b7e2](https://github.com/lithic-com/lithic-ruby/commit/3d9b7e2cdbd262a8c082ec6ca28116557cbfc207))
+* **api:** document 409 conflict responses for external payment create, release, and cancel ([9231c46](https://github.com/lithic-com/lithic-ruby/commit/9231c46c05bd83a88e4e583f96e40fe8927d10e1))
+* **api:** note that scoped API keys do not receive pan or cvv from card endpoints ([c0c42ac](https://github.com/lithic-com/lithic-ruby/commit/c0c42ac256c86946b6694bfb02a12172788e4b14))
+
 ## [0.26.0](https://github.com/lithic-com/lithic-ruby/compare/v0.25.0...v0.26.0) (2026-12-16)
 
 
