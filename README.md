@@ -15,7 +15,7 @@ To use this gem, install via Bundler by adding the following to your application
 <!-- x-release-please-start-version -->
 
 ```ruby
-gem "lithic", "~> 0.26.0"
+gem "lithic", "~> 0.27.0"
 ```
 
 <!-- x-release-please-end -->
